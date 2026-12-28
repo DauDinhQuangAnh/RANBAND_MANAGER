@@ -38,8 +38,10 @@ export function PublicBandShowcase() {
   );
 
   const heroCopy = isChaotic ? BAND_META.heroChaotic : BAND_META.heroSerious;
-  const leaderUnit = LEADERSHIP_UNITS[0];
-  const departmentUnits = LEADERSHIP_UNITS.slice(1);
+  const leaderUnit = LEADERSHIP_UNITS.find((u) => u.id === "leader");
+  const truyenThongUnit = LEADERSHIP_UNITS.find((u) => u.id === "truyen-thong");
+  const amNhacUnit = LEADERSHIP_UNITS.find((u) => u.id === "am-nhac");
+  const hauCanUnit = LEADERSHIP_UNITS.find((u) => u.id === "hau-can");
 
   function openSuggestion(category: "review_place" | "song_request") {
     setModalCategory(category);
@@ -58,7 +60,7 @@ export function PublicBandShowcase() {
         type="button"
         onClick={() => setSelectedUnit(unit)}
         aria-label={`${unit.leaderName} — ${cornerLabel}`}
-        className={`indie-btn group flex h-full w-full flex-col overflow-hidden rounded-3xl text-center transition-colors ${
+        className={`indie-btn group flex w-full flex-col overflow-hidden rounded-3xl text-center transition-colors ${
           isChaotic ? "bg-violet-50/90" : "bg-white"
         }`}
       >
@@ -302,7 +304,7 @@ export function PublicBandShowcase() {
           </div>
         </section>
 
-        {/* 2. BỐ CỤC 1-TRÊN / 3-DƯỚI: LEADER CHÍNH GIỮA HÀNG TRÊN, 3 TRƯỞNG BAN HÀNG DƯỚI */}
+        {/* 2. BỐ CỤC HÌNH THOI 4 THẺ: LEADER (TRÊN GIỮA), ÂM NHẠC (DƯỚI GIỮA), TRUYỀN THÔNG & HẬU CẦN CĂN GIỮA HAI BÊN */}
         <section id="doi-ngu" className="scroll-mt-24 space-y-8">
           <div className="text-center">
             <span className="inline-block rounded-lg border-2 border-zinc-900 bg-[#facc15] px-3 py-0.5 text-xs font-extrabold uppercase">
@@ -313,16 +315,34 @@ export function PublicBandShowcase() {
             </h2>
           </div>
 
-          {/* Hàng 1: Leader đứng chính giữa với đúng kích thước đồng đều như 3 thẻ bên dưới */}
-          {leaderUnit ? (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              <div className="md:col-start-2">{renderPosterCard(leaderUnit)}</div>
-            </div>
-          ) : null}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:grid-rows-2 md:items-center">
+            {/* Trên giữa: Leader */}
+            {leaderUnit ? (
+              <div className="md:col-start-2 md:row-start-1">
+                {renderPosterCard(leaderUnit)}
+              </div>
+            ) : null}
 
-          {/* Hàng 2: 3 thẻ Trưởng Ban đồng bộ kích thước & phong cách */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {departmentUnits.map((unit) => renderPosterCard(unit))}
+            {/* Trái — đẩy lên chính giữa theo chiều dọc giữa Leader và Ban Âm nhạc */}
+            {truyenThongUnit ? (
+              <div className="md:col-start-1 md:row-span-2 md:row-start-1 md:self-center">
+                {renderPosterCard(truyenThongUnit)}
+              </div>
+            ) : null}
+
+            {/* Dưới giữa: Trưởng Ban Âm nhạc */}
+            {amNhacUnit ? (
+              <div className="md:col-start-2 md:row-start-2">
+                {renderPosterCard(amNhacUnit)}
+              </div>
+            ) : null}
+
+            {/* Phải — đẩy lên chính giữa theo chiều dọc giữa Leader và Ban Âm nhạc */}
+            {hauCanUnit ? (
+              <div className="md:col-start-3 md:row-span-2 md:row-start-1 md:self-center">
+                {renderPosterCard(hauCanUnit)}
+              </div>
+            ) : null}
           </div>
         </section>
 
