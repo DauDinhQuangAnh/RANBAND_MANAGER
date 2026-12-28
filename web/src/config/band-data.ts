@@ -154,7 +154,7 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     leaderName: "Đậu Đình Quang Anh",
     leaderNickname: "Lead",
     leaderRole: "Leader Rắn Band",
-    leaderCurrentJob: "IT",
+    leaderCurrentJob: "Data Analysis",
     leaderHighlights: [
       "Ban Chủ nhiệm CLB Lớp trưởng UIT",
       "CLB CSAC (Computer Science Art Club)",
@@ -166,9 +166,9 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     leaderEmojiSerious: "⚡",
     leaderEmojiChaotic: "🫡",
     shortTaglineSerious:
-      "Dân IT mang máu nghệ thuật và phong trào sinh viên UIT — người giữ nhịp kết nối các ban và dẫn dắt hành trình dài hơi của Rắn Band.",
+      "Làm Data Analysis nhưng mang trọn máu nghệ thuật và phong trào sinh viên UIT — người giữ nhịp kết nối các ban và dẫn dắt hành trình dài hơi của Rắn Band.",
     shortTaglineChaotic:
-      "Ban ngày làm IT cực nghiêm túc, tối về mở kèo tụ tập, nhắc lịch anh em và bị cả band trêu nhiều nhất.",
+      "Ban ngày soi dữ liệu Data Analysis cực nghiêm túc, tối về mở kèo tụ tập, nhắc lịch anh em và bị cả band trêu nhiều nhất.",
     unitDescription:
       "Phụ trách kết nối giữa các ban, giữ lửa tinh thần chung và định hình màu sắc cho từng dự án âm nhạc, khám phá địa phương cũng như các hoạt động cộng đồng của Rắn Band.",
     unitHighlights: [
@@ -183,7 +183,7 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         nickname: "Lead",
         roleTitle: "Leader Rắn Band — Điều hành & Định hướng",
         shortRole: "Leader",
-        currentJob: "IT (Công nghệ Thông tin)",
+        currentJob: "IT — Data Analysis",
         educationLabel: "Trường Đại học Công nghệ Thông tin – ĐHQG-HCM (UIT)",
         isLeaderOrHead: true,
         photoSerious: "/images/members/quang-anh.webp",
@@ -191,11 +191,11 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         avatarEmojiSerious: "⚡",
         avatarEmojiChaotic: "🫡",
         bioSerious:
-          "Hiện đang làm việc trong lĩnh vực IT, trưởng thành từ môi trường phong trào sinh viên, nghệ thuật và công tác xã hội tại Trường Đại học Công nghệ Thông tin – ĐHQG-HCM (UIT). Đứng vai trò Leader Rắn Band với mong muốn xây dựng một tập thể vui vẻ, gắn kết, chơi nhạc tử tế và tạo ra giá trị tích cực cho cộng đồng.",
+          "Hiện đang làm việc trong lĩnh vực IT (Data Analysis), trưởng thành từ môi trường phong trào sinh viên, nghệ thuật và công tác xã hội tại Trường Đại học Công nghệ Thông tin – ĐHQG-HCM (UIT). Đứng vai trò Leader Rắn Band với mong muốn xây dựng một tập thể vui vẻ, gắn kết, chơi nhạc tử tế và tạo ra giá trị tích cực cho cộng đồng.",
         bioChaotic:
-          "Ban ngày gõ code IT nghiêm nghị, cuối tuần hóa thân thành tổng đạo diễn mọi kèo vui ở Đồng Nai — miệng luôn nhắc 'tập trung vào bài nha mấy đứa' nhưng ai rủ ăn ngon là gật đầu đầu tiên.",
+          "Ban ngày phân tích dữ liệu (Data Analysis) nghiêm nghị, cuối tuần hóa thân thành tổng đạo diễn mọi kèo vui ở Đồng Nai — miệng luôn nhắc 'tập trung vào bài nha mấy đứa' nhưng ai rủ ăn ngon là gật đầu đầu tiên.",
         signatureLine: "Làm chơi nhưng phải làm tới nơi tới chốn — vui hết mình và sống có chất!",
-        vibeTags: ["Leader", "IT", "UIT", "Nghệ thuật", "Cộng đồng"],
+        vibeTags: ["Leader", "Data Analysis", "UIT", "Nghệ thuật", "Cộng đồng"],
         experiences: [
           {
             period: "2022 – 2023",

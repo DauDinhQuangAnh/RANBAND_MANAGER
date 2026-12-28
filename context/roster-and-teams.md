@@ -9,7 +9,7 @@
 
 | STT | Tên hiển thị | Username Portal | Vai trò / Nhạc cụ (tạm) | Thuộc Ban (tạm) | Ghi chú |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Đậu Đình Quang Anh** | `quanganh` | **Lead** / IT — Điều hành & Kỹ thuật | Toàn quyền Lead + Ban Truyền thông | BCN CLB Lớp trưởng UIT (2022–2023), CSAC (2021–2024), UV BCH Đoàn khoa HTTT UIT (2021–2023), Đội CTXH UIT (2023–2024), Đội hình Chuyến Xe Công nghệ Mùa Hè Xanh UIT (2023) • `0976 814 910` • `ddqa2208@gmail.com` |
+| 1 | **Đậu Đình Quang Anh** | `quanganh` | **Lead** / IT (Data Analysis) — Điều hành & Kỹ thuật | Toàn quyền Lead + Ban Truyền thông | BCN CLB Lớp trưởng UIT (2022–2023), CSAC (2021–2024), UV BCH Đoàn khoa HTTT UIT (2021–2023), Đội CTXH UIT (2023–2024), Đội hình Chuyến Xe Công nghệ Mùa Hè Xanh UIT (2023) • `0976 814 910` • `ddqa2208@gmail.com` |
 | 2 | Thành viên 02 *(Mẫu)* | `tt_bien_tap` | Vocal phụ / Kịch bản & Content Trend | Ban Truyền thông | Sửa Project Truyền thông |
 | 3 | Thành viên 03 *(Mẫu)* | `tt_quay_dung` | Quay DJI Pocket 4 & Thu Mic Mini 3 | Ban Truyền thông | Sửa Project Truyền thông |
 | 4 | Thành viên 04 *(Mẫu)* | `tt_truc_page` | Trực Fanpage Facebook & TikTok | Ban Truyền thông | Sửa Project Truyền thông |
