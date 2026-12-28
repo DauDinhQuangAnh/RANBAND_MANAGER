@@ -38,6 +38,9 @@ Portal có thể chạy với 001 để thử giao diện và các thao tác cơ
 
 ### Kiểm thử
 
+- Chạy [verify_portal.sql](supabase/verify_portal.sql) sau khi nâng cấp. Truy vấn chỉ đọc, trả về 6 giá trị đúng/sai cho RLS và quyền đọc, cột, trigger, hàm phân Ban, ba Ban và Lead đang hoạt động. Nếu thiếu mục nào, đối chiếu lại project và từng migration trước khi sửa. Không chạy seed trên production.
+- Sau khi deploy, mở `/api/health`. Hai chỉ số `auth` và `database` kiểm tra kết nối cơ bản. `workflows` kiểm tra API có phản hồi từ chối đọc ẩn danh bảng hoạt động của 002. Kết quả này chỉ là tín hiệu kiểm tra nhanh, cần kiểm tra tiếp bằng SQL và tài khoản thành viên.
+
 - `npm test` chạy kiểm thử nghiệp vụ. `npm run lint`, `npm run typecheck` và `npm run build` kiểm tra mã và bản production.
 - Dùng PowerShell với Docker, chạy `./tests/postgres.ps1` để tạo PostgreSQL 16 tạm biệt lập, thử migration với dữ liệu có sẵn và kiểm tra quyền. Script tự dừng container khi kết thúc. **Không chạy trực tiếp `tests/portal.sql` trên database dùng chung.**
 - Thông báo trong Portal hiển thị hoạt động liên quan trong 100 thay đổi gần nhất của nhóm và các việc gần hạn. Tải lại để cập nhật. Chưa có email hay thông báo đẩy.

@@ -14,18 +14,20 @@ export async function GET() {
       });
       const body = await res.json();
       if (path.startsWith("/auth/")) return res.ok && typeof body.disable_signup === "boolean";
-      // Migration 001 revokes anonymous SELECT. PostgreSQL should deny this read.
+      // Both portal migrations revoke anonymous SELECT. Never request member rows.
       return (res.status === 401 || res.status === 403) && body.code === "42501";
     } catch {
       return false;
     }
   };
-  const [auth, database] = await Promise.all([
+  const [auth, database, workflows] = await Promise.all([
     check("/auth/v1/settings"),
     check("/rest/v1/projects?select=id&limit=0"),
+    check("/rest/v1/portal_activity?select=id&limit=0"),
   ]);
   return Response.json(
-    { auth, database },
+    // A rollout on 001 still serves the base workspace. Check 002 separately.
+    { auth, database, workflows },
     {
       status: auth && database ? 200 : 503,
       headers: { "Cache-Control": "public, s-maxage=60" },

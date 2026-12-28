@@ -38,7 +38,7 @@ inserted_project AS (
   SELECT
     id,
     'Project Truyền thông Giới thiệu Band (ver4)',
-    'Chuỗi nội dung ra mắt Rắn Band ver4 (12 thành viên ở Đồng Nai): lập kênh TikTok mới, quay clip TR-01 giới thiệu 12 người và đồng bộ nhận diện Fanpage.',
+    'Chuỗi nội dung ra mắt Rắn Band ver4 (13 thành viên ở Đồng Nai): lập kênh TikTok mới, quay clip TR-01 giới thiệu 13 người và đồng bộ nhận diện Fanpage.',
     'in_progress',
     now() + interval '5 days'
   FROM media_team
@@ -54,7 +54,7 @@ CROSS JOIN (
   VALUES
     ('Chốt logo & bảng màu thương hiệu (cập nhật vào assets/brand/)', now() + interval '2 days', false, 1),
     ('Lập kênh TikTok mới cho Rắn Band (tách biệt kênh cá nhân Lead)', now() + interval '3 days', false, 2),
-    ('Quay clip TR-01 giới thiệu 12 thành viên ver4 bằng DJI Pocket 4', now() + interval '4 days', false, 3),
+    ('Quay clip TR-01 giới thiệu 13 thành viên ver4 bằng DJI Pocket 4', now() + interval '4 days', false, 3),
     ('Dựng hậu kỳ + Animation thẻ tên Remotion trên ROG Strix G16', now() + interval '5 days', false, 4)
 ) AS t(task_title, due_at, is_done, sort_order);
 
@@ -69,7 +69,7 @@ CROSS JOIN (
     (
       'Checklist nội dung ra mắt ver4',
       'note',
-      E'### Mục tiêu đợt ra mắt\n- Giúp khán giả nhớ mặt cả **12 thành viên ver4** ở Đồng Nai.\n- Giữ vibe **vui vẻ, hài hước**, chơi nhạc thật.\n\n### Quy tắc bắt buộc\n- Tách biệt hoàn toàn kênh TikTok Rắn Band mới với kênh cá nhân 6k follow của Lead.\n- Trong 30 phút đầu sau khi đăng, cả 12 người vào xem hết clip và comment tung hứng tự nhiên.',
+      E'### Mục tiêu đợt ra mắt\n- Giúp khán giả nhớ mặt cả **13 thành viên ver4** ở Đồng Nai.\n- Giữ vibe **vui vẻ, hài hước**, chơi nhạc thật.\n\n### Quy tắc bắt buộc\n- Tách biệt hoàn toàn kênh TikTok Rắn Band mới với kênh cá nhân 6k follow của Lead.\n- Trong 30 phút đầu sau khi đăng, cả 13 người vào xem hết clip và comment tung hứng tự nhiên.',
       NULL
     ),
     (
@@ -92,7 +92,7 @@ inserted_music AS (
   SELECT
     id,
     'Live Session #01 — Bản Mashup Ra Mắt ver4',
-    'Chọn bài hát tủ cả 12 thành viên cùng hòa giọng, chốt tông Guitar/Organ/Cajon và test thu âm sạch bằng DJI Mic Mini 3.',
+    'Chọn bài hát tủ cả 13 thành viên cùng hòa giọng, chốt tông Guitar/Organ/Cajon và test thu âm sạch bằng DJI Mic Mini 3.',
     'planned',
     now() + interval '12 days'
   FROM music_team
@@ -120,7 +120,7 @@ inserted_ops AS (
   SELECT
     id,
     'Khảo sát Địa điểm Review Đồng Nai — Tập 1 (RV-01)',
-    'Lên danh sách 3 quán ăn vặt / cà phê sân vườn ở Đồng Nai phù hợp nhóm 12 người, xin phép quay DJI Pocket 4 gọn gàng.',
+    'Lên danh sách 3 quán ăn vặt / cà phê sân vườn ở Đồng Nai phù hợp nhóm 13 người, xin phép quay DJI Pocket 4 gọn gàng.',
     'in_progress',
     now() + interval '6 days'
   FROM ops_team

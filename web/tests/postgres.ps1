@@ -1,6 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath "$PSScriptRoot/..").Path
-$id = docker run --rm -d --network none --tmpfs /var/lib/postgresql/data:rw -e POSTGRES_HOST_AUTH_METHOD=trust postgres:16
+$name = "ranband-portal-test-$([guid]::NewGuid().ToString('N'))"
+$id = docker run --rm -d --name $name --network none --tmpfs /var/lib/postgresql/data:rw -e POSTGRES_HOST_AUTH_METHOD=trust postgres:16
 if ($LASTEXITCODE -ne 0 -or $id -notmatch '^[0-9a-f]{64}$') { throw 'Cannot start temporary PostgreSQL' }
 try {
   for ($i=0; $i -lt 45; $i++) {
@@ -14,6 +15,14 @@ try {
   if ($LASTEXITCODE -ne 0) {throw 'Cannot copy tests'}
   docker exec $id psql -U postgres -d postgres -X -q -v ON_ERROR_STOP=1 -f /tmp/tests/portal.sql
   if ($LASTEXITCODE -ne 0) {throw 'SQL tests failed'}
+  $checks = docker exec $id psql -U postgres -d postgres -X -At -v ON_ERROR_STOP=1 -f /tmp/supabase/verify_portal.sql
+  if ($LASTEXITCODE -ne 0 -or $checks -ne 't|t|t|t|t|t') {throw "Portal checks failed: $checks"}
+  Write-Output 'All six deployment checks passed'
 } finally {
-  docker stop --time 2 $id | Out-Null
+  # Only the disposable container started by this run. Never prune shared Docker resources.
+  docker rm --force --volumes $id | Out-Null
+  if ($LASTEXITCODE -ne 0) {throw "Could not remove test container $name"}
+  $remaining = docker ps --all --quiet --filter "id=$id"
+  if ($LASTEXITCODE -ne 0 -or $remaining) {throw "Could not confirm cleanup of $name"}
+  Write-Output "Removed isolated database $name"
 }

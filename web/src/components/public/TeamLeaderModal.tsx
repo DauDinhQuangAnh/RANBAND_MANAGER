@@ -24,8 +24,19 @@ interface TeamLeaderModalProps {
   onClose: () => void;
 }
 
+function isPointerOutsideDialog(e: React.PointerEvent<HTMLDialogElement>, dialog: HTMLDialogElement) {
+  const rect = dialog.getBoundingClientRect();
+  return (
+    e.clientX < rect.left ||
+    e.clientX > rect.right ||
+    e.clientY < rect.top ||
+    e.clientY > rect.bottom
+  );
+}
+
 export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const pressedOutsideRef = useRef(false);
   const [selectedMember, setSelectedMember] = useState<PublicMemberProfile | null>(null);
 
   useEffect(() => {
@@ -62,11 +73,20 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
   return (
     <dialog
       ref={dialogRef}
+      {...({ closedby: "any" } as Record<string, string>)}
       onClose={onClose}
-      onClick={(e) => {
-        if (e.target === dialogRef.current) {
+      onPointerDown={(e) => {
+        if ("closedBy" in HTMLDialogElement.prototype) return;
+        const dialog = dialogRef.current;
+        pressedOutsideRef.current = Boolean(dialog && isPointerOutsideDialog(e, dialog));
+      }}
+      onPointerUp={(e) => {
+        if ("closedBy" in HTMLDialogElement.prototype) return;
+        const dialog = dialogRef.current;
+        if (pressedOutsideRef.current && dialog && isPointerOutsideDialog(e, dialog)) {
           onClose();
         }
+        pressedOutsideRef.current = false;
       }}
       aria-labelledby="unit-modal-title"
       className="indie-dialog m-auto max-h-[90vh] w-[calc(100%-1.5rem)] max-w-5xl overflow-y-auto rounded-2xl border-2 border-zinc-900 bg-[#fffdf7] p-0 text-zinc-900 shadow-[6px_6px_0px_#18181b] sm:w-[calc(100%-3rem)]"

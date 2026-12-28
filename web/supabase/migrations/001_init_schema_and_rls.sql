@@ -2,7 +2,7 @@
 -- RANBAND_MANAGER — Initial Schema, Indexes & Row Level Security (RLS)
 -- Target: Supabase PostgreSQL (15+/17+)
 -- Security Model:
---   * Public Signup disabled in Supabase Auth; Lead provisions 12 accounts.
+--   * Public Signup disabled in Supabase Auth; Lead provisions 13 accounts.
 --   * Active members (is_active = true) can SELECT all portal tables & COMMENT.
 --   * Only members of the project's owning team OR system_role = 'lead' can
 --     INSERT / UPDATE / DELETE projects, project_tasks, and project_docs.

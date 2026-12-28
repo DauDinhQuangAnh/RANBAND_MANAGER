@@ -437,19 +437,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         vibeTags: ["Vocal", "Âm nhạc"],
       },
       {
-        id: "an-nguyen",
-        name: "Nguyên",
-        roleTitle: "Vocal • Ban Âm nhạc",
-        shortRole: "Vocal",
-        avatarEmojiSerious: "🎤",
-        avatarEmojiChaotic: "🤭",
-        bioSerious:
-          "Đảm nhận Vocal trong Ban Âm nhạc — cùng anh em xây dựng những tiết mục Live Session chân thật và truyền cảm.",
-        bioChaotic:
-          "Mang chất giọng riêng đầy năng lượng vào từng buổi tập và ghi hình của Rắn Band.",
-        vibeTags: ["Vocal", "Âm nhạc"],
-      },
-      {
         id: "an-tieu-tan",
         name: "Tiêu Tân",
         roleTitle: "Vocal • Ban Âm nhạc",
