@@ -492,32 +492,24 @@ export function PublicBandShowcase() {
           </div>
         </section>
 
-        {/* 4. GÓC CỘNG ĐỒNG & THIỆN NGUYỆN (TINH GỌN) */}
+        {/* 4. GÓC CỘNG ĐỒNG & THIỆN NGUYỆN — COMING SOON */}
         <section
           id="thien-nguyen"
           className="scroll-mt-24 indie-card rounded-3xl bg-emerald-50 p-6 sm:p-8"
         >
-          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <div className="max-w-2xl space-y-2.5">
+          <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+            <div className="space-y-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-zinc-900 bg-white px-3 py-1 text-xs font-extrabold text-emerald-900">
                 <HeartHandshake className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-                Hướng tới cộng đồng
+                Cộng đồng &amp; Thiện nguyện
               </span>
               <h2 className="font-display text-2xl font-extrabold text-zinc-900">
-                Thiện nguyện — Chia sẻ những bữa ăn ấm áp
+                Dự án Thiện nguyện Rắn Band
               </h2>
-              <p className="text-sm leading-relaxed text-zinc-700">
-                Bên cạnh âm nhạc và những chuyến đi vui vẻ, Rắn Band ấp ủ hành trình tự tay chuẩn bị
-                những phần ăn, thức uống sạch sẽ để trao gửi trước cổng bệnh viện tại{" "}
-                <strong>Đồng Nai</strong> — lan tỏa chút ấm áp từ chính niềm vui của tuổi trẻ.
-              </p>
             </div>
-            <div className="shrink-0 rounded-2xl border-2 border-zinc-900 bg-white px-5 py-4 text-center shadow-[3px_3px_0px_#18181b]">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
-                Dự án dài hạn
-              </p>
-              <p className="mt-1 font-display text-lg font-extrabold text-zinc-900">
-                Đang ươm mầm
+            <div className="shrink-0 rounded-2xl border-2 border-zinc-900 bg-zinc-900 px-6 py-3.5 text-center shadow-[4px_4px_0px_#facc15]">
+              <p className="font-display text-lg font-extrabold uppercase tracking-widest text-[#facc15]">
+                Coming Soon
               </p>
             </div>
           </div>
