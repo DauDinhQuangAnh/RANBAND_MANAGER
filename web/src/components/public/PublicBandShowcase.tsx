@@ -3,12 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight,
   ArrowUpRight,
-  Award,
   Compass,
-  Crown,
-  GraduationCap,
   Guitar,
   HeartHandshake,
   Lock,
@@ -19,7 +15,6 @@ import {
   Phone,
   Play,
   Sparkles,
-  Users,
 } from "lucide-react";
 import {
   BAND_META,
@@ -50,187 +45,62 @@ export function PublicBandShowcase() {
     setModalOpen(true);
   }
 
-  function renderLeaderSpotlightCard(unit: LeadershipUnit) {
+  function renderPosterCard(unit: LeadershipUnit) {
     const cutoutSrc = isChaotic
       ? unit.leaderPhotoChaotic || unit.leaderPhotoSerious
       : unit.leaderPhotoSerious || unit.leaderPhotoChaotic;
+    const cornerLabel = unit.id === "leader" ? unit.badge : unit.unitName;
 
     return (
       <button
         key={unit.id}
         type="button"
         onClick={() => setSelectedUnit(unit)}
-        className={`indie-btn group grid w-full grid-cols-1 overflow-hidden rounded-3xl text-left transition-colors md:grid-cols-12 ${
-          isChaotic ? "bg-violet-50/95" : "bg-white"
-        }`}
-      >
-        {/* Cột trái: Khung chân dung lớn cho ảnh tách nền của Leader */}
-        <div
-          className={`relative flex min-h-[320px] flex-col justify-between overflow-hidden border-b-2 border-zinc-900 md:col-span-5 md:min-h-[370px] md:border-b-0 md:border-r-2 ${unit.accentBg}`}
-        >
-          <MemberStageBackdrop theme={unit.id} isChaotic={isChaotic} />
-
-          <div className="relative z-20 flex items-center justify-between gap-2 p-4">
-            <span className="inline-flex items-center gap-1.5 rounded-lg border-2 border-zinc-900 bg-zinc-900 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#facc15] shadow-[2px_2px_0px_#ff5722]">
-              <Crown className="h-3.5 w-3.5" aria-hidden="true" />
-              {unit.badge}
-            </span>
-          </div>
-
-          <div className="relative z-10 flex flex-1 items-end justify-center px-4 pt-2">
-            {cutoutSrc ? (
-              <img
-                src={cutoutSrc}
-                alt={unit.leaderName}
-                className="h-[290px] w-auto object-contain object-bottom drop-shadow-[0_14px_18px_rgba(24,24,27,0.36)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[325px]"
-              />
-            ) : (
-              <div className="mb-7 flex flex-col items-center justify-center text-center">
-                <div className="flex h-32 w-32 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-6xl shadow-[5px_5px_0px_#18181b] transition-transform duration-300 group-hover:-translate-y-1">
-                  <span aria-hidden="true">
-                    {isChaotic ? unit.leaderEmojiChaotic : unit.leaderEmojiSerious}
-                  </span>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Cột phải: Thông tin hoành tráng của Leader (IT + Dấu ấn UIT) */}
-        <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-7">
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md border border-zinc-900 bg-orange-100 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-orange-950">
-                {unit.cardTitle}
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-md border border-zinc-900/20 bg-zinc-100 px-2.5 py-0.5 text-[11px] font-bold text-zinc-700">
-                <GraduationCap className="h-3.5 w-3.5 text-zinc-800" aria-hidden="true" />
-                ĐH CNTT – ĐHQG-HCM (UIT)
-              </span>
-            </div>
-
-            <div>
-              <h3 className="font-display text-2xl font-extrabold tracking-tight text-zinc-900 group-hover:text-[#ff5722] sm:text-3xl">
-                {unit.leaderName}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-700 sm:text-base">
-                {isChaotic ? unit.shortTaglineChaotic : unit.shortTaglineSerious}
-              </p>
-            </div>
-
-            {unit.leaderHighlights && unit.leaderHighlights.length > 0 ? (
-              <div className="space-y-2 pt-1">
-                <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-zinc-500">
-                  <Award className="h-3.5 w-3.5 text-[#ff5722]" aria-hidden="true" />
-                  Dấu ấn hoạt động nổi bật (2021 – 2024)
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {unit.leaderHighlights.map((hl) => (
-                    <span
-                      key={hl}
-                      className="rounded-xl border-2 border-zinc-900 bg-[#fffdf7] px-3 py-1.5 text-xs font-extrabold text-zinc-900 shadow-[2px_2px_0px_#18181b]"
-                    >
-                      {hl}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </div>
-
-          <div className="mt-6 flex items-center justify-between border-t-2 border-zinc-900/10 pt-4 text-sm font-extrabold text-zinc-900">
-            <span>
-              Xem hồ sơ chi tiết &amp; {unit.members[0]?.experiences?.length ?? 0} dấu mốc UIT
-            </span>
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border-2 border-zinc-900 bg-[#facc15] transition group-hover:translate-x-1 group-hover:bg-[#ff5722] group-hover:text-white">
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </span>
-          </div>
-        </div>
-      </button>
-    );
-  }
-
-  function renderUnitCard(unit: LeadershipUnit, isFeaturedLeader: boolean) {
-    const cutoutSrc = isChaotic
-      ? unit.leaderPhotoChaotic || unit.leaderPhotoSerious
-      : unit.leaderPhotoSerious || unit.leaderPhotoChaotic;
-
-    return (
-      <button
-        key={unit.id}
-        type="button"
-        onClick={() => setSelectedUnit(unit)}
-        className={`indie-btn group flex h-full w-full flex-col overflow-hidden rounded-3xl text-left transition-colors ${
+        aria-label={`${unit.leaderName} — ${cornerLabel}`}
+        className={`indie-btn group flex h-full w-full flex-col overflow-hidden rounded-3xl text-center transition-colors ${
           isChaotic ? "bg-violet-50/90" : "bg-white"
         }`}
       >
-        {/* Khung chân dung dọc cỡ lớn đồng bộ hiệu ứng sân khấu theo từng Ban */}
+        {/* Khung chân dung Poster đồng đều cho cả Leader & 3 Trưởng Ban */}
         <div
-          className={`relative flex w-full flex-col justify-between overflow-hidden border-b-2 border-zinc-900 ${
-            isFeaturedLeader ? "h-80 sm:h-[340px]" : "h-72 sm:h-80"
-          } ${unit.accentBg}`}
+          className={`relative flex h-80 w-full flex-col justify-between overflow-hidden border-b-2 border-zinc-900 sm:h-[340px] ${unit.accentBg}`}
         >
           <MemberStageBackdrop theme={unit.id} isChaotic={isChaotic} />
 
-          {/* Top badges */}
-          <div className="relative z-20 flex items-center justify-between gap-2 p-4">
+          {/* Nhãn góc trên trái tối giản, đồng nhất 4 thẻ */}
+          <div className="relative z-20 flex items-center justify-start p-3.5">
             <span className="rounded-lg border-2 border-zinc-900 bg-white px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-zinc-900 shadow-[2px_2px_0px_#18181b]">
-              {unit.badge}
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-full border-2 border-zinc-900 bg-white/95 px-2.5 py-0.5 text-xs font-extrabold text-zinc-900">
-              <Users className="h-3.5 w-3.5" aria-hidden="true" />
-              {unit.members.length}
+              {cornerLabel}
             </span>
           </div>
 
-          {/* Ảnh tách nền (đứng sát đáy) hoặc huy hiệu trung tâm (căn giữa trong vòng hào quang) */}
+          {/* Ảnh tách nền (đứng sát đáy) hoặc huy hiệu trung tâm */}
           <div
             className={`relative z-10 flex flex-1 justify-center px-4 ${
-              cutoutSrc ? "items-end" : "items-center pb-5"
+              cutoutSrc ? "items-end" : "items-center pb-6"
             }`}
           >
             {cutoutSrc ? (
               <img
                 src={cutoutSrc}
                 alt={unit.leaderName}
-                className="max-h-full w-auto object-contain object-bottom drop-shadow-[0_14px_18px_rgba(24,24,27,0.34)] transition-transform duration-300 group-hover:scale-[1.04]"
+                className="h-[275px] w-auto object-contain object-bottom drop-shadow-[0_14px_18px_rgba(24,24,27,0.34)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[295px]"
               />
             ) : (
-              <div className="flex flex-col items-center justify-center text-center">
-                <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-5xl shadow-[5px_5px_0px_#18181b] transition-transform duration-300 group-hover:-translate-y-1">
-                  <span aria-hidden="true">
-                    {isChaotic ? unit.leaderEmojiChaotic : unit.leaderEmojiSerious}
-                  </span>
-                </div>
+              <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-5xl shadow-[5px_5px_0px_#18181b] transition-transform duration-300 group-hover:-translate-y-1">
+                <span aria-hidden="true">
+                  {isChaotic ? unit.leaderEmojiChaotic : unit.leaderEmojiSerious}
+                </span>
               </div>
             )}
           </div>
         </div>
 
-        {/* Phần nội dung dưới thẻ */}
-        <div className="flex flex-1 flex-col justify-between p-5">
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-wider text-[#ff5722]">
-              {unit.cardTitle}
-            </p>
-            <h3 className="mt-1 font-display text-xl font-extrabold leading-snug text-zinc-900 group-hover:text-[#ff5722]">
-              {unit.leaderName}
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-700">
-              {isChaotic ? unit.shortTaglineChaotic : unit.shortTaglineSerious}
-            </p>
-          </div>
-
-          <div className="mt-5 flex items-center justify-between border-t border-zinc-200 pt-3.5 text-xs font-extrabold text-zinc-900">
-            <span>
-              {isFeaturedLeader ? "Xem chi tiết Leader" : "Xem Ban & Thành viên"}
-            </span>
-            <ArrowRight
-              className="h-4 w-4 transition group-hover:translate-x-1 group-hover:text-[#ff5722]"
-              aria-hidden="true"
-            />
-          </div>
+        {/* Chỉ giữ tên thành viên gọn sạch, không chú thích — bấm vào xem toàn bộ chi tiết */}
+        <div className="px-4 py-3.5">
+          <h3 className="font-display text-lg font-extrabold leading-snug text-zinc-900 group-hover:text-[#ff5722] sm:text-xl">
+            {unit.leaderName}
+          </h3>
         </div>
       </button>
     );
@@ -439,16 +309,16 @@ export function PublicBandShowcase() {
             </h2>
           </div>
 
-          {/* Hàng 1: Leader đứng 1 hàng riêng chính giữa — Spotlight Card hoành tráng */}
+          {/* Hàng 1: Leader đứng chính giữa với đúng kích thước đồng đều như 3 thẻ bên dưới */}
           {leaderUnit ? (
-            <div className="mx-auto max-w-4xl">
-              {renderLeaderSpotlightCard(leaderUnit)}
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              <div className="md:col-start-2">{renderPosterCard(leaderUnit)}</div>
             </div>
           ) : null}
 
-          {/* Hàng 2: 3 thẻ Trưởng Ban cỡ lớn bên dưới */}
+          {/* Hàng 2: 3 thẻ Trưởng Ban đồng bộ kích thước & phong cách */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {departmentUnits.map((unit) => renderUnitCard(unit, false))}
+            {departmentUnits.map((unit) => renderPosterCard(unit))}
           </div>
         </section>
 
