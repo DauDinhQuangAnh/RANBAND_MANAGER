@@ -49,6 +49,10 @@ export async function signInAction(
   });
 
   if (error || !data.user) {
+    if (error?.status === 429)
+      return { ok: false, message: "Bạn thử đăng nhập quá nhiều lần. Vui lòng chờ một lát." };
+    if (!error?.status || error.status >= 500 || error.status === 401 || error.status === 403)
+      return { ok: false, message: "Chưa kết nối được dịch vụ đăng nhập. Vui lòng thử lại sau." };
     return {
       ok: false,
       message: "Sai tên đăng nhập hoặc mật khẩu. Nhắn Lead Quang Anh nếu bạn quên mật khẩu nhé!",
