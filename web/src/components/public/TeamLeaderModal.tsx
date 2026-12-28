@@ -131,13 +131,13 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                           {isChaotic ? member.avatarEmojiChaotic : member.avatarEmojiSerious}
                         </div>
                         <div className="min-w-0">
-                          <p className="truncate font-display text-sm font-extrabold text-zinc-900 group-hover:text-[#ff5722]">
+                          <p className="font-display text-sm font-extrabold leading-snug text-zinc-900 group-hover:text-[#ff5722]">
                             {member.name}
                           </p>
-                          <p className="truncate text-xs font-semibold text-zinc-600">
+                          <p className="mt-0.5 text-xs font-semibold leading-snug text-zinc-600">
                             {member.shortRole}
                           </p>
-                          <p className="truncate text-[11px] text-zinc-500">
+                          <p className="mt-0.5 text-[11px] text-zinc-500">
                             Biệt danh: {member.nickname}
                           </p>
                         </div>

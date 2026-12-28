@@ -85,6 +85,7 @@ export function PublicBandShowcase() {
             </button>
             <Link
               href="/portal"
+              prefetch={false}
               className="indie-btn inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 px-3 py-1.5 text-xs font-bold text-white"
             >
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -273,18 +274,20 @@ export function PublicBandShowcase() {
                     </span>
                   </div>
 
-                  <div className="mt-4 flex items-center gap-3">
+                  <div className="mt-4 flex items-start gap-3">
                     <div
-                      className={`flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border-2 border-zinc-900 text-2xl shadow-[2px_2px_0px_#18181b] ${unit.accentBg}`}
+                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-zinc-900 text-2xl shadow-[2px_2px_0px_#18181b] ${unit.accentBg}`}
                       aria-hidden="true"
                     >
                       {isChaotic ? unit.leaderEmojiChaotic : unit.leaderEmojiSerious}
                     </div>
                     <div className="min-w-0">
-                      <h3 className="truncate font-display text-base font-extrabold text-zinc-900 group-hover:text-[#ff5722]">
+                      <h3 className="font-display text-base font-extrabold leading-snug text-zinc-900 group-hover:text-[#ff5722]">
                         {unit.leaderName}
                       </h3>
-                      <p className="truncate text-xs font-bold text-zinc-600">{unit.cardTitle}</p>
+                      <p className="mt-0.5 text-xs font-bold leading-snug text-zinc-600">
+                        {unit.cardTitle}
+                      </p>
                     </div>
                   </div>
 
@@ -516,6 +519,7 @@ export function PublicBandShowcase() {
           </div>
           <Link
             href="/portal"
+            prefetch={false}
             className="inline-flex items-center gap-1.5 rounded-xl border-2 border-zinc-900 bg-zinc-100 px-3.5 py-2 text-xs font-extrabold text-zinc-900 hover:bg-[#facc15]"
           >
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
