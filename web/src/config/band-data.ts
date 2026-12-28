@@ -161,8 +161,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
       "BCH Đoàn khoa HTTT UIT",
       "Đội CTXH & Mùa Hè Xanh UIT",
     ],
-    leaderPhotoSerious: null,
-    leaderPhotoChaotic: null,
+    leaderPhotoSerious: "/images/members/quang-anh.webp",
+    leaderPhotoChaotic: "/images/members/quang-anh.webp",
     leaderEmojiSerious: "⚡",
     leaderEmojiChaotic: "🫡",
     shortTaglineSerious:
@@ -186,6 +186,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         currentJob: "IT (Công nghệ Thông tin)",
         educationLabel: "Trường Đại học Công nghệ Thông tin – ĐHQG-HCM (UIT)",
         isLeaderOrHead: true,
+        photoSerious: "/images/members/quang-anh.webp",
+        photoChaotic: "/images/members/quang-anh.webp",
         avatarEmojiSerious: "⚡",
         avatarEmojiChaotic: "🫡",
         bioSerious:

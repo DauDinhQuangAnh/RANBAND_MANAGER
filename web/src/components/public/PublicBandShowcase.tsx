@@ -93,12 +93,12 @@ export function PublicBandShowcase() {
             ) : null}
           </div>
 
-          <div className="relative z-10 flex flex-1 items-end justify-center px-5">
+          <div className="relative z-10 flex flex-1 items-end justify-center px-4 pt-2">
             {cutoutSrc ? (
               <img
                 src={cutoutSrc}
                 alt={unit.leaderName}
-                className="max-h-full w-auto object-contain object-bottom drop-shadow-[0_14px_16px_rgba(24,24,27,0.3)] transition-transform duration-300 group-hover:scale-[1.04]"
+                className="h-[290px] w-auto object-contain object-bottom drop-shadow-[0_14px_16px_rgba(24,24,27,0.3)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[325px]"
               />
             ) : (
               <div className="mb-7 flex flex-col items-center justify-center text-center">
