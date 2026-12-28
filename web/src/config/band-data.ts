@@ -166,9 +166,9 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     leaderEmojiSerious: "⚡",
     leaderEmojiChaotic: "🫡",
     shortTaglineSerious:
-      "Làm Data Analysis nhưng mang trọn máu nghệ thuật và phong trào sinh viên UIT — người giữ nhịp kết nối các ban và dẫn dắt hành trình dài hơi của Rắn Band.",
+      "Làm Data Analysis, mang máu nghệ thuật UIT và giữ nhịp chung cho Rắn Band.",
     shortTaglineChaotic:
-      "Ban ngày soi dữ liệu Data Analysis cực nghiêm túc, tối về mở kèo tụ tập, nhắc lịch anh em và bị cả band trêu nhiều nhất.",
+      "Ban ngày soi số liệu Data Analysis, cuối tuần mở kèo và bị cả band trêu nhiều nhất.",
     unitDescription:
       "Phụ trách kết nối giữa các ban, giữ lửa tinh thần chung và định hình màu sắc cho từng dự án âm nhạc, khám phá địa phương cũng như các hoạt động cộng đồng của Rắn Band.",
     unitHighlights: [
