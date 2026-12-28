@@ -308,19 +308,25 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                 ) : null}
               </div>
 
-              {/* Timeline Kinh nghiệm hoạt động CLB / Đoàn - Hội (nếu có) */}
-              {selectedMember.experiences && selectedMember.experiences.length > 0 ? (
-                <div className="space-y-4 rounded-2xl border-2 border-zinc-900 bg-white p-5 shadow-[3px_3px_0px_#18181b]">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-zinc-900/10 pb-3">
-                    <h4 className="flex items-center gap-2 font-display text-base font-extrabold text-zinc-900">
-                      <Award className="h-5 w-5 text-[#ff5722]" aria-hidden="true" />
-                      Hành trình & Kinh nghiệm hoạt động CLB
-                    </h4>
+              {/* Hành trình & Kinh nghiệm hoạt động CLB — đồng bộ cho mọi thành viên */}
+              <div className="space-y-4 rounded-2xl border-2 border-zinc-900 bg-white p-5 shadow-[3px_3px_0px_#18181b]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-zinc-900/10 pb-3">
+                  <h4 className="flex items-center gap-2 font-display text-base font-extrabold text-zinc-900">
+                    <Award className="h-5 w-5 text-[#ff5722]" aria-hidden="true" />
+                    Hành trình &amp; Kinh nghiệm hoạt động CLB
+                  </h4>
+                  {selectedMember.experiences && selectedMember.experiences.length > 0 ? (
                     <span className="rounded-full border border-zinc-900 bg-[#facc15] px-2.5 py-0.5 text-[11px] font-extrabold">
                       {selectedMember.experiences.length} dấu mốc nổi bật
                     </span>
-                  </div>
+                  ) : (
+                    <span className="rounded-full border border-zinc-900 bg-zinc-100 px-2.5 py-0.5 text-[11px] font-bold text-zinc-600">
+                      Đang cập nhật
+                    </span>
+                  )}
+                </div>
 
+                {selectedMember.experiences && selectedMember.experiences.length > 0 ? (
                   <ol className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
                     {selectedMember.experiences.map((exp) => (
                       <li
@@ -348,8 +354,13 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                       </li>
                     ))}
                   </ol>
-                </div>
-              ) : null}
+                ) : (
+                  <div className="rounded-xl border-2 border-dashed border-zinc-900/25 bg-[#fffdf7] px-4 py-5 text-center text-sm font-medium text-zinc-600">
+                    Đang cập nhật các dấu mốc hoạt động, CLB và thành tích nổi bật của{" "}
+                    <strong className="text-zinc-900">{selectedMember.name}</strong>.
+                  </div>
+                )}
+              </div>
 
               {/* Liên hệ nhanh (nếu có) */}
               {selectedMember.contact ? (
