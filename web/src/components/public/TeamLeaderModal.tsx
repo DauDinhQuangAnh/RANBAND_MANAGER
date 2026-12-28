@@ -323,34 +323,6 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                 </div>
               ) : null}
 
-              {/* Chỉ số vui */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border-2 border-zinc-900 bg-white p-3.5">
-                  <div className="flex items-center justify-between text-xs font-extrabold">
-                    <span>Năng lượng sân khấu</span>
-                    <span>{selectedMember.stats.energy}/10</span>
-                  </div>
-                  <div className="mt-2 h-2.5 overflow-hidden rounded-full border border-zinc-900 bg-[#fffdf7]">
-                    <div
-                      className="h-full bg-[#ff5722]"
-                      style={{ width: `${selectedMember.stats.energy * 10}%` }}
-                    />
-                  </div>
-                </div>
-                <div className="rounded-xl border-2 border-zinc-900 bg-white p-3.5">
-                  <div className="flex items-center justify-between text-xs font-extrabold">
-                    <span>Độ hài hước</span>
-                    <span>{selectedMember.stats.comedy}/10</span>
-                  </div>
-                  <div className="mt-2 h-2.5 overflow-hidden rounded-full border border-zinc-900 bg-[#fffdf7]">
-                    <div
-                      className="h-full bg-[#16a34a]"
-                      style={{ width: `${selectedMember.stats.comedy * 10}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
-
               {/* Liên hệ nhanh (nếu có) */}
               {selectedMember.contact ? (
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-zinc-900 bg-[#facc15]/40 p-4">

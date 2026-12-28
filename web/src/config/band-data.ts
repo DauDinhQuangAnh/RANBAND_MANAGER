@@ -43,10 +43,6 @@ export interface PublicMemberProfile {
     email: string;
     emailHref: string;
   };
-  stats: {
-    energy: number; // 1 - 10
-    comedy: number; // 1 - 10
-  };
 }
 
 export interface LeadershipUnit {
@@ -244,7 +240,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
           email: "ddqa2208@gmail.com",
           emailHref: "mailto:ddqa2208@gmail.com",
         },
-        stats: { energy: 10, comedy: 9 },
       },
     ],
   },
@@ -286,7 +281,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         bioChaotic: "Mỗi lần mở miệng là ra thêm ba kịch bản lầy lội khiến cả nhóm cười không ngậm được mồm.",
         signatureLine: "Cứ tự nhiên đi, khoảnh khắc tự nhiên nhất mới là khoảnh khắc viral!",
         vibeTags: ["Kịch bản", "Bắt trend", "Truyền thông"],
-        stats: { energy: 9, comedy: 10 },
       },
       {
         id: "tt-02",
@@ -300,7 +294,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         bioChaotic: "Đi đâu cũng cầm máy sẵn — đồng đội vừa lộ biểu cảm lạ là thành meme ngay.",
         signatureLine: "Đứng yên 3 giây, góc này lên hình bao đẹp!",
         vibeTags: ["Ghi hình", "Ánh sáng", "Hậu trường"],
-        stats: { energy: 8, comedy: 9 },
       },
       {
         id: "tt-03",
@@ -314,7 +307,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         bioChaotic: "Trả lời bình luận mặn hơn cả muối biển, luôn sẵn sàng bắt chuyện với mọi người.",
         signatureLine: "Nhắn gì tụi mình cũng rep hết nha!",
         vibeTags: ["Tương tác", "Cộng đồng", "Hài hước"],
-        stats: { energy: 9, comedy: 9 },
       },
     ],
   },
@@ -356,7 +348,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         bioChaotic: "Lên dây đàn hết 15 phút, đánh sai một nốt là cười nguyên buổi tập.",
         signatureLine: "Cảm xúc thật quan trọng hơn mọi kỹ thuật!",
         vibeTags: ["Guitar", "Phối bài", "Acoustic"],
-        stats: { energy: 9, comedy: 8 },
       },
       {
         id: "an-02",
@@ -370,7 +361,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         bioChaotic: "Chỉ cần đập một tiếng 'BÙM' là cả nhóm lập tức chuyển từ tấu hài sang diễn sâu.",
         signatureLine: "Nhịp chắc thì bài nào cũng cuốn!",
         vibeTags: ["Cajon", "Giữ nhịp", "Năng lượng"],
-        stats: { energy: 10, comedy: 9 },
       },
       {
         id: "an-03",
@@ -384,7 +374,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         bioChaotic: "Chuyên gia đổi điệu bất ngờ để thử độ nhịn cười của ca sĩ.",
         signatureLine: "Thêm một hợp âm màu là cả bài khác hẳn liền.",
         vibeTags: ["Organ", "Hòa âm", "Sáng tạo"],
-        stats: { energy: 8, comedy: 9 },
       },
       {
         id: "an-04",
@@ -398,7 +387,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         bioChaotic: "Đang hát cực phiêu mà lỡ nhìn mặt đồng đội là bật cười ngay lập tức.",
         signatureLine: "Hát như đang tâm sự cùng hội bạn thân!",
         vibeTags: ["Vocal", "Live Session", "Cảm xúc"],
-        stats: { energy: 9, comedy: 8 },
       },
     ],
   },
@@ -440,7 +428,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         bioChaotic: "Hỏi quán ăn ngon hay góc chill nào ở Đồng Nai là đọc vanh vách trong 3 giây.",
         signatureLine: "Đi đâu cũng được, miễn là vui và đầy đủ đồ nghề!",
         vibeTags: ["Khám phá", "Tổ chức", "Chu đáo"],
-        stats: { energy: 9, comedy: 9 },
       },
       {
         id: "hc-02",
@@ -454,7 +441,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         bioChaotic: "Mở ba lô ra cái gì cũng có, từ dây đàn dự phòng cho tới đồ ăn vặt cứu đói.",
         signatureLine: "Một chút chuẩn bị kỹ giúp cả nhóm thoải mái cháy hết mình!",
         vibeTags: ["Hậu cần", "Thiện nguyện", "Tận tâm"],
-        stats: { energy: 8, comedy: 8 },
       },
     ],
   },
