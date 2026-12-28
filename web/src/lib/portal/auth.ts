@@ -1,45 +1,57 @@
 import { cache } from "react";
+import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import type { ProfileRow, TeamRole } from "@/types/database";
+import type { ProfileRow, TeamRole, TeamRow } from "@/types/database";
 
 export interface PortalViewer {
   profile: ProfileRow;
   teamMemberships: Array<{ team_id: string; team_role: TeamRole }>;
   teamIds: Set<string>;
+  teams: TeamRow[];
   isLead: boolean;
 }
 
 /**
- * Xác thực & tải hồ sơ thành viên 1 lần duy nhất cho mỗi HTTP request (React.cache).
+ * Xác thực & tải hồ sơ thành viên + danh sách Ban trong CÙNG 1 đợt song song (React.cache).
+ * - Fast-path: bỏ qua ngay nếu trình duyệt chưa có cookie phiên Supabase (giúp /portal/login tải tức thì).
+ * - Dùng getClaims() xác thực JWT cục bộ (nhanh hơn getUser() qua mạng ~150-300ms mỗi lượt chuyển trang).
  */
 export const getPortalViewer = cache(async (): Promise<PortalViewer | null> => {
   if (!isSupabaseConfigured()) {
     return null;
   }
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
+  const cookieStore = await cookies();
+  const hasAuthCookie = cookieStore
+    .getAll()
+    .some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
 
-  if (authError || !user) {
+  if (!hasAuthCookie) {
     return null;
   }
 
-  const [profileResult, membershipResult] = await Promise.all([
+  const supabase = await createClient();
+  const { data: claimsData, error: claimsError } = await supabase.auth.getClaims();
+  const userId = typeof claimsData?.claims?.sub === "string" ? claimsData.claims.sub : null;
+
+  if (claimsError || !userId) {
+    return null;
+  }
+
+  const [profileResult, membershipResult, teamsResult] = await Promise.all([
     supabase
       .from("profiles")
       .select(
         "id, username, display_name, nickname, instrument_role, system_role, is_active, created_at, updated_at"
       )
-      .eq("id", user.id)
+      .eq("id", userId)
       .maybeSingle(),
+    supabase.from("team_members").select("team_id, team_role").eq("user_id", userId),
     supabase
-      .from("team_members")
-      .select("team_id, team_role")
-      .eq("user_id", user.id),
+      .from("teams")
+      .select("id, slug, name, description, badge_color, created_at")
+      .order("name", { ascending: true }),
   ]);
 
   if (profileResult.error || !profileResult.data || !profileResult.data.is_active) {
@@ -57,6 +69,7 @@ export const getPortalViewer = cache(async (): Promise<PortalViewer | null> => {
     profile,
     teamMemberships: memberships,
     teamIds: new Set(memberships.map((m) => m.team_id)),
+    teams: (teamsResult.data ?? []) as TeamRow[],
     isLead: profile.system_role === "lead",
   };
 });

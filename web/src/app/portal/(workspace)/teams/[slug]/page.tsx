@@ -13,11 +13,8 @@ export default async function TeamProjectsPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params;
-  const [viewer, dashboard] = await Promise.all([
-    getPortalViewer(),
-    listPortalDashboardData(slug),
-  ]);
+  const [{ slug }, viewer] = await Promise.all([params, getPortalViewer()]);
+  const dashboard = await listPortalDashboardData(slug, viewer?.teams);
 
   if (!dashboard.activeTeam) {
     notFound();

@@ -44,7 +44,10 @@ export async function listTeams(): Promise<TeamRow[]> {
   return (data ?? []) as TeamRow[];
 }
 
-export async function listPortalDashboardData(teamSlug?: string): Promise<{
+export async function listPortalDashboardData(
+  teamSlug?: string,
+  cachedTeams?: TeamRow[]
+): Promise<{
   teams: TeamRow[];
   activeTeam: TeamRow | null;
   projects: ProjectSummaryView[];
@@ -53,10 +56,12 @@ export async function listPortalDashboardData(teamSlug?: string): Promise<{
   const supabase = await createClient();
 
   const [teamsRes, projectsRes, tasksRes, commentsRes] = await Promise.all([
-    supabase
-      .from("teams")
-      .select("id, slug, name, description, badge_color, created_at")
-      .order("name", { ascending: true }),
+    cachedTeams
+      ? Promise.resolve({ data: cachedTeams, error: null })
+      : supabase
+          .from("teams")
+          .select("id, slug, name, description, badge_color, created_at")
+          .order("name", { ascending: true }),
     supabase
       .from("projects")
       .select(

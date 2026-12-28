@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getPortalViewer } from "@/lib/portal/auth";
-import { listTeams } from "@/lib/portal/queries";
 import { PortalShell } from "@/components/portal/PortalShell";
 import { SetupRequiredCard } from "@/components/portal/SetupRequiredCard";
 
@@ -21,13 +20,11 @@ export default async function PortalWorkspaceLayout({
     redirect("/portal/login");
   }
 
-  const teams = await listTeams();
-
   return (
     <PortalShell
       profile={viewer.profile}
       userTeamIds={Array.from(viewer.teamIds)}
-      teams={teams}
+      teams={viewer.teams}
     >
       {children}
     </PortalShell>

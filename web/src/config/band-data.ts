@@ -75,15 +75,15 @@ export const BAND_META = {
   logoPath: null as string | null,
   heroSerious: {
     badge: "ĐỒNG NAI • ÂM NHẠC & TRẢI NGHIỆM",
-    headline: "Chơi nhạc hết mình, rong chơi hết đất Đồng Nai.",
+    headlineLines: ["Chơi nhạc hết mình,", "rong chơi đất Đồng Nai."] as [string, string],
     subtext:
-      "Rắn Band là nơi những người bạn tụ lại để hát mộc qua các số Live Session, khám phá góc vui ở Đồng Nai và lan tỏa năng lượng tích cực.",
+      "Hát mộc qua các số Live Session, khám phá góc vui Đồng Nai và lan tỏa năng lượng tích cực.",
   },
   heroChaotic: {
     badge: "CHẾ ĐỘ BẤT ỔN ĐANG BẬT",
-    headline: "Lên hình thì cực sâu, tắt máy thì tấu hài không trượt nhịp nào.",
+    headlineLines: ["Lên hình cực sâu,", "tắt máy cực lầy."] as [string, string],
     subtext:
-      "Một tập thể lúc nào cũng ồn ào, hẹn tập hay lạc sang quán trà sữa — nhưng hễ bắt nhịp vào bài là cháy tới bến!",
+      "Tập nhạc thì nghiêm túc, nghỉ giải lao thì tấu hài — cứ bật nhạc lên là cháy hết mình!",
   },
   channels: {
     facebook: {

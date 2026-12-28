@@ -9,10 +9,8 @@ import { ProjectCard } from "@/components/portal/ProjectCard";
 export const dynamic = "force-dynamic";
 
 export default async function PortalDashboardPage() {
-  const [viewer, dashboard] = await Promise.all([
-    getPortalViewer(),
-    listPortalDashboardData(),
-  ]);
+  const viewer = await getPortalViewer();
+  const dashboard = await listPortalDashboardData(undefined, viewer?.teams);
 
   const editableTeams = dashboard.teams.filter((t) => canEditTeam(viewer, t.id));
 

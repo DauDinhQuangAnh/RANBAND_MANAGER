@@ -117,8 +117,9 @@ export function PublicBandShowcase() {
                 </span>
               </div>
 
-              <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-                {heroCopy.headline}
+              <h1 className="font-display text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-5xl">
+                <span className="block">{heroCopy.headlineLines[0]}</span>
+                <span className="block">{heroCopy.headlineLines[1]}</span>
               </h1>
 
               <p className="max-w-2xl text-base leading-relaxed text-zinc-700 sm:text-lg">
