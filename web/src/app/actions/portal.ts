@@ -6,33 +6,22 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured, usernameToInternalEmail } from "@/lib/supabase/env";
 import { canEditTeam, getPortalViewer } from "@/lib/portal/auth";
-import { parseVietnamDatetimeInput, sanitizeHttpUrl } from "@/lib/portal/format";
-import type { DocType, ProjectStatus } from "@/types/database";
+import { parseVietnamDatetimeInput, sanitizeHttpUrl, TASK_KIND } from "@/lib/portal/format";
 
 export interface ActionState {
   ok: boolean;
   message: string;
+  path?: string;
+  stamp?: string;
 }
 
-const VALID_STATUSES: ReadonlySet<string> = new Set([
-  "planned",
-  "in_progress",
-  "review",
-  "done",
-]);
+const VALID_STATUSES: ReadonlySet<string> = new Set(["planned", "in_progress", "review", "done"]);
 
 const VALID_DOC_TYPES: ReadonlySet<string> = new Set(["note", "link", "script"]);
 
-function revalidatePortalRoutes(projectId?: string, teamSlug?: string) {
-  revalidatePath("/portal");
-  if (projectId) revalidatePath(`/portal/projects/${projectId}`);
-  if (teamSlug) revalidatePath(`/portal/teams/${teamSlug}`);
-  revalidatePath("/portal/admin");
-}
-
 export async function signInAction(
   _prev: ActionState | null,
-  formData: FormData
+  formData: FormData,
 ): Promise<ActionState> {
   if (!isSupabaseConfigured()) {
     return {
@@ -41,11 +30,13 @@ export async function signInAction(
     };
   }
 
-  const rawUsername = String(formData.get("username") ?? "").trim().toLowerCase();
+  const rawUsername = String(formData.get("username") ?? "")
+    .trim()
+    .toLowerCase();
   const password = String(formData.get("password") ?? "");
   const nextPath = String(formData.get("next") ?? "/portal");
 
-  if (!rawUsername || !password) {
+  if (!/^[a-z0-9_]{3,32}$/.test(rawUsername) || !password) {
     return { ok: false, message: "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu." };
   }
 
@@ -65,7 +56,7 @@ export async function signInAction(
   }
 
   // Đảm bảo tài khoản có hồ sơ active trong bảng profiles
-  const { data: profile } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from("profiles")
     .select("is_active")
     .eq("id", data.user.id)
@@ -75,12 +66,16 @@ export async function signInAction(
     await supabase.auth.signOut({ scope: "local" });
     return {
       ok: false,
-      message: "Tài khoản này đang tạm khóa hoặc chưa được Lead kích hoạt.",
+      message: profileError
+        ? "Chưa tải được hồ sơ. Vui lòng thử lại."
+        : "Tài khoản này đang tạm khóa hoặc chưa được Lead kích hoạt.",
     };
   }
 
   const safeRedirect =
-    nextPath.startsWith("/portal") && !nextPath.startsWith("//") ? nextPath : "/portal";
+    /^\/portal(?:\/|\?|$)/.test(nextPath) && !nextPath.startsWith("/portal/login")
+      ? nextPath
+      : "/portal";
   redirect(safeRedirect);
 }
 
@@ -92,493 +87,326 @@ export async function signOutAction(): Promise<void> {
   redirect("/portal/login");
 }
 
-export async function createProjectAction(
-  _prev: ActionState | null,
-  formData: FormData
-): Promise<ActionState> {
-  const viewer = await getPortalViewer();
-  if (!viewer) return { ok: false, message: "Vui lòng đăng nhập lại." };
-
-  const teamId = String(formData.get("team_id") ?? "").trim();
-  const title = String(formData.get("title") ?? "").trim();
-  const summary = String(formData.get("summary") ?? "").trim();
-  const rawStatus = String(formData.get("status") ?? "planned").trim();
-  const deadline = parseVietnamDatetimeInput(String(formData.get("deadline") ?? ""));
-
-  if (!teamId || title.length < 2 || title.length > 160) {
-    return { ok: false, message: "Tên Project cần từ 2 đến 160 ký tự và phải chọn Ban phụ trách." };
-  }
-  if (!VALID_STATUSES.has(rawStatus)) {
-    return { ok: false, message: "Trạng thái Project không hợp lệ." };
-  }
-  if (!canEditTeam(viewer, teamId)) {
-    return { ok: false, message: "Chỉ thành viên thuộc Ban này hoặc Lead mới được tạo Project." };
-  }
-
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("projects")
-    .insert({
-      team_id: teamId,
-      title,
-      summary,
-      status: rawStatus as ProjectStatus,
-      deadline,
-      created_by: viewer.profile.id,
-    })
-    .select("id")
-    .single();
-
-  if (error || !data) {
-    return { ok: false, message: `Không tạo được Project: ${error?.message ?? "Lỗi không xác định"}` };
-  }
-
-  revalidatePortalRoutes(data.id);
-  redirect(`/portal/projects/${data.id}`);
+const fail = (message: string): ActionState => ({ ok: false, message });
+function saved(message = "Đã lưu.", path?: string): ActionState {
+  revalidatePath("/portal", "layout");
+  return { ok: true, message, path };
+}
+function field(data: FormData, key: string) {
+  return String(data.get(key) ?? "").trim();
+}
+function writeError(e: { message: string; code?: string } | null) {
+  const known: Record<string, string> = {
+    unfinished_tasks: "Còn việc chưa xong. Hoàn tất các việc trước khi đóng dự án.",
+    invalid_assignee: "Hãy chọn thành viên đang hoạt động trong Ban phụ trách hoặc Lead.",
+    project_closed: "Mở lại dự án trước khi thêm hoặc mở lại công việc.",
+    schedule_required: "Chọn ngày giờ cho lịch hoạt động.",
+    invalid_teams: "Trưởng Ban phải là thành viên của Ban đó.",
+  };
+  if (!e) return fail("Dữ liệu đã thay đổi hoặc bạn không còn quyền sửa. Hãy tải lại.");
+  if (e.code === "23505") return fail("Dữ liệu đã tồn tại. Kiểm tra lại thông tin.");
+  return fail(known[e.message] ?? "Không lưu được. Kiểm tra dữ liệu, quyền truy cập và thử lại.");
 }
 
-export async function updateProjectAction(
-  _prev: ActionState | null,
-  formData: FormData
-): Promise<ActionState> {
+async function context(data: FormData, edit = true) {
   const viewer = await getPortalViewer();
-  if (!viewer) return { ok: false, message: "Vui lòng đăng nhập lại." };
-
-  const projectId = String(formData.get("project_id") ?? "").trim();
-  const teamId = String(formData.get("team_id") ?? "").trim();
-  const title = String(formData.get("title") ?? "").trim();
-  const summary = String(formData.get("summary") ?? "").trim();
-  const rawStatus = String(formData.get("status") ?? "in_progress").trim();
-  const deadline = parseVietnamDatetimeInput(String(formData.get("deadline") ?? ""));
-  const currentVersion = Number(formData.get("version") ?? 1);
-
-  if (!projectId || !teamId || title.length < 2 || title.length > 160) {
-    return { ok: false, message: "Dữ liệu cập nhật Project không hợp lệ." };
-  }
-  if (!VALID_STATUSES.has(rawStatus)) {
-    return { ok: false, message: "Trạng thái không hợp lệ." };
-  }
-  if (!canEditTeam(viewer, teamId)) {
-    return { ok: false, message: "Bạn không thuộc Ban phụ trách Project này nên chỉ có quyền xem và Comment." };
-  }
-
-  const supabase = await createClient();
-  const { data, error } = await supabase
+  if (!viewer) return null;
+  const db = await createClient();
+  const projectId = field(data, "project_id");
+  const { data: p, error } = await db
     .from("projects")
-    .update({
-      title,
-      summary,
-      status: rawStatus as ProjectStatus,
-      deadline,
-      version: currentVersion + 1,
-    })
+    .select("id,team_id,status")
     .eq("id", projectId)
-    .eq("version", currentVersion)
+    .maybeSingle();
+  if (error || !p || (edit && !canEditTeam(viewer, p.team_id))) return null;
+  return { db, viewer, projectId, project: p };
+}
+
+export async function saveProject(data: FormData): Promise<ActionState> {
+  const viewer = await getPortalViewer();
+  if (!viewer) return fail("Phiên đã hết hạn.");
+  const id = field(data, "project_id"),
+    team = field(data, "team_id"),
+    title = field(data, "title"),
+    status = field(data, "status");
+  if (!canEditTeam(viewer, team)) return fail("Bạn không có quyền sửa trong Ban này.");
+  const work_code = field(data, "work_code").toUpperCase() || null;
+  if (work_code && !/^[A-Z0-9][A-Z0-9_-]{0,31}$/.test(work_code))
+    return fail("Mã gồm chữ không dấu, số, gạch ngang hoặc gạch dưới.");
+  if (title.length < 2 || title.length > 160 || !VALID_STATUSES.has(status))
+    return fail("Tên hoặc trạng thái dự án không hợp lệ.");
+  const deadline = parseVietnamDatetimeInput(field(data, "deadline"));
+  if (field(data, "deadline") && !deadline) return fail("Hạn dự án không hợp lệ.");
+  if (!viewer.workflows && work_code) return fail("Cần nâng cấp dữ liệu để lưu mã đợt.");
+  const payload = {
+    title,
+    status,
+    deadline,
+    ...(viewer.workflows ? { work_code } : {}),
+    summary: field(data, "summary"),
+  };
+  const db = await createClient();
+  if (!viewer.workflows && id && status === "done") {
+    const open = await db
+      .from("project_tasks")
+      .select("id")
+      .eq("project_id", id)
+      .eq("is_done", false)
+      .limit(1);
+    if (open.error) return writeError(open.error);
+    if (open.data?.length) return fail("Cần hoàn tất các việc trước khi đóng dự án.");
+  }
+  const version = Number(field(data, "version"));
+  if (id && (!Number.isInteger(version) || version < 1)) return fail("Thiếu phiên bản dự án.");
+  const q = id
+    ? db
+        .from("projects")
+        .update({ ...payload, version: version + 1 })
+        .eq("id", id)
+        .eq("team_id", team)
+        .eq("version", version)
+    : db.from("projects").insert({ ...payload, team_id: team, created_by: viewer.profile.id });
+  const result = await q.select("id").maybeSingle();
+  if (result.error || !result.data) return writeError(result.error);
+  return saved("Đã lưu dự án.", id ? undefined : "/portal/projects/" + result.data.id);
+}
+
+export async function saveTask(data: FormData): Promise<ActionState> {
+  const ctx = await context(data);
+  if (!ctx) return fail("Không thể xác nhận quyền sửa dự án.");
+  const { db, projectId } = ctx;
+  const id = field(data, "task_id"),
+    title = field(data, "title"),
+    kind = field(data, "kind");
+  const due_at = parseVietnamDatetimeInput(field(data, "due_at"));
+  if (!title || title.length > 200 || !Object.hasOwn(TASK_KIND, kind))
+    return fail("Tên hoặc loại việc không hợp lệ.");
+  if ((kind !== "task" || field(data, "due_at")) && !due_at) return fail("Cần ngày giờ hợp lệ.");
+  const assignee_id = field(data, "assignee_id") || null;
+  if (!ctx.viewer.workflows) {
+    if (kind !== "task") return fail("Cần nâng cấp dữ liệu để phân loại lịch.");
+    if (ctx.project.status === "done") return fail("Mở lại dự án trước khi sửa công việc.");
+    if (assignee_id) {
+      const person = await db
+        .from("profiles")
+        .select("system_role, team_members(team_id)")
+        .eq("id", assignee_id)
+        .eq("is_active", true)
+        .maybeSingle();
+      if (
+        person.error ||
+        !person.data ||
+        (person.data.system_role !== "lead" &&
+          !person.data.team_members.some(
+            (m: { team_id: string }) => m.team_id === ctx.project.team_id,
+          ))
+      )
+        return fail("Hãy chọn thành viên trong Ban hoặc Lead.");
+    }
+  }
+  const payload = { title, ...(ctx.viewer.workflows ? { kind } : {}), due_at, assignee_id };
+  const q = id
+    ? db
+        .from("project_tasks")
+        .update(payload)
+        .eq("id", id)
+        .eq("project_id", projectId)
+        .eq("updated_at", field(data, "stamp"))
+    : db.from("project_tasks").insert({ ...payload, project_id: projectId });
+  const r = await q.select("id").maybeSingle();
+  return r.error || !r.data ? writeError(r.error) : saved("Đã lưu công việc.");
+}
+
+export async function toggleTask(data: FormData) {
+  const ctx = await context(data);
+  if (!ctx) return fail("Không thể xác nhận quyền cập nhật.");
+  if (ctx.project.status === "done" && field(data, "next_done") !== "true")
+    return fail("Mở lại dự án trước khi mở lại việc.");
+  const r = await ctx.db
+    .from("project_tasks")
+    .update({ is_done: field(data, "next_done") === "true" })
+    .eq("id", field(data, "task_id"))
+    .eq("project_id", ctx.projectId)
+    .eq("updated_at", field(data, "stamp"))
+    .select("id,updated_at")
+    .maybeSingle();
+  return r.error || !r.data ? writeError(r.error) : { ...saved(), stamp: r.data.updated_at };
+}
+
+export async function saveDoc(data: FormData) {
+  const ctx = await context(data);
+  if (!ctx) return fail("Không thể xác nhận quyền cập nhật.");
+  const id = field(data, "doc_id"),
+    title = field(data, "title"),
+    doc_type = field(data, "doc_type"),
+    content_md = field(data, "content_md");
+  const raw = field(data, "external_url"),
+    external_url = sanitizeHttpUrl(raw);
+  if (!VALID_DOC_TYPES.has(doc_type) || title.length < 2 || title.length > 160)
+    return fail("Tên hoặc loại tài liệu không hợp lệ.");
+  if ((raw || doc_type === "link") && !external_url)
+    return fail("Cần liên kết http hoặc https hợp lệ.");
+  if (!external_url && !content_md) return fail("Nhập nội dung hoặc liên kết tài liệu.");
+  const payload = { title, doc_type, content_md, external_url, updated_by: ctx.viewer.profile.id };
+  const q = id
+    ? ctx.db
+        .from("project_docs")
+        .update(payload)
+        .eq("id", id)
+        .eq("project_id", ctx.projectId)
+        .eq("updated_at", field(data, "stamp"))
+    : ctx.db.from("project_docs").insert({ ...payload, project_id: ctx.projectId });
+  const r = await q.select("id").maybeSingle();
+  return r.error || !r.data ? writeError(r.error) : saved("Đã lưu tài liệu.");
+}
+
+export async function addComment(data: FormData) {
+  const ctx = await context(data, false);
+  if (!ctx) return fail("Không thể xác nhận quyền góp ý.");
+  const body = field(data, "body");
+  if (!body || body.length > 2000) return fail("Bình luận cần từ 1 đến 2000 ký tự.");
+  const reply_to = field(data, "reply_to") || null;
+  if (!ctx.viewer.workflows && reply_to) return fail("Cần nâng cấp dữ liệu để trả lời.");
+  const { error } = await ctx.db.from("project_comments").insert({
+    body,
+    author_id: ctx.viewer.profile.id,
+    project_id: ctx.projectId,
+    ...(ctx.viewer.workflows ? { reply_to } : {}),
+  });
+  return error ? writeError(error) : saved("Đã gửi bình luận.");
+}
+
+export async function removeItem(data: FormData) {
+  const table = field(data, "table");
+  if (!["projects", "project_tasks", "project_docs", "project_comments"].includes(table))
+    return fail("Loại dữ liệu không hợp lệ.");
+  const ctx = await context(data, table !== "project_comments");
+  if (!ctx) return fail("Không thể xác nhận quyền xóa.");
+  const q = ctx.db.from(table).delete().eq("id", field(data, "id"));
+  if (table === "projects") q.eq("id", ctx.projectId);
+  else q.eq("project_id", ctx.projectId);
+  if (table === "project_comments" && !ctx.viewer.isLead) q.eq("author_id", ctx.viewer.profile.id);
+  const r = await q.eq("updated_at", field(data, "stamp")).select("id").maybeSingle();
+  return r.error || !r.data
+    ? writeError(r.error)
+    : saved("Đã xóa.", table === "projects" ? "/portal" : undefined);
+}
+
+export async function saveTeam(data: FormData) {
+  if (!(await getPortalViewer())?.isLead) return fail("Chỉ Lead có quyền quản lý Ban.");
+  const id = field(data, "id"),
+    name = field(data, "name"),
+    slug = field(data, "slug"),
+    badge_color = field(data, "badge_color");
+  if (name.length < 2 || name.length > 80 || !/^#[a-f0-9]{6}$/i.test(badge_color))
+    return fail("Kiểm tra tên và màu Ban.");
+  const db = await createClient(),
+    values = { name, badge_color, description: field(data, "description") };
+  const q = id
+    ? db.from("teams").update(values).eq("id", id)
+    : db.from("teams").insert({ ...values, slug });
+  const r = await q.select("id").maybeSingle();
+  return r.error || !r.data ? writeError(r.error) : saved("Đã lưu Ban.");
+}
+
+export async function saveMember(data: FormData) {
+  const viewer = await getPortalViewer();
+  if (!viewer?.isLead) return fail("Chỉ Lead có quyền quản lý tài khoản.");
+  if (!viewer.workflows) return fail("Cần nâng cấp dữ liệu để phân Ban.");
+  const db = await createClient();
+  const full_name = field(data, "display_name"),
+    username = field(data, "username").toLowerCase();
+  const teams = Array.from(new Set(data.getAll("team_ids").map(String)));
+  const heads = Array.from(new Set(data.getAll("head_ids").map(String)));
+  if (full_name.length < 2 || full_name.length > 80) return fail("Tên cần từ 2 đến 80 ký tự.");
+  if (heads.some((id) => !teams.includes(id)))
+    return fail("Hãy chọn Ban tương ứng cho Trưởng Ban.");
+  const params = {
+    full_name,
+    alias_name: field(data, "nickname"),
+    instrument: field(data, "instrument_role"),
+    team_ids: teams,
+    head_ids: heads,
+  };
+  const member_id = field(data, "user_id");
+  if (member_id) {
+    const r = await db.rpc("save_portal_member", { member_id, ...params });
+    return r.error ? writeError(r.error) : saved("Đã lưu thông tin và phân Ban.");
+  }
+  const password = String(data.get("password") ?? "");
+  if (!/^[a-z0-9_]{3,32}$/.test(username) || password.length < 12)
+    return fail("Kiểm tra tên đăng nhập và mật khẩu (ít nhất 12 ký tự).");
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY?.trim())
+    return fail("Chưa cấu hình quyền cấp tài khoản.");
+  const admin = createAdminClient();
+  const { data: created, error } = await admin.auth.admin.createUser({
+    email: usernameToInternalEmail(username),
+    password,
+    email_confirm: true,
+  });
+  if (error || !created.user)
+    return fail("Không cấp được tài khoản. Kiểm tra username và cấu hình Auth.");
+  const result = await db.rpc("save_portal_member", {
+    ...params,
+    member_id: created.user.id,
+    new_username: username,
+  });
+  if (result.error) {
+    // A lost response can mean the transaction was committed. Check before rollback.
+    const check = await admin.from("profiles").select("id").eq("id", created.user.id).maybeSingle();
+    if (check.error)
+      return fail("Chưa xác định được trạng thái hồ sơ. Kiểm tra Auth và hồ sơ trước khi thử lại.");
+    if (!check.data) {
+      const rollback = await admin.auth.admin.deleteUser(created.user.id);
+      return rollback.error
+        ? fail("Chưa tạo được hồ sơ. Hãy kiểm tra tài khoản còn lại trong Auth.")
+        : writeError(result.error);
+    }
+  }
+  return saved("Đã cấp tài khoản và phân Ban.");
+}
+
+export async function changePassword(data: FormData) {
+  if (!(await getPortalViewer())?.isLead) return fail("Chỉ Lead được đặt lại mật khẩu.");
+  const password = String(data.get("password") ?? "");
+  if (password.length < 12) return fail("Mật khẩu cần ít nhất 12 ký tự.");
+  const id = field(data, "user_id");
+  const db = await createClient();
+  const check = await db.from("profiles").select("id").eq("id", id).maybeSingle();
+  if (!check.data || check.error) return fail("Không tìm thấy thành viên.");
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY?.trim())
+    return fail("Chưa cấu hình quyền đổi mật khẩu.");
+  const { error } = await createAdminClient().auth.admin.updateUserById(id, { password });
+  return error ? fail("Không đổi được mật khẩu.") : saved("Đã đổi mật khẩu.");
+}
+
+export async function toggleActive(data: FormData) {
+  const viewer = await getPortalViewer();
+  const id = field(data, "user_id");
+  if (!viewer?.isLead || id === viewer.profile.id)
+    return fail("Không thể thay đổi trạng thái này.");
+  const db = await createClient();
+  const next = field(data, "next") === "true";
+  const r = await db
+    .from("profiles")
+    .update({ is_active: next })
+    .eq("id", id)
+    .eq("is_active", !next)
     .select("id")
     .maybeSingle();
-
-  if (error) {
-    return { ok: false, message: `Không thể lưu thay đổi: ${error.message}` };
-  }
-  if (!data) {
-    return {
-      ok: false,
-      message: "Project vừa được thành viên khác cập nhật hoặc bạn không có quyền sửa. Hãy tải lại trang.",
-    };
-  }
-
-  revalidatePortalRoutes(projectId);
-  return { ok: true, message: "Đã lưu cập nhật Project thành công." };
+  return r.error || !r.data
+    ? writeError(r.error)
+    : saved(next ? "Đã mở khóa." : "Đã khóa tài khoản.");
 }
 
-export async function deleteProjectAction(formData: FormData): Promise<void> {
-  const viewer = await getPortalViewer();
-  if (!viewer) redirect("/portal/login");
-
-  const projectId = String(formData.get("project_id") ?? "").trim();
-  const teamId = String(formData.get("team_id") ?? "").trim();
-  if (!projectId || !canEditTeam(viewer, teamId)) {
-    redirect(`/portal/projects/${projectId}`);
-  }
-
-  const supabase = await createClient();
-  await supabase.from("projects").delete().eq("id", projectId);
-
-  revalidatePortalRoutes();
-  redirect("/portal");
-}
-
-export async function createTaskAction(
-  _prev: ActionState | null,
-  formData: FormData
-): Promise<ActionState> {
-  const viewer = await getPortalViewer();
-  if (!viewer) return { ok: false, message: "Vui lòng đăng nhập lại." };
-
-  const projectId = String(formData.get("project_id") ?? "").trim();
-  const teamId = String(formData.get("team_id") ?? "").trim();
-  const title = String(formData.get("title") ?? "").trim();
-  const assigneeId = String(formData.get("assignee_id") ?? "").trim() || null;
-  const dueAt = parseVietnamDatetimeInput(String(formData.get("due_at") ?? ""));
-
-  if (!projectId || title.length < 1 || title.length > 200) {
-    return { ok: false, message: "Tên đầu việc không được để trống (tối đa 200 ký tự)." };
-  }
-  if (!canEditTeam(viewer, teamId)) {
-    return { ok: false, message: "Chỉ thành viên Ban phụ trách mới được thêm đầu việc." };
-  }
-
-  const supabase = await createClient();
-  const { error } = await supabase.from("project_tasks").insert({
-    project_id: projectId,
-    title,
-    assignee_id: assigneeId,
-    due_at: dueAt,
-  });
-
-  if (error) return { ok: false, message: `Lỗi thêm đầu việc: ${error.message}` };
-
-  revalidatePortalRoutes(projectId);
-  return { ok: true, message: "Đã thêm đầu việc mới." };
-}
-
-export async function toggleTaskAction(formData: FormData): Promise<void> {
-  const viewer = await getPortalViewer();
-  if (!viewer) return;
-
-  const taskId = String(formData.get("task_id") ?? "").trim();
-  const projectId = String(formData.get("project_id") ?? "").trim();
-  const teamId = String(formData.get("team_id") ?? "").trim();
-  const nextDone = String(formData.get("next_done") ?? "") === "true";
-
-  if (!taskId || !projectId || !canEditTeam(viewer, teamId)) return;
-
-  const supabase = await createClient();
-  await supabase.from("project_tasks").update({ is_done: nextDone }).eq("id", taskId);
-  revalidatePortalRoutes(projectId);
-}
-
-export async function deleteTaskAction(formData: FormData): Promise<void> {
-  const viewer = await getPortalViewer();
-  if (!viewer) return;
-
-  const taskId = String(formData.get("task_id") ?? "").trim();
-  const projectId = String(formData.get("project_id") ?? "").trim();
-  const teamId = String(formData.get("team_id") ?? "").trim();
-  if (!taskId || !projectId || !canEditTeam(viewer, teamId)) return;
-
-  const supabase = await createClient();
-  await supabase.from("project_tasks").delete().eq("id", taskId);
-  revalidatePortalRoutes(projectId);
-}
-
-export async function createDocAction(
-  _prev: ActionState | null,
-  formData: FormData
-): Promise<ActionState> {
-  const viewer = await getPortalViewer();
-  if (!viewer) return { ok: false, message: "Vui lòng đăng nhập lại." };
-
-  const projectId = String(formData.get("project_id") ?? "").trim();
-  const teamId = String(formData.get("team_id") ?? "").trim();
-  const title = String(formData.get("title") ?? "").trim();
-  const rawDocType = String(formData.get("doc_type") ?? "note").trim();
-  const contentMd = String(formData.get("content_md") ?? "").trim();
-  const rawExternalUrl = String(formData.get("external_url") ?? "").trim();
-
-  if (!projectId || title.length < 2 || title.length > 160) {
-    return { ok: false, message: "Tiêu đề tài liệu cần từ 2 đến 160 ký tự." };
-  }
-  if (!VALID_DOC_TYPES.has(rawDocType)) {
-    return { ok: false, message: "Loại tài liệu không hợp lệ." };
-  }
-  if (!canEditTeam(viewer, teamId)) {
-    return { ok: false, message: "Chỉ thành viên Ban phụ trách mới được thêm tài liệu." };
-  }
-
-  let safeUrl: string | null = null;
-  if (rawExternalUrl) {
-    safeUrl = sanitizeHttpUrl(rawExternalUrl);
-    if (!safeUrl) {
-      return { ok: false, message: "Đường link tài liệu phải bắt đầu bằng https:// hoặc http://." };
-    }
-  }
-
-  const supabase = await createClient();
-  const { error } = await supabase.from("project_docs").insert({
-    project_id: projectId,
-    title,
-    doc_type: rawDocType as DocType,
-    content_md: contentMd,
-    external_url: safeUrl,
-    updated_by: viewer.profile.id,
-  });
-
-  if (error) return { ok: false, message: `Không thêm được tài liệu: ${error.message}` };
-
-  revalidatePortalRoutes(projectId);
-  return { ok: true, message: "Đã lưu tài liệu vào Project." };
-}
-
-export async function deleteDocAction(formData: FormData): Promise<void> {
-  const viewer = await getPortalViewer();
-  if (!viewer) return;
-
-  const docId = String(formData.get("doc_id") ?? "").trim();
-  const projectId = String(formData.get("project_id") ?? "").trim();
-  const teamId = String(formData.get("team_id") ?? "").trim();
-  if (!docId || !projectId || !canEditTeam(viewer, teamId)) return;
-
-  const supabase = await createClient();
-  await supabase.from("project_docs").delete().eq("id", docId);
-  revalidatePortalRoutes(projectId);
-}
-
-export async function createCommentAction(
-  _prev: ActionState | null,
-  formData: FormData
-): Promise<ActionState> {
-  const viewer = await getPortalViewer();
-  if (!viewer) return { ok: false, message: "Vui lòng đăng nhập lại." };
-
-  const projectId = String(formData.get("project_id") ?? "").trim();
-  const body = String(formData.get("body") ?? "").trim();
-
-  if (!projectId || body.length < 1 || body.length > 2000) {
-    return { ok: false, message: "Nội dung bình luận cần từ 1 đến 2000 ký tự." };
-  }
-
-  const supabase = await createClient();
-  const { error } = await supabase.from("project_comments").insert({
-    project_id: projectId,
-    author_id: viewer.profile.id,
-    body,
-  });
-
-  if (error) return { ok: false, message: `Không gửi được bình luận: ${error.message}` };
-
-  revalidatePortalRoutes(projectId);
-  return { ok: true, message: "Đã gửi góp ý!" };
-}
-
-export async function deleteCommentAction(formData: FormData): Promise<void> {
-  const viewer = await getPortalViewer();
-  if (!viewer) return;
-
-  const commentId = String(formData.get("comment_id") ?? "").trim();
-  const projectId = String(formData.get("project_id") ?? "").trim();
-  if (!commentId || !projectId) return;
-
-  const supabase = await createClient();
-  // RLS đảm bảo chỉ tác giả hoặc Lead mới xóa được bình luận này.
-  await supabase.from("project_comments").delete().eq("id", commentId);
-  revalidatePortalRoutes(projectId);
-}
-
-// ============================================================================
-// LEAD-ONLY ADMIN ACTIONS (/portal/admin)
-// ============================================================================
-
-export async function createTeamAction(
-  _prev: ActionState | null,
-  formData: FormData
-): Promise<ActionState> {
-  const viewer = await getPortalViewer();
-  if (!viewer?.isLead) return { ok: false, message: "Chỉ Lead mới có quyền tạo Ban." };
-
-  const name = String(formData.get("name") ?? "").trim();
-  const slug = String(formData.get("slug") ?? "")
-    .trim()
-    .toLowerCase();
-  const description = String(formData.get("description") ?? "").trim();
-  const badgeColor = String(formData.get("badge_color") ?? "#2563EB").trim();
-
-  if (name.length < 2 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-    return {
-      ok: false,
-      message: "Tên Ban tối thiểu 2 ký tự và slug chỉ gồm chữ thường không dấu + gạch ngang (VD: truyen-thong).",
-    };
-  }
-  if (!/^#[0-9A-Fa-f]{6}$/.test(badgeColor)) {
-    return { ok: false, message: "Mã màu không hợp lệ (định dạng #RRGGBB)." };
-  }
-
-  const supabase = await createClient();
-  const { error } = await supabase.from("teams").insert({
-    name,
-    slug,
-    description,
-    badge_color: badgeColor,
-  });
-
-  if (error) return { ok: false, message: `Lỗi tạo Ban: ${error.message}` };
-
-  revalidatePortalRoutes();
-  return { ok: true, message: `Đã tạo ${name}.` };
-}
-
-export async function createMemberAccountAction(
-  _prev: ActionState | null,
-  formData: FormData
-): Promise<ActionState> {
-  const viewer = await getPortalViewer();
-  if (!viewer?.isLead) return { ok: false, message: "Chỉ Lead mới được cấp tài khoản thành viên." };
-
-  const username = String(formData.get("username") ?? "")
-    .trim()
-    .toLowerCase();
-  const password = String(formData.get("password") ?? "");
-  const displayName = String(formData.get("display_name") ?? "").trim();
-  const nickname = String(formData.get("nickname") ?? "").trim();
-  const instrumentRole = String(formData.get("instrument_role") ?? "").trim();
-  const systemRole = String(formData.get("system_role") ?? "member") === "lead" ? "lead" : "member";
-  const selectedTeamIds = formData
-    .getAll("team_ids")
-    .map((v) => String(v).trim())
-    .filter(Boolean);
-
-  if (!/^[a-z0-9_]{3,32}$/.test(username)) {
-    return {
-      ok: false,
-      message: "Username cần 3–32 ký tự (chữ thường không dấu, số hoặc dấu gạch dưới _).",
-    };
-  }
-  if (password.length < 8) {
-    return { ok: false, message: "Mật khẩu cấp cho thành viên cần tối thiểu 8 ký tự." };
-  }
-  if (displayName.length < 2 || displayName.length > 80) {
-    return { ok: false, message: "Tên hiển thị cần từ 2 đến 80 ký tự." };
-  }
-
-  try {
-    const admin = createAdminClient();
-    const email = usernameToInternalEmail(username);
-
-    const { data: created, error: authErr } = await admin.auth.admin.createUser({
-      email,
-      password,
-      email_confirm: true,
-    });
-
-    if (authErr || !created.user) {
-      return { ok: false, message: `Không tạo được tài khoản Auth: ${authErr?.message ?? "Lỗi"}` };
-    }
-
-    const { error: profileErr } = await admin.from("profiles").insert({
-      id: created.user.id,
-      username,
-      display_name: displayName,
-      nickname,
-      instrument_role: instrumentRole,
-      system_role: systemRole,
-      is_active: true,
-    });
-
-    if (profileErr) {
-      await admin.auth.admin.deleteUser(created.user.id);
-      return { ok: false, message: `Không tạo được hồ sơ: ${profileErr.message}` };
-    }
-
-    if (selectedTeamIds.length > 0) {
-      await admin.from("team_members").insert(
-        selectedTeamIds.map((teamId) => ({
-          team_id: teamId,
-          user_id: created.user.id,
-          team_role: "member",
-        }))
-      );
-    }
-
-    revalidatePortalRoutes();
-    return { ok: true, message: `Đã cấp tài khoản @${username} cho ${displayName}.` };
-  } catch (err) {
-    return {
-      ok: false,
-      message: err instanceof Error ? err.message : "Thiếu cấu hình SUPABASE_SERVICE_ROLE_KEY.",
-    };
-  }
-}
-
-export async function updateMemberTeamsAction(formData: FormData): Promise<void> {
-  const viewer = await getPortalViewer();
-  if (!viewer?.isLead) return;
-
-  const userId = String(formData.get("user_id") ?? "").trim();
-  const teamIds = formData
-    .getAll("team_ids")
-    .map((v) => String(v).trim())
-    .filter(Boolean);
-
-  if (!userId) return;
-
-  const supabase = await createClient();
-  await supabase.from("team_members").delete().eq("user_id", userId);
-  if (teamIds.length > 0) {
-    await supabase.from("team_members").insert(
-      teamIds.map((teamId) => ({
-        team_id: teamId,
-        user_id: userId,
-        team_role: "member",
-      }))
-    );
-  }
-  revalidatePortalRoutes();
-}
-
-export async function resetMemberPasswordAction(
-  _prev: ActionState | null,
-  formData: FormData
-): Promise<ActionState> {
-  const viewer = await getPortalViewer();
-  if (!viewer?.isLead) return { ok: false, message: "Chỉ Lead mới được đặt lại mật khẩu." };
-
-  const userId = String(formData.get("user_id") ?? "").trim();
-  const newPassword = String(formData.get("new_password") ?? "");
-
-  if (!userId || newPassword.length < 8) {
-    return { ok: false, message: "Mật khẩu mới cần tối thiểu 8 ký tự." };
-  }
-
-  try {
-    const admin = createAdminClient();
-    const { error } = await admin.auth.admin.updateUserById(userId, {
-      password: newPassword,
-    });
-    if (error) return { ok: false, message: `Lỗi đặt lại mật khẩu: ${error.message}` };
-    return { ok: true, message: "Đã đặt lại mật khẩu thành công." };
-  } catch (err) {
-    return {
-      ok: false,
-      message: err instanceof Error ? err.message : "Thiếu SUPABASE_SERVICE_ROLE_KEY.",
-    };
-  }
-}
-
-export async function toggleMemberActiveAction(formData: FormData): Promise<void> {
-  const viewer = await getPortalViewer();
-  if (!viewer?.isLead) return;
-
-  const userId = String(formData.get("user_id") ?? "").trim();
-  const nextActive = String(formData.get("next_active") ?? "") === "true";
-  if (!userId || userId === viewer.profile.id) return; // Tránh Lead tự khóa chính mình
-
-  const supabase = await createClient();
-  await supabase.from("profiles").update({ is_active: nextActive }).eq("id", userId);
-  revalidatePortalRoutes();
-}
-
-export async function markSuggestionReviewedAction(formData: FormData): Promise<void> {
-  const viewer = await getPortalViewer();
-  if (!viewer?.isLead) return;
-
-  const suggestionId = String(formData.get("suggestion_id") ?? "").trim();
-  const nextReviewed = String(formData.get("next_reviewed") ?? "") === "true";
-  if (!suggestionId) return;
-
-  const supabase = await createClient();
-  await supabase
+export async function markReviewed(data: FormData) {
+  if (!(await getPortalViewer())?.isLead) return fail("Chỉ Lead được duyệt thư.");
+  const db = await createClient();
+  const r = await db
     .from("public_suggestions")
-    .update({ is_reviewed: nextReviewed })
-    .eq("id", suggestionId);
-  revalidatePortalRoutes();
+    .update({ is_reviewed: field(data, "next") === "true" })
+    .eq("id", field(data, "id"))
+    .select("id")
+    .maybeSingle();
+  return r.error || !r.data ? writeError(r.error) : saved();
 }

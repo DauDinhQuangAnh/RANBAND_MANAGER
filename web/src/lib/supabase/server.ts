@@ -11,6 +11,11 @@ export async function createClient() {
   const cookieStore = await cookies();
 
   return createServerClient(env.url, env.key, {
+    cookieOptions: {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+    },
     cookies: {
       getAll() {
         return cookieStore.getAll();

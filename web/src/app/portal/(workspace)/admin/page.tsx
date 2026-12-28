@@ -18,6 +18,8 @@ export default async function PortalAdminPage() {
 
   return (
     <AdminPanelClient
+      workflows={viewer.workflows}
+      canProvision={!!process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()}
       teams={data.teams}
       profiles={data.profiles}
       memberships={data.memberships}

@@ -1,286 +1,167 @@
 import { createClient } from "@/lib/supabase/server";
 import type {
+  Activity,
   ProfileRow,
   ProjectCommentRow,
   ProjectDocRow,
   ProjectRow,
   ProjectTaskRow,
   PublicSuggestionRow,
+  Revision,
   TeamMemberRow,
   TeamRow,
 } from "@/types/database";
+import { canAssign, type Person, type Membership } from "./work";
+export { assemblePortalDashboardData, type ProjectSummaryView } from "./work";
 
-export interface ProjectSummaryView extends ProjectRow {
-  team: TeamRow | null;
-  taskTotal: number;
-  taskDone: number;
-  commentCount: number;
+type Client = Awaited<ReturnType<typeof createClient>>;
+function checked<T>(res: { error: unknown; data: T | null }): T {
+  if (res.error || !res.data) throw new Error("Không tải được dữ liệu Portal.");
+  return res.data;
 }
 
-export interface ProjectDetailView {
-  project: ProjectRow;
-  team: TeamRow | null;
-  tasks: Array<ProjectTaskRow & { assignee: Pick<ProfileRow, "id" | "display_name" | "nickname"> | null }>;
-  docs: Array<ProjectDocRow & { updater: Pick<ProfileRow, "id" | "display_name"> | null }>;
-  comments: Array<
-    ProjectCommentRow & {
-      author: Pick<ProfileRow, "id" | "display_name" | "nickname" | "system_role"> | null;
-      authorTeams: Array<Pick<TeamRow, "id" | "name" | "badge_color">>;
+// Request stable pages so a PostgREST response limit cannot silently truncate totals.
+async function all<T>(db: Client, table: string, columns = "*", projectId?: string) {
+  const rows: T[] = [];
+  const limit = 500;
+  while (true) {
+    const q = db.from(table).select(columns, { count: "exact" });
+    if (projectId) q.eq("project_id", projectId);
+    if (table === "project_tasks") q.order("due_at", { nullsFirst: false });
+    if (table === "projects") q.order("deadline", { nullsFirst: false });
+    const res = await q.order("id").range(rows.length, rows.length + limit - 1);
+    const batch = checked(res) as T[];
+    rows.push(...batch);
+    if (res.count !== null && rows.length >= res.count) return rows;
+    if (!batch.length) {
+      if (res.count !== null) throw new Error("Thiếu dữ liệu khi tải trang.");
+      return rows;
     }
-  >;
-  members: Array<Pick<ProfileRow, "id" | "display_name" | "nickname" | "username" | "system_role">>;
-}
-
-export async function listTeams(): Promise<TeamRow[]> {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("teams")
-    .select("id, slug, name, description, badge_color, created_at")
-    .order("name", { ascending: true });
-
-  if (error) {
-    throw new Error(`Không tải được danh sách Ban: ${error.message}`);
+    if (res.count === null && batch.length < limit) return rows;
   }
-  return (data ?? []) as TeamRow[];
 }
-
-export async function fetchPortalRawCollections(): Promise<{
-  projects: ProjectRow[];
-  tasks: Array<{ project_id: string; is_done: boolean }>;
-  comments: Array<{ project_id: string }>;
-}> {
-  const supabase = await createClient();
-  const [projectsRes, tasksRes, commentsRes] = await Promise.all([
-    supabase
-      .from("projects")
-      .select(
-        "id, team_id, title, summary, status, deadline, created_by, version, created_at, updated_at"
-      )
-      .order("deadline", { ascending: true, nullsFirst: false })
-      .order("updated_at", { ascending: false }),
-    supabase.from("project_tasks").select("project_id, is_done"),
-    supabase.from("project_comments").select("project_id"),
+async function directory(db: Client) {
+  const [people, memberships] = await Promise.all([
+    all<Person>(db, "profiles", "id,display_name,username,is_active,system_role,nickname"),
+    db
+      .from("team_members")
+      .select("team_id,user_id,team_role")
+      .then((r) => checked(r) as Membership[]),
   ]);
-
-  if (projectsRes.error) throw new Error(projectsRes.error.message);
-
   return {
-    projects: (projectsRes.data ?? []) as ProjectRow[],
-    tasks: (tasksRes.data ?? []) as Array<{ project_id: string; is_done: boolean }>,
-    comments: (commentsRes.data ?? []) as Array<{ project_id: string }>,
+    people: people.sort((a, b) => a.display_name.localeCompare(b.display_name, "vi")),
+    memberships,
   };
 }
-
-export function assemblePortalDashboardData(
-  teams: TeamRow[],
-  raw: {
-    projects: ProjectRow[];
-    tasks: Array<{ project_id: string; is_done: boolean }>;
-    comments: Array<{ project_id: string }>;
-  },
-  teamSlug?: string
-): {
-  teams: TeamRow[];
-  activeTeam: TeamRow | null;
-  projects: ProjectSummaryView[];
-  upcomingProjects: ProjectSummaryView[];
-} {
-  const teamMap = new Map(teams.map((t) => [t.id, t]));
-
-  const taskTotals = new Map<string, { total: number; done: number }>();
-  for (const row of raw.tasks) {
-    const current = taskTotals.get(row.project_id) ?? { total: 0, done: 0 };
-    current.total += 1;
-    if (row.is_done) current.done += 1;
-    taskTotals.set(row.project_id, current);
-  }
-
-  const commentCounts = new Map<string, number>();
-  for (const row of raw.comments) {
-    commentCounts.set(row.project_id, (commentCounts.get(row.project_id) ?? 0) + 1);
-  }
-
-  const activeTeam = teamSlug ? teams.find((t) => t.slug === teamSlug) ?? null : null;
-
-  const allEnriched: ProjectSummaryView[] = raw.projects.map((p) => {
-    const counts = taskTotals.get(p.id) ?? { total: 0, done: 0 };
-    return {
-      ...p,
-      team: teamMap.get(p.team_id) ?? null,
-      taskTotal: counts.total,
-      taskDone: counts.done,
-      commentCount: commentCounts.get(p.id) ?? 0,
-    };
-  });
-
-  const filteredProjects = activeTeam
-    ? allEnriched.filter((p) => p.team_id === activeTeam.id)
-    : allEnriched;
-
-  const sevenDaysAhead = Date.now() + 7 * 24 * 60 * 60 * 1000;
-  const upcomingProjects = filteredProjects.filter((p) => {
-    if (p.status === "done" || !p.deadline) return false;
-    return new Date(p.deadline).getTime() <= sevenDaysAhead;
-  });
-
-  return {
-    teams,
-    activeTeam,
-    projects: filteredProjects,
-    upcomingProjects,
-  };
-}
-
-export async function listPortalDashboardData(
-  teamSlug?: string,
-  cachedTeams?: TeamRow[]
-): Promise<{
-  teams: TeamRow[];
-  activeTeam: TeamRow | null;
-  projects: ProjectSummaryView[];
-  upcomingProjects: ProjectSummaryView[];
-}> {
-  const [teams, raw] = await Promise.all([
-    cachedTeams ? Promise.resolve(cachedTeams) : listTeams(),
-    fetchPortalRawCollections(),
+export async function fetchPortalRawCollections() {
+  const db = await createClient();
+  const [projects, tasks, comments, users] = await Promise.all([
+    all<ProjectRow>(db, "projects"),
+    all<ProjectTaskRow>(db, "project_tasks"),
+    all<{ project_id: string }>(db, "project_comments", "project_id"),
+    directory(db),
   ]);
-  return assemblePortalDashboardData(teams, raw, teamSlug);
+  return { projects, tasks, comments, ...users };
 }
-
-export async function getProjectDetail(projectId: string): Promise<ProjectDetailView | null> {
-  const supabase = await createClient();
-
-  const { data: project, error: projectErr } = await supabase
-    .from("projects")
-    .select(
-      "id, team_id, title, summary, status, deadline, created_by, version, created_at, updated_at"
-    )
-    .eq("id", projectId)
-    .maybeSingle();
-
-  if (projectErr || !project) {
-    return null;
-  }
-
-  const [teamsRes, tasksRes, docsRes, commentsRes, profilesRes, membershipsRes] =
-    await Promise.all([
-      supabase.from("teams").select("id, slug, name, description, badge_color, created_at"),
-      supabase
-        .from("project_tasks")
-        .select(
-          "id, project_id, title, assignee_id, due_at, is_done, sort_order, created_at, updated_at"
-        )
-        .eq("project_id", projectId)
-        .order("is_done", { ascending: true })
-        .order("sort_order", { ascending: true })
-        .order("due_at", { ascending: true, nullsFirst: false }),
-      supabase
-        .from("project_docs")
-        .select(
-          "id, project_id, title, doc_type, content_md, external_url, updated_by, created_at, updated_at"
-        )
-        .eq("project_id", projectId)
-        .order("updated_at", { ascending: false }),
-      supabase
-        .from("project_comments")
-        .select("id, project_id, author_id, body, created_at, updated_at")
-        .eq("project_id", projectId)
-        .order("created_at", { ascending: true }),
-      supabase
-        .from("profiles")
-        .select("id, username, display_name, nickname, system_role")
-        .eq("is_active", true)
-        .order("display_name", { ascending: true }),
-      supabase.from("team_members").select("team_id, user_id, team_role"),
-    ]);
-
-  const teams = (teamsRes.data ?? []) as TeamRow[];
-  const teamMap = new Map(teams.map((t) => [t.id, t]));
-
-  const profiles = (profilesRes.data ?? []) as Array<
-    Pick<ProfileRow, "id" | "username" | "display_name" | "nickname" | "system_role">
-  >;
-  const profileMap = new Map(profiles.map((p) => [p.id, p]));
-
-  const userTeamsMap = new Map<string, Array<Pick<TeamRow, "id" | "name" | "badge_color">>>();
-  for (const row of (membershipsRes.data ?? []) as Array<Pick<TeamMemberRow, "team_id" | "user_id">>) {
-    const team = teamMap.get(row.team_id);
-    if (!team) continue;
-    const list = userTeamsMap.get(row.user_id) ?? [];
-    list.push({ id: team.id, name: team.name, badge_color: team.badge_color });
-    userTeamsMap.set(row.user_id, list);
-  }
-
-  return {
-    project: project as ProjectRow,
-    team: teamMap.get(project.team_id) ?? null,
-    tasks: ((tasksRes.data ?? []) as ProjectTaskRow[]).map((t) => {
-      const p = t.assignee_id ? profileMap.get(t.assignee_id) ?? null : null;
-      return {
-        ...t,
-        assignee: p ? { id: p.id, display_name: p.display_name, nickname: p.nickname } : null,
-      };
-    }),
-    docs: ((docsRes.data ?? []) as ProjectDocRow[]).map((d) => {
-      const u = d.updated_by ? profileMap.get(d.updated_by) ?? null : null;
-      return {
-        ...d,
-        updater: u ? { id: u.id, display_name: u.display_name } : null,
-      };
-    }),
-    comments: ((commentsRes.data ?? []) as ProjectCommentRow[]).map((c) => {
-      const a = profileMap.get(c.author_id) ?? null;
-      return {
-        ...c,
-        author: a
-          ? {
-              id: a.id,
-              display_name: a.display_name,
-              nickname: a.nickname,
-              system_role: a.system_role,
-            }
-          : null,
-        authorTeams: userTeamsMap.get(c.author_id) ?? [],
-      };
-    }),
-    members: profiles,
-  };
+export async function listResources() {
+  const db = await createClient();
+  return all<Pick<ProjectDocRow, "id" | "title" | "project_id" | "doc_type" | "updated_at">>(
+    db,
+    "project_docs",
+    "id,title,project_id,doc_type,updated_at",
+  );
 }
-
-export async function getAdminOverviewData(): Promise<{
-  teams: TeamRow[];
-  profiles: ProfileRow[];
-  memberships: TeamMemberRow[];
-  suggestions: PublicSuggestionRow[];
-}> {
-  const supabase = await createClient();
-  const [teamsRes, profilesRes, membershipsRes, suggestionsRes] = await Promise.all([
-    supabase
-      .from("teams")
-      .select("id, slug, name, description, badge_color, created_at")
-      .order("name", { ascending: true }),
-    supabase
-      .from("profiles")
-      .select(
-        "id, username, display_name, nickname, instrument_role, system_role, is_active, created_at, updated_at"
-      )
-      .order("system_role", { ascending: true })
-      .order("display_name", { ascending: true }),
-    supabase.from("team_members").select("team_id, user_id, team_role, joined_at"),
-    supabase
-      .from("public_suggestions")
-      .select("id, category, sender_name, content, location_hint, is_reviewed, created_at")
+export async function listActivity() {
+  const db = await createClient();
+  return checked(
+    await db
+      .from("portal_activity")
+      .select("*")
       .order("created_at", { ascending: false })
-      .limit(50),
+      .limit(100),
+  ) as Activity[];
+}
+
+export async function getProjectDetail(projectId: string) {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(projectId))
+    return null;
+  const db = await createClient();
+  const res = await db.from("projects").select("*").eq("id", projectId).maybeSingle();
+  if (res.error) throw new Error("Không tải được dự án.");
+  if (!res.data) return null;
+  const project = res.data as ProjectRow;
+  const [teams, tasks, docs, comments, { people, memberships }] = await Promise.all([
+    all<TeamRow>(db, "teams"),
+    all<ProjectTaskRow>(db, "project_tasks", "*", projectId),
+    all<ProjectDocRow>(db, "project_docs", "*", projectId),
+    all<ProjectCommentRow>(db, "project_comments", "*", projectId),
+    directory(db),
   ]);
-
-  if (teamsRes.error) throw new Error(teamsRes.error.message);
-  if (profilesRes.error) throw new Error(profilesRes.error.message);
-
+  const team = teams.find((t) => t.id === project.team_id);
+  const person = (id: string | null) => people.find((p) => p.id === id);
+  const members = people.filter((p) => canAssign(p, project.team_id, memberships));
   return {
-    teams: (teamsRes.data ?? []) as TeamRow[],
-    profiles: (profilesRes.data ?? []) as ProfileRow[],
-    memberships: (membershipsRes.data ?? []) as TeamMemberRow[],
-    suggestions: (suggestionsRes.data ?? []) as PublicSuggestionRow[],
+    project,
+    team,
+    members,
+    participants: people.filter((p) => p.is_active),
+    tasks: tasks
+      .sort((a, b) => Number(a.is_done) - Number(b.is_done) || a.sort_order - b.sort_order)
+      .map((t) => ({
+        ...t,
+        kind: t.kind ?? "task",
+        assignee: person(t.assignee_id),
+        invalid: !!t.assignee_id && !members.some((m) => m.id === t.assignee_id),
+      })),
+    docs: docs
+      .sort((a, b) => b.updated_at.localeCompare(a.updated_at))
+      .map((d) => ({ ...d, updater: person(d.updated_by) })),
+    comments: comments
+      .sort((a, b) => a.created_at.localeCompare(b.created_at))
+      .map((c) => ({
+        ...c,
+        author: person(c.author_id),
+        authorTeams: teams.filter((t) =>
+          memberships.some((m) => m.team_id === t.id && m.user_id === c.author_id),
+        ),
+      })),
+  };
+}
+export type ProjectDetailView = NonNullable<Awaited<ReturnType<typeof getProjectDetail>>>;
+export async function getRevisions(docId: string, page: number) {
+  const db = await createClient();
+  return checked(
+    await db
+      .from("doc_revisions")
+      .select("*")
+      .eq("doc_id", docId)
+      .order("updated_at", { ascending: false })
+      .order("id")
+      .range(page * 10, page * 10 + 10),
+  ) as Revision[];
+}
+export async function getAdminOverviewData() {
+  const db = await createClient();
+  const [teams, profiles, memberships, suggestions] = await Promise.all([
+    all<TeamRow>(db, "teams"),
+    all<ProfileRow>(db, "profiles"),
+    db
+      .from("team_members")
+      .select("*")
+      .then((r) => checked(r) as TeamMemberRow[]),
+    all<PublicSuggestionRow>(db, "public_suggestions"),
+  ]);
+  return {
+    teams: teams.sort((a, b) => a.name.localeCompare(b.name, "vi")),
+    profiles: profiles.sort(
+      (a, b) =>
+        a.system_role.localeCompare(b.system_role) ||
+        a.display_name.localeCompare(b.display_name, "vi"),
+    ),
+    memberships,
+    suggestions: suggestions.sort(
+      (a, b) =>
+        Number(a.is_reviewed) - Number(b.is_reviewed) || b.created_at.localeCompare(a.created_at),
+    ),
   };
 }

@@ -6,12 +6,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    /*
-     * Bảo vệ & làm mới phiên cho toàn bộ khu vực nội bộ (/portal, /portal/teams/*, /portal/projects/*, /portal/admin).
-     * Bỏ qua /portal/login để trang đăng nhập được phát trực tiếp dạng tĩnh (Static CDN) không tốn cold start.
-     */
-    "/portal",
-    "/portal/((?!login).*)",
-  ],
+  matcher: ["/portal/:path*"],
 };

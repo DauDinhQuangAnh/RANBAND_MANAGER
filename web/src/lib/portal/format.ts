@@ -74,18 +74,30 @@ export function toDatetimeLocalInput(iso: string | null): string {
 export function parseVietnamDatetimeInput(raw: string | null): string | null {
   const trimmed = raw?.trim();
   if (!trimmed) return null;
-  // Giá trị từ <input type="datetime-local"> có dạng YYYY-MM-DDTHH:mm (hiểu theo UTC+7)
-  const isoWithTz = trimmed.length === 16 ? `${trimmed}:00+07:00` : trimmed;
-  const parsed = new Date(isoWithTz);
-  if (Number.isNaN(parsed.getTime())) return null;
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(trimmed)) return null;
+  const parsed = new Date(trimmed + ":00+07:00");
+  if (!Number.isFinite(parsed.getTime()) || toDatetimeLocalInput(parsed.toISOString()) !== trimmed)
+    return null;
   return parsed.toISOString();
+}
+
+export const TASK_KIND = {
+  task: "Công việc",
+  meeting: "Họp",
+  rehearsal: "Tập nhạc",
+  shoot: "Quay",
+  publish: "Đăng bài",
+} as const;
+export function isWithinWeek(iso: string | null, now: number) {
+  return !!iso && Date.parse(iso) <= now + 7 * 86400000;
 }
 
 export type DeadlineUrgency = "done" | "none" | "overdue" | "urgent" | "soon" | "normal";
 
 export function describeDeadline(
   iso: string | null,
-  status: ProjectStatus
+  status: ProjectStatus,
+  now = Date.now(),
 ): { urgency: DeadlineUrgency; label: string; className: string } {
   if (status === "done") {
     return {
@@ -102,23 +114,34 @@ export function describeDeadline(
     };
   }
 
-  const diffMs = new Date(iso).getTime() - Date.now();
-  const diffHours = Math.round(diffMs / (1000 * 60 * 60));
+  const diffMs = new Date(iso).getTime() - now;
+  const hours = Math.abs(diffMs) / 3600000;
+  const minutes = Math.max(1, Math.ceil(Math.abs(diffMs) / 60000));
   const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
 
   if (diffMs < 0) {
-    const overdueDays = Math.max(1, Math.floor(Math.abs(diffMs) / (1000 * 60 * 60 * 24)));
+    const late =
+      hours < 1
+        ? minutes + " phút"
+        : hours < 24
+          ? Math.floor(hours) + " giờ"
+          : Math.floor(hours / 24) + " ngày";
     return {
       urgency: "overdue",
-      label: `Quá hạn ${overdueDays} ngày`,
+      label: `Quá hạn ${late}`,
       className: "text-rose-700 bg-rose-50 border-rose-200 font-semibold",
     };
   }
 
-  if (diffHours <= 48) {
+  if (hours <= 48) {
     return {
       urgency: "urgent",
-      label: diffHours <= 1 ? "Còn dưới 1 giờ" : `Còn ${diffHours} giờ`,
+      label:
+        diffMs === 0
+          ? "Đến hạn"
+          : hours < 2
+            ? "Còn " + minutes + " phút"
+            : "Còn " + Math.floor(hours) + " giờ",
       className: "text-amber-800 bg-amber-50 border-amber-300 font-semibold",
     };
   }

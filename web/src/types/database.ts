@@ -41,6 +41,7 @@ export interface ProjectRow {
   deadline: string | null;
   created_by: string | null;
   version: number;
+  work_code: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -52,6 +53,7 @@ export interface ProjectTaskRow {
   assignee_id: string | null;
   due_at: string | null;
   is_done: boolean;
+  kind: "task" | "meeting" | "rehearsal" | "shoot" | "publish";
   sort_order: number;
   created_at: string;
   updated_at: string;
@@ -74,6 +76,7 @@ export interface ProjectCommentRow {
   project_id: string;
   author_id: string;
   body: string;
+  reply_to: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -85,5 +88,18 @@ export interface PublicSuggestionRow {
   content: string;
   location_hint: string;
   is_reviewed: boolean;
+  created_at: string;
+}
+
+export type Revision = Omit<ProjectDocRow, "project_id" | "created_at"> & { doc_id: string };
+export interface Activity {
+  id: string;
+  project_id: string | null;
+  project_title: string;
+  actor_id: string | null;
+  entity: string;
+  operation: string;
+  label: string;
+  recipients: string[];
   created_at: string;
 }

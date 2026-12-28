@@ -2,8 +2,8 @@
 
 Ứng dụng Next.js 16 (App Router + TypeScript + Tailwind CSS v4 + Supabase SSR & RLS) cho **Rắn Band (ver4) — Đồng Nai**.
 
-- **`/` (Trang Công khai):** Phong cách Poster Indie vui nhộn gắn Bio Fanpage/TikTok, có công tắc *Chế độ Nghệ sĩ ↔ Chế độ Bất ổn*, 12 thẻ thành viên ver4, tab Live Session / Review Đồng Nai, hộp thoại gửi đề xuất và tầm nhìn Thiện nguyện.
-- **`/portal` (Cổng Quản lý Nội bộ):** Phong cách Workspace tối giản cho 12 thành viên (Lead cấp sẵn tài khoản, tắt đăng ký tự do). Mọi thành viên xem được Deadline, Tài liệu và Comment góp ý chéo; **chỉ thành viên đúng Ban phụ trách và Lead** mới có quyền chỉnh sửa (bảo vệ 2 lớp UI + PostgreSQL RLS).
+- **`/` (Trang Công khai):** Phong cách Poster Indie vui nhộn gắn Bio Fanpage/TikTok, có công tắc *Chế độ Nghệ sĩ ↔ Chế độ Bất ổn*, bố cục 4 thẻ Leader & Trưởng Ban (13 thành viên ver4), tab Live Session / Review Đồng Nai, hộp thoại gửi đề xuất và tầm nhìn Thiện nguyện.
+- **`/portal` (Cổng Quản lý Nội bộ):** Phong cách Workspace tối giản cho 13 thành viên (Lead cấp sẵn tài khoản, tắt đăng ký tự do). Mọi thành viên xem được Deadline, Tài liệu và Comment góp ý chéo; **chỉ thành viên đúng Ban phụ trách và Lead** mới có quyền chỉnh sửa (bảo vệ 2 lớp UI + PostgreSQL RLS).
 
 ## 1. Chạy cục bộ (Local Development)
 
@@ -17,24 +17,35 @@ Mở `http://localhost:3000`:
 - Trang `/` chạy ngay lập tức không cần Supabase.
 - Trang `/portal` sẽ hiển thị hướng dẫn 3 bước cấu hình nếu bạn chưa tạo `.env.local`.
 
-## 2. Kết nối Supabase Free & Khởi tạo Tài khoản Lead
+## 2. Cấu hình và nâng cấp Portal
 
-1. Tạo project miễn phí trên [Supabase](https://supabase.com) và **tắt Public Signup** tại *Authentication → Providers → Email* (hoặc tắt *Allow new users to sign up*).
-2. Chạy lần lượt 2 file SQL trong *SQL Editor* (hoặc qua Supabase MCP):
-   - `supabase/migrations/001_init_schema_and_rls.sql`
-   - `supabase/seed.sql` *(tạo sẵn Ban mẫu và Project mẫu "Project Truyền thông Giới thiệu Band (ver4)")*
-3. Sao chép `.env.example` thành `.env.local` (file này đã bị chặn bởi `.gitignore`) và điền các key từ *Project Settings → API*.
-4. Tạo tài khoản Lead `quanganh` (không commit mật khẩu vào Git):
-   ```powershell
-   $env:LEAD_INIT_PASSWORD="MatKhauManhCuaBan123!"
-   npm run seed:members
-   ```
-5. Đăng nhập `/portal/login` bằng username `quanganh`, sau đó vào `/portal/admin` để tạo 11 tài khoản thành viên còn lại và gán vào từng Ban.
+Dùng Node.js 22.14+ và chạy lệnh trong `web/`. Tắt đăng ký công khai ở phần Auth của Supabase và cấu hình môi trường theo `.env.example`. Chỉ đặt service role ở máy chủ. Khi thử cục bộ, dùng project Supabase thử nghiệm riêng.
 
-## 3. Khi có Logo, Màu sắc & Danh sách 12 Thành viên thật
+### Database đã có migration 001
+
+Portal có thể chạy với 001 để thử giao diện và các thao tác cơ bản. Khi chưa có 002, Portal ẩn mã đợt, phân loại lịch, thông báo, lịch sử tài liệu, trả lời bình luận và sửa hồ sơ/phân Ban. Các kiểm tra khi ghi ở mức database trong 002 chưa có hiệu lực. Tạo tài khoản và đặt lại mật khẩu cần cấu hình khóa quản trị trên máy chủ.
+
+1. Kiểm tra sao lưu và xác nhận đúng project. Chạy **một lần** [002_portal_workflows.sql](supabase/migrations/002_portal_workflows.sql) trong SQL Editor để bật đầy đủ tính năng. File bao gồm một transaction. Không chạy lại 001 hoặc nạp dữ liệu mẫu. Tải lại Portal sau khi nâng cấp.
+2. Đưa bản web mới lên môi trường thử, kiểm tra đăng nhập, danh sách Ban, sửa việc và tài liệu, quyền xem chéo và đăng xuất. Kiểm tra các tài khoản mẫu cũ và thay mật khẩu từng tài khoản cần giữ nếu từng dùng script cũ với mật khẩu chung. Migration không đổi thông tin đăng nhập.
+3. Kiểm tra mục **Cần phân công** và các dự án cũ đã đóng khi còn việc mở. Lead hoặc Ban phụ trách có thể mở lại dự án, sửa việc và chọn lại người nhận. Các tài liệu cũ chưa có nội dung được giữ lại và phải bổ sung khi sửa. Lịch sử phiên bản bắt đầu từ lần sửa đầu tiên sau nâng cấp.
+4. Nếu cần lùi bản web, giữ dữ liệu và các bảng mới. Quy tắc kiểm tra ở database vẫn áp dụng với bản cũ. Kiểm tra lỗi ghi trước khi cho phép sửa tiếp.
+
+### Database mới
+
+1. Chạy `supabase/migrations/001_init_schema_and_rls.sql` rồi `supabase/migrations/002_portal_workflows.sql`. Chỉ dùng `supabase/seed.sql` ở môi trường thử nếu cần ví dụ.
+2. Tạo `.env.local` từ `.env.example`. Đặt `LEAD_INIT_PASSWORD` riêng trong môi trường tiến trình hoặc file cục bộ đã được Git bỏ qua. Sau khi chạy `npm run seed:members`, gỡ biến khởi tạo. Lệnh chỉ tạo tài khoản Lead và giữ nguyên hồ sơ sẵn có.
+3. Đăng nhập `/portal/login`. Trong Quản trị, tạo các Ban với mã `truyen-thong`, `am-nhac`, `hau-can` nếu chưa có. Cấp tài khoản và mật khẩu riêng cho từng người. Gán nhiều Ban và chức danh Trưởng Ban theo danh sách đã chốt.
+
+### Kiểm thử
+
+- `npm test` chạy kiểm thử nghiệp vụ. `npm run lint`, `npm run typecheck` và `npm run build` kiểm tra mã và bản production.
+- Dùng PowerShell với Docker, chạy `./tests/postgres.ps1` để tạo PostgreSQL 16 tạm biệt lập, thử migration với dữ liệu có sẵn và kiểm tra quyền. Script tự dừng container khi kết thúc. **Không chạy trực tiếp `tests/portal.sql` trên database dùng chung.**
+- Thông báo trong Portal hiển thị hoạt động liên quan trong 100 thay đổi gần nhất của nhóm và các việc gần hạn. Tải lại để cập nhật. Chưa có email hay thông báo đẩy.
+
+## 3. Khi có Logo, Màu sắc & Hồ sơ chi tiết 13 Thành viên
 
 Chỉ cần cập nhật đúng 2 file:
-- `src/config/band-data.ts` — Tên, biệt danh, vai trò 12 thành viên, link Fanpage/TikTok, Live Session, địa điểm Review Đồng Nai.
+- `src/config/band-data.ts` — Tên, biệt danh, vai trò 13 thành viên, link Fanpage/TikTok, Live Session, địa điểm Review Đồng Nai.
 - `src/styles/theme-tokens.css` — Bảng màu HEX theo Logo thương hiệu.
 
 ## 4. Deploy miễn phí lên Vercel

@@ -1,140 +1,122 @@
 "use client";
-
-import { useActionState, useState } from "react";
-import { Plus, X } from "lucide-react";
-import { createProjectAction } from "@/app/actions/portal";
-import type { TeamRow } from "@/types/database";
-
-interface CreateProjectFormProps {
-  editableTeams: TeamRow[];
-  defaultTeamId?: string;
-}
+import { useWorkflows } from "./PortalShell";
+import { Plus } from "lucide-react";
+import { saveProject } from "@/app/actions/portal";
+import { PROJECT_STATUS_META, toDatetimeLocalInput } from "@/lib/portal/format";
+import type { ProjectRow, TeamRow } from "@/types/database";
+import { Form, Dialog } from "./Controls";
 
 export function CreateProjectForm({
   editableTeams,
   defaultTeamId,
-}: CreateProjectFormProps) {
-  const [open, setOpen] = useState(false);
-  const [state, formAction, isPending] = useActionState(createProjectAction, null);
-
-  if (editableTeams.length === 0) {
-    return null;
-  }
-
-  if (!open) {
-    return (
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-semibold text-white hover:bg-slate-800"
-      >
-        <Plus className="h-4 w-4" aria-hidden="true" />
-        <span>Tạo Project mới</span>
-      </button>
-    );
-  }
-
+  project,
+  code,
+  openTasks = 0,
+}: {
+  editableTeams: TeamRow[];
+  defaultTeamId?: string;
+  project?: ProjectRow;
+  code?: string;
+  openTasks?: number;
+}) {
+  const workflows = useWorkflows();
+  if (!editableTeams.length) return null;
   return (
-    <div className="rounded-xl border border-slate-300 bg-white p-5 shadow-sm">
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-sm font-bold text-slate-900">Tạo Project mới cho Ban</h3>
-        <button
-          type="button"
-          onClick={() => setOpen(false)}
-          aria-label="Đóng biểu mẫu"
-          className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+    <Dialog
+      primary={!project}
+      label={
+        project ? (
+          "Sửa dự án"
+        ) : (
+          <>
+            <Plus size={16} />
+            Tạo dự án
+          </>
+        )
+      }
+      title={project ? "Chỉnh sửa dự án" : "Tạo dự án"}
+    >
+      {(close) => (
+        <Form
+          action={saveProject}
+          done={close}
+          submit={project ? "Lưu thay đổi" : "Tạo và mở dự án"}
         >
-          <X className="h-4 w-4" />
-        </button>
-      </div>
-
-      <form action={formAction} className="space-y-3.5">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div>
-            <label htmlFor="new-project-team" className="mb-1 block text-xs font-semibold text-slate-700">
-              Ban phụ trách *
+          {project ? (
+            <>
+              <input type="hidden" name="project_id" value={project.id} />
+              <input type="hidden" name="team_id" value={project.team_id} />
+              <input type="hidden" name="version" value={project.version} />
+            </>
+          ) : (
+            <label>
+              Ban phụ trách
+              <select name="team_id" required defaultValue={defaultTeamId}>
+                {editableTeams.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name}
+                  </option>
+                ))}
+              </select>
             </label>
-            <select
-              id="new-project-team"
-              name="team_id"
-              defaultValue={defaultTeamId ?? editableTeams[0]?.id}
-              required
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-            >
-              {editableTeams.map((team) => (
-                <option key={team.id} value={team.id}>
-                  {team.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="new-project-deadline" className="mb-1 block text-xs font-semibold text-slate-700">
-              Deadline (giờ VN)
-            </label>
+          )}
+          <label>
+            Tên dự án
             <input
-              id="new-project-deadline"
-              name="deadline"
-              type="datetime-local"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
+              name="title"
+              defaultValue={project?.title}
+              required
+              minLength={2}
+              maxLength={160}
             />
+          </label>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label>
+              Trạng thái
+              <select name="status" defaultValue={project?.status ?? "planned"}>
+                {Object.entries(PROJECT_STATUS_META).map(([k, v]) => (
+                  <option key={k} value={k} disabled={k === "done" && openTasks > 0}>
+                    {v.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Hạn dự án (giờ Việt Nam)
+              <input
+                type="datetime-local"
+                name="deadline"
+                defaultValue={toDatetimeLocalInput(project?.deadline ?? null)}
+              />
+            </label>
           </div>
-        </div>
-
-        <div>
-          <label htmlFor="new-project-title" className="mb-1 block text-xs font-semibold text-slate-700">
-            Tên Project *
-          </label>
-          <input
-            id="new-project-title"
-            name="title"
-            type="text"
-            required
-            minLength={2}
-            maxLength={160}
-            placeholder="VD: Project Truyền thông Giới thiệu Band (ver4)"
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="new-project-summary" className="mb-1 block text-xs font-semibold text-slate-700">
-            Mô tả ngắn mục tiêu
-          </label>
-          <textarea
-            id="new-project-summary"
-            name="summary"
-            rows={2}
-            placeholder="Tóm tắt phạm vi, kết quả mong đợi để các Ban khác dễ theo dõi và góp ý..."
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-          />
-        </div>
-
-        <input type="hidden" name="status" value="in_progress" />
-
-        {state && !state.ok ? (
-          <p className="rounded-lg bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
-            {state.message}
-          </p>
-        ) : null}
-
-        <div className="flex justify-end gap-2">
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            className="rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-          >
-            Hủy
-          </button>
-          <button
-            type="submit"
-            disabled={isPending}
-            className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
-          >
-            {isPending ? "Đang tạo..." : "Lưu & Mở Project"}
-          </button>
-        </div>
-      </form>
-    </div>
+          <details open={!!project || !!code} className="rb-project-details">
+            <summary className="rb-link">{workflows ? "Mã đợt và mục tiêu" : "Mục tiêu"}</summary>
+            <div className="grid gap-3 pt-2">
+              {workflows && (
+                <label>
+                  Mã đợt chung giữa các Ban
+                  <input
+                    name="work_code"
+                    placeholder="VD: LS-01"
+                    defaultValue={project?.work_code ?? code ?? ""}
+                    maxLength={32}
+                  />
+                </label>
+              )}
+              <label>
+                Mục tiêu
+                <textarea name="summary" rows={3} defaultValue={project?.summary} />
+              </label>
+            </div>
+          </details>
+          {!!openTasks && (
+            <p className="text-xs text-amber-800">
+              Cần xử lý {openTasks} việc trước khi đóng dự án.
+            </p>
+          )}
+        </Form>
+      )}
+    </Dialog>
   );
 }

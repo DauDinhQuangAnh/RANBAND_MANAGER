@@ -1,705 +1,526 @@
 "use client";
-
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Calendar,
-  CheckCircle2,
-  Circle,
-  ExternalLink,
-  FileText,
-  Lock,
-  MessageSquare,
-  Pencil,
-  Plus,
-  Send,
-  Trash2,
-} from "lucide-react";
-import {
-  createCommentAction,
-  createDocAction,
-  createTaskAction,
-  deleteCommentAction,
-  deleteDocAction,
-  deleteProjectAction,
-  deleteTaskAction,
-  toggleTaskAction,
-  updateProjectAction,
-} from "@/app/actions/portal";
+import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { ArrowLeft, Plus } from "lucide-react";
+import { saveTask, saveDoc, addComment } from "@/app/actions/portal";
 import {
   describeDeadline,
   DOC_TYPE_LABEL,
   formatDateTimeVN,
-  formatDateVN,
   PROJECT_STATUS_META,
+  TASK_KIND,
   toDatetimeLocalInput,
 } from "@/lib/portal/format";
 import type { ProjectDetailView } from "@/lib/portal/queries";
+import type { ProjectDocRow, ProjectTaskRow, Revision } from "@/types/database";
+import { MoreActions, Dialog, Form, Remove, TaskToggle } from "./Controls";
+import { useWorkflows } from "./PortalShell";
+import { CreateProjectForm } from "./CreateProjectForm";
 
-interface ProjectWorkspaceClientProps {
+export function TaskEditor({ detail, task }: { detail: ProjectDetailView; task?: ProjectTaskRow }) {
+  const workflows = useWorkflows();
+  const invalid = task?.assignee_id && !detail.members.some((m) => m.id === task.assignee_id);
+  return (
+    <Dialog
+      title={task ? "Sửa công việc" : "Thêm công việc hoặc lịch"}
+      primary={!task}
+      label={
+        task ? (
+          "Sửa"
+        ) : (
+          <>
+            <Plus size={15} />
+            Thêm việc
+          </>
+        )
+      }
+    >
+      {(close) => (
+        <Form action={saveTask} done={close} submit="Lưu công việc">
+          <input type="hidden" name="project_id" value={detail.project.id} />
+          {task && (
+            <>
+              <input type="hidden" name="task_id" value={task.id} />
+              <input type="hidden" name="stamp" value={task.updated_at} />
+            </>
+          )}
+          <label>
+            Công việc
+            <input name="title" required maxLength={200} defaultValue={task?.title} />
+          </label>
+          <label>
+            Người phụ trách
+            <select name="assignee_id" defaultValue={invalid ? "" : (task?.assignee_id ?? "")}>
+              <option value="">Chưa giao</option>
+              {detail.members.map((m) => (
+                <option value={m.id} key={m.id}>
+                  {m.display_name} · @{m.username}
+                </option>
+              ))}
+            </select>
+          </label>
+          {invalid && (
+            <small>Người cũ không còn quyền cập nhật. Chọn người thay thế hoặc để trống.</small>
+          )}
+          {workflows ? (
+            <label>
+              Loại việc
+              <select name="kind" defaultValue={task?.kind ?? "task"}>
+                {Object.entries(TASK_KIND).map(([k, v]) => (
+                  <option key={k} value={k}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : (
+            <input type="hidden" name="kind" value="task" />
+          )}
+          <label>
+            Thời hạn hoặc lịch hẹn (giờ Việt Nam)
+            <input
+              name="due_at"
+              type="datetime-local"
+              defaultValue={toDatetimeLocalInput(task?.due_at ?? null)}
+            />
+          </label>
+          <small>
+            Lịch họp, tập, quay và đăng bài cần có ngày giờ để hiện trong Lịch hoạt động.
+          </small>
+        </Form>
+      )}
+    </Dialog>
+  );
+}
+
+function DocEditor({ projectId, doc }: { projectId: string; doc?: ProjectDocRow }) {
+  return (
+    <Dialog
+      label={
+        doc ? (
+          "Sửa"
+        ) : (
+          <>
+            <Plus size={15} />
+            Thêm tài liệu
+          </>
+        )
+      }
+      primary={!doc}
+      title={doc ? "Sửa tài liệu" : "Thêm tài liệu"}
+    >
+      {(close) => (
+        <Form action={saveDoc} done={close} submit="Lưu tài liệu">
+          <input type="hidden" name="project_id" value={projectId} />
+          {doc && (
+            <>
+              <input type="hidden" name="doc_id" value={doc.id} />
+              <input type="hidden" name="stamp" value={doc.updated_at} />
+            </>
+          )}
+          <label>
+            Tiêu đề
+            <input name="title" required minLength={2} maxLength={160} defaultValue={doc?.title} />
+          </label>
+          <label>
+            Loại tài liệu
+            <select name="doc_type" defaultValue={doc?.doc_type ?? "note"}>
+              {Object.entries(DOC_TYPE_LABEL).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Liên kết ngoài
+            <input
+              type="url"
+              name="external_url"
+              placeholder="https://"
+              defaultValue={doc?.external_url ?? ""}
+            />
+          </label>
+          <label>
+            Nội dung Markdown
+            <textarea rows={9} name="content_md" defaultValue={doc?.content_md} />
+          </label>
+        </Form>
+      )}
+    </Dialog>
+  );
+}
+
+function DocumentContent({ doc }: { doc: ProjectDocRow | Revision }) {
+  return (
+    <div className="rb-markdown">
+      <Markdown
+        remarkPlugins={[remarkGfm]}
+        skipHtml
+        components={{
+          img: ({ alt }) => <span>{alt}</span>,
+          a: ({ href, children }) =>
+            href && /^https?:\/\//i.test(href) ? (
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {children}
+              </a>
+            ) : (
+              <span>{children}</span>
+            ),
+        }}
+      >
+        {doc.content_md}
+      </Markdown>
+      {doc.external_url && /^https?:\/\//i.test(doc.external_url) && (
+        <a href={doc.external_url} target="_blank" rel="noopener noreferrer">
+          Mở liên kết ngoài ↗
+        </a>
+      )}
+    </div>
+  );
+}
+
+interface Props {
+  now: number;
   detail: ProjectDetailView;
   canEdit: boolean;
   currentUserId: string;
   isLead: boolean;
+  showDocs: boolean;
+  historyId: string;
+  page: number;
+  revisions: Revision[];
 }
-
 export function ProjectWorkspaceClient({
+  now,
   detail,
   canEdit,
   currentUserId,
   isLead,
-}: ProjectWorkspaceClientProps) {
-  const { project, team, tasks, docs, comments, members } = detail;
-
-  const [activeTab, setActiveTab] = useState<"tasks" | "docs">("tasks");
-  const [editingMeta, setEditingMeta] = useState(false);
-
-  const [updateState, updateFormAction, isUpdating] = useActionState(updateProjectAction, null);
-  const [taskState, taskFormAction, isAddingTask] = useActionState(createTaskAction, null);
-  const [docState, docFormAction, isAddingDoc] = useActionState(createDocAction, null);
-  const [commentState, commentFormAction, isPostingComment] = useActionState(
-    createCommentAction,
-    null
-  );
-
-  const taskFormRef = useRef<HTMLFormElement>(null);
-  const docFormRef = useRef<HTMLFormElement>(null);
-  const commentFormRef = useRef<HTMLFormElement>(null);
-
-  useEffect(() => {
-    if (taskState?.ok) taskFormRef.current?.reset();
-  }, [taskState]);
-
-  useEffect(() => {
-    if (docState?.ok) docFormRef.current?.reset();
-  }, [docState]);
-
-  useEffect(() => {
-    if (commentState?.ok) commentFormRef.current?.reset();
-  }, [commentState]);
-
-  const statusMeta = PROJECT_STATUS_META[project.status];
-  const deadlineInfo = describeDeadline(project.deadline, project.status);
-  const completedCount = tasks.filter((t) => t.is_done).length;
-
+  showDocs,
+  historyId,
+  page,
+  revisions,
+}: Props) {
+  const { project: p, team, tasks, docs, comments, participants } = detail;
+  const workflows = useWorkflows();
+  const [discussion, setDiscussion] = useState(false);
+  const [reply, setReply] = useState<string>();
+  const replying = comments.find((c) => c.id === reply);
+  const base = "/portal/projects/" + p.id;
+  const open = tasks.filter((t) => !t.is_done).length;
+  const meta = PROJECT_STATUS_META[p.status];
+  const revisionLink = (id: string, n: number) =>
+    base + "?tab=docs&history=" + id + "&page=" + n + "#doc-" + id;
   return (
-    <div className="space-y-6">
-      {/* Breadcrumb + Permission Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-sm text-slate-500">
-          <Link href="/portal" className="inline-flex items-center gap-1 hover:text-slate-900">
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Tổng quan</span>
-          </Link>
-          <span>/</span>
-          {team ? (
-            <Link
-              href={`/portal/teams/${team.slug}`}
-              className="font-medium text-slate-700 hover:text-slate-900"
-            >
-              {team.name}
-            </Link>
-          ) : null}
-        </div>
-
-        <div
-          className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
-            canEdit
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-slate-200 bg-slate-100 text-slate-700"
-          }`}
+    <div className="space-y-5 rb-detail">
+      <div className="rb-row">
+        <Link
+          href={team ? "/portal/teams/" + team.slug : "/portal"}
+          className="rb-link inline-flex gap-2 items-center"
         >
-          {canEdit ? (
-            <>
-              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Bạn có quyền chỉnh sửa Project này ({team?.name ?? "Lead"})</span>
-            </>
-          ) : (
-            <>
-              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>
-                Chế độ Xem & Góp ý — Chỉ <strong>{team?.name ?? "Ban phụ trách"}</strong> được sửa
-              </span>
-            </>
-          )}
-        </div>
+          <ArrowLeft size={15} />
+          {team?.name ?? "Tổng quan"}
+        </Link>
+        <small>{canEdit ? "Có quyền chỉnh sửa" : "Xem và góp ý"}</small>
       </div>
-
-      {/* Project Header Card */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              {team ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: team.badge_color }}
-                  />
-                  {team.name}
-                </span>
-              ) : null}
-              <span
-                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusMeta.badgeClass}`}
-              >
-                <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.dotClass}`} />
-                {statusMeta.label}
-              </span>
-              <span
-                className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-xs ${deadlineInfo.className}`}
-              >
-                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                {deadlineInfo.label}
-                {project.deadline ? ` (${formatDateVN(project.deadline)})` : ""}
-              </span>
-            </div>
-
-            <h1 className="font-display text-2xl font-bold text-slate-900">{project.title}</h1>
-            {project.summary ? (
-              <p className="max-w-3xl text-sm leading-relaxed text-slate-600">{project.summary}</p>
-            ) : null}
-          </div>
-
-          {canEdit ? (
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setEditingMeta((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-              >
-                <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{editingMeta ? "Đóng chỉnh sửa" : "Sửa thông tin"}</span>
-              </button>
-            </div>
-          ) : null}
-        </div>
-
-        {/* Inline Edit Project Panel (chỉ hiển thị cho đúng Ban hoặc Lead) */}
-        {canEdit && editingMeta ? (
-          <div className="mt-5 border-t border-slate-200 pt-5">
-            <form action={updateFormAction} className="space-y-3.5">
-              <input type="hidden" name="project_id" value={project.id} />
-              <input type="hidden" name="team_id" value={project.team_id} />
-              <input type="hidden" name="version" value={project.version} />
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div className="sm:col-span-2">
-                  <label htmlFor="edit-title" className="mb-1 block text-xs font-semibold text-slate-700">
-                    Tên Project
-                  </label>
-                  <input
-                    id="edit-title"
-                    name="title"
-                    type="text"
-                    required
-                    defaultValue={project.title}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="edit-status" className="mb-1 block text-xs font-semibold text-slate-700">
-                    Trạng thái
-                  </label>
-                  <select
-                    id="edit-status"
-                    name="status"
-                    defaultValue={project.status}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-                  >
-                    <option value="planned">Dự kiến</option>
-                    <option value="in_progress">Đang làm</option>
-                    <option value="review">Chờ duyệt</option>
-                    <option value="done">Hoàn thành</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div className="sm:col-span-2">
-                  <label htmlFor="edit-summary" className="mb-1 block text-xs font-semibold text-slate-700">
-                    Mô tả ngắn
-                  </label>
-                  <textarea
-                    id="edit-summary"
-                    name="summary"
-                    rows={2}
-                    defaultValue={project.summary}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="edit-deadline" className="mb-1 block text-xs font-semibold text-slate-700">
-                    Deadline (giờ VN)
-                  </label>
-                  <input
-                    id="edit-deadline"
-                    name="deadline"
-                    type="datetime-local"
-                    defaultValue={toDatetimeLocalInput(project.deadline)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              {updateState ? (
-                <p
-                  className={`rounded-lg px-3 py-2 text-xs font-medium ${
-                    updateState.ok
-                      ? "bg-emerald-50 text-emerald-800"
-                      : "bg-rose-50 text-rose-700"
-                  }`}
-                >
-                  {updateState.message}
-                </p>
-              ) : null}
-
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <button
-                  type="submit"
-                  disabled={isUpdating}
-                  className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
-                >
-                  {isUpdating ? "Đang lưu..." : "Lưu thay đổi"}
-                </button>
-              </div>
-            </form>
-
-            <form
-              action={deleteProjectAction}
-              onSubmit={(e) => {
-                if (!window.confirm("Bạn chắc chắn muốn xóa toàn bộ Project này cùng các đầu việc và tài liệu?")) {
-                  e.preventDefault();
-                }
-              }}
-              className="mt-4 flex justify-end border-t border-slate-100 pt-3"
-            >
-              <input type="hidden" name="project_id" value={project.id} />
-              <input type="hidden" name="team_id" value={project.team_id} />
-              <button
-                type="submit"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-800"
-              >
-                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                Xóa Project này
-              </button>
-            </form>
-          </div>
-        ) : null}
-      </section>
-
-      {/* Main 2-column Workspace: Left (Tasks & Docs) + Right (Comments from ALL teams) */}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        {/* Left Column: Tasks + Docs */}
-        <div className="space-y-4 xl:col-span-7">
-          <div
-            role="tablist"
-            aria-label="Nội dung Project"
-            className="inline-flex rounded-lg border border-slate-200 bg-white p-1"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "tasks"}
-              onClick={() => setActiveTab("tasks")}
-              className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition ${
-                activeTab === "tasks"
-                  ? "bg-slate-900 text-white"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Đầu việc & Deadline ({completedCount}/{tasks.length})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "docs"}
-              onClick={() => setActiveTab("docs")}
-              className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition ${
-                activeTab === "docs"
-                  ? "bg-slate-900 text-white"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Tài liệu & Link ({docs.length})
-            </button>
-          </div>
-
-          {activeTab === "tasks" ? (
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              {tasks.length === 0 ? (
-                <p className="py-6 text-center text-sm text-slate-500">
-                  Chưa có đầu việc chi tiết nào trong Project này.
-                </p>
-              ) : (
-                <ul className="divide-y divide-slate-100">
-                  {tasks.map((task) => (
-                    <li key={task.id} className="flex items-start justify-between gap-3 py-3">
-                      <div className="flex items-start gap-2.5">
-                        {canEdit ? (
-                          <form action={toggleTaskAction}>
-                            <input type="hidden" name="task_id" value={task.id} />
-                            <input type="hidden" name="project_id" value={project.id} />
-                            <input type="hidden" name="team_id" value={project.team_id} />
-                            <input type="hidden" name="next_done" value={String(!task.is_done)} />
-                            <button
-                              type="submit"
-                              aria-label={task.is_done ? "Đánh dấu chưa xong" : "Đánh dấu hoàn thành"}
-                              className="mt-0.5 text-slate-500 hover:text-emerald-600"
-                            >
-                              {task.is_done ? (
-                                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-                              ) : (
-                                <Circle className="h-5 w-5" />
-                              )}
-                            </button>
-                          </form>
-                        ) : (
-                          <span className="mt-0.5">
-                            {task.is_done ? (
-                              <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-                            ) : (
-                              <Circle className="h-5 w-5 text-slate-300" />
-                            )}
-                          </span>
-                        )}
-
-                        <div>
-                          <p
-                            className={`text-sm font-medium ${
-                              task.is_done ? "text-slate-400 line-through" : "text-slate-900"
-                            }`}
-                          >
-                            {task.title}
-                          </p>
-                          <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                            {task.due_at ? (
-                              <span className="inline-flex items-center gap-1">
-                                <Calendar className="h-3 w-3" aria-hidden="true" />
-                                Hạn: {formatDateVN(task.due_at)}
-                              </span>
-                            ) : null}
-                            {task.assignee ? (
-                              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-700">
-                                {task.assignee.display_name}
-                              </span>
-                            ) : null}
-                          </div>
-                        </div>
-                      </div>
-
-                      {canEdit ? (
-                        <form action={deleteTaskAction}>
-                          <input type="hidden" name="task_id" value={task.id} />
-                          <input type="hidden" name="project_id" value={project.id} />
-                          <input type="hidden" name="team_id" value={project.team_id} />
-                          <button
-                            type="submit"
-                            aria-label="Xóa đầu việc"
-                            className="rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        </form>
-                      ) : null}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {/* Form thêm Task — CHỈ hiển thị cho đúng Ban / Lead */}
-              {canEdit ? (
-                <form
-                  ref={taskFormRef}
-                  action={taskFormAction}
-                  className="mt-4 space-y-2.5 border-t border-slate-200 pt-4"
-                >
-                  <p className="text-xs font-semibold text-slate-700">Thêm đầu việc mới</p>
-                  <input type="hidden" name="project_id" value={project.id} />
-                  <input type="hidden" name="team_id" value={project.team_id} />
-                  <input
-                    name="title"
-                    type="text"
-                    required
-                    maxLength={200}
-                    placeholder="VD: Quay clip TR-01 giới thiệu 12 thành viên bằng DJI Pocket 4"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-                  />
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                    <select
-                      name="assignee_id"
-                      defaultValue=""
-                      className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700 focus:border-slate-900 focus:outline-none"
-                    >
-                      <option value="">-- Giao cho thành viên (tùy chọn) --</option>
-                      {members.map((m) => (
-                        <option key={m.id} value={m.id}>
-                          {m.display_name} (@{m.username})
-                        </option>
-                      ))}
-                    </select>
-                    <input
-                      name="due_at"
-                      type="datetime-local"
-                      className="rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-700 focus:border-slate-900 focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      disabled={isAddingTask}
-                      className="inline-flex items-center justify-center gap-1 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
-                    >
-                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{isAddingTask ? "Đang thêm..." : "Thêm việc"}</span>
-                    </button>
-                  </div>
-                  {taskState && !taskState.ok ? (
-                    <p className="text-xs text-rose-600">{taskState.message}</p>
-                  ) : null}
-                </form>
-              ) : null}
-            </div>
-          ) : (
-            <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
-              {docs.length === 0 ? (
-                <p className="py-6 text-center text-sm text-slate-500">
-                  Chưa có tài liệu hay đường link nào được đính kèm.
-                </p>
-              ) : (
-                <div className="space-y-3">
-                  {docs.map((doc) => (
-                    <article
-                      key={doc.id}
-                      className="rounded-lg border border-slate-200 bg-slate-50/70 p-4"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <FileText className="h-4 w-4 text-slate-500" aria-hidden="true" />
-                          <h3 className="text-sm font-bold text-slate-900">{doc.title}</h3>
-                          <span className="rounded bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-slate-200">
-                            {DOC_TYPE_LABEL[doc.doc_type]}
-                          </span>
-                        </div>
-
-                        {canEdit ? (
-                          <form action={deleteDocAction}>
-                            <input type="hidden" name="doc_id" value={doc.id} />
-                            <input type="hidden" name="project_id" value={project.id} />
-                            <input type="hidden" name="team_id" value={project.team_id} />
-                            <button
-                              type="submit"
-                              aria-label="Xóa tài liệu"
-                              className="rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </button>
-                          </form>
-                        ) : null}
-                      </div>
-
-                      {doc.content_md ? (
-                        <div className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
-                          {doc.content_md}
-                        </div>
-                      ) : null}
-
-                      {doc.external_url ? (
-                        <a
-                          href={doc.external_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:underline"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Mở liên kết tài liệu ngoài</span>
-                        </a>
-                      ) : null}
-
-                      <p className="mt-2 text-[11px] text-slate-400">
-                        Cập nhật lúc {formatDateTimeVN(doc.updated_at)}
-                        {doc.updater ? ` bởi ${doc.updater.display_name}` : ""}
-                      </p>
-                    </article>
-                  ))}
-                </div>
-              )}
-
-              {/* Form thêm Tài liệu — CHỈ hiển thị cho đúng Ban / Lead */}
-              {canEdit ? (
-                <form
-                  ref={docFormRef}
-                  action={docFormAction}
-                  className="space-y-3 border-t border-slate-200 pt-4"
-                >
-                  <p className="text-xs font-semibold text-slate-700">
-                    Thêm tài liệu / Ghi chú / Link ngoài
-                  </p>
-                  <input type="hidden" name="project_id" value={project.id} />
-                  <input type="hidden" name="team_id" value={project.team_id} />
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                    <input
-                      name="title"
-                      type="text"
-                      required
-                      minLength={2}
-                      maxLength={160}
-                      placeholder="Tiêu đề tài liệu / kịch bản"
-                      className="rounded-lg border border-slate-300 px-3 py-2 text-sm sm:col-span-2 focus:border-slate-900 focus:outline-none"
-                    />
-                    <select
-                      name="doc_type"
-                      defaultValue="note"
-                      className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-                    >
-                      <option value="note">Ghi chú</option>
-                      <option value="script">Kịch bản</option>
-                      <option value="link">Liên kết ngoài</option>
-                    </select>
-                  </div>
-
-                  <input
-                    name="external_url"
-                    type="url"
-                    placeholder="https://drive.google.com/... hoặc link Canva / GitHub (tùy chọn)"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-                  />
-
-                  <textarea
-                    name="content_md"
-                    rows={3}
-                    placeholder="Nội dung ghi chú, checklist, shot list hoặc tóm tắt tài liệu..."
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-                  />
-
-                  {docState && !docState.ok ? (
-                    <p className="text-xs text-rose-600">{docState.message}</p>
-                  ) : null}
-
-                  <div className="flex justify-end">
-                    <button
-                      type="submit"
-                      disabled={isAddingDoc}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
-                    >
-                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{isAddingDoc ? "Đang lưu..." : "Lưu tài liệu"}</span>
-                    </button>
-                  </div>
-                </form>
-              ) : null}
-            </div>
-          )}
-        </div>
-
-        {/* Right Column: Discussion Comments (MỞ CHO TOÀN BỘ 12 THÀNH VIÊN MỌI BAN) */}
-        <section className="flex flex-col rounded-xl border border-slate-200 bg-white p-5 xl:col-span-5">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div className="flex items-center gap-2">
-              <MessageSquare className="h-4 w-4 text-slate-600" aria-hidden="true" />
-              <h2 className="text-sm font-bold text-slate-900">
-                Thảo luận & Góp ý ({comments.length})
-              </h2>
-            </div>
-            <span className="text-[11px] font-medium text-slate-500">
-              Cả 12 thành viên đều comment được
-            </span>
-          </div>
-
-          <div className="mt-4 flex-1 space-y-3">
-            {comments.length === 0 ? (
-              <p className="py-6 text-center text-xs text-slate-400">
-                Chưa có bình luận nào. Hãy mở bát góp ý cho Project này nhé!
-              </p>
-            ) : (
-              comments.map((c) => {
-                const canDeleteComment = isLead || c.author_id === currentUserId;
-                return (
-                  <article
-                    key={c.id}
-                    className="rounded-lg border border-slate-100 bg-slate-50 p-3.5"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs font-bold text-slate-900">
-                          {c.author?.display_name ?? "Thành viên"}
-                        </span>
-                        {c.author?.system_role === "lead" ? (
-                          <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
-                            Lead
-                          </span>
-                        ) : null}
-                        {c.authorTeams.map((at) => (
-                          <span
-                            key={at.id}
-                            className="inline-flex items-center gap-1 rounded bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-600 ring-1 ring-slate-200"
-                          >
-                            <span
-                              className="h-1.5 w-1.5 rounded-full"
-                              style={{ backgroundColor: at.badge_color }}
-                            />
-                            {at.name}
-                          </span>
-                        ))}
-                      </div>
-
-                      {canDeleteComment ? (
-                        <form action={deleteCommentAction}>
-                          <input type="hidden" name="comment_id" value={c.id} />
-                          <input type="hidden" name="project_id" value={project.id} />
-                          <button
-                            type="submit"
-                            aria-label="Xóa bình luận"
-                            className="text-slate-400 hover:text-rose-600"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </form>
-                      ) : null}
-                    </div>
-
-                    <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-slate-800">
-                      {c.body}
-                    </p>
-                    <p className="mt-1.5 text-[10px] text-slate-400">
-                      {formatDateTimeVN(c.created_at)}
-                    </p>
-                  </article>
-                );
-              })
+      <section className="rb-panel space-y-3 rb-summary">
+        <div className="rb-row">
+          <div className="rb-actions">
+            <span className={"rb-chip " + meta.badgeClass}>{meta.label}</span>
+            {p.work_code && (
+              <Link className="rb-link" href={"/portal?code=" + p.work_code}>
+                Đợt {p.work_code} ↗
+              </Link>
             )}
           </div>
-
-          <form
-            ref={commentFormRef}
-            action={commentFormAction}
-            className="mt-4 space-y-2 border-t border-slate-200 pt-4"
-          >
-            <input type="hidden" name="project_id" value={project.id} />
-            <label htmlFor="comment-body" className="block text-xs font-semibold text-slate-700">
-              Để lại góp ý của bạn
-            </label>
-            <textarea
-              id="comment-body"
-              name="body"
-              required
-              rows={3}
-              maxLength={2000}
-              placeholder="Góp ý kịch bản, đề xuất địa điểm hoặc nhắc deadline cho anh em..."
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-            />
-            {commentState && !commentState.ok ? (
-              <p className="text-xs text-rose-600">{commentState.message}</p>
-            ) : null}
-            <div className="flex justify-end">
-              <button
-                type="submit"
-                disabled={isPostingComment}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+          {canEdit && team && (
+            <MoreActions title={p.title}>
+              <CreateProjectForm project={p} openTasks={open} editableTeams={[team]} />
+              <Remove
+                item={p}
+                projectId={p.id}
+                table="projects"
+                label="dự án cùng toàn bộ việc, tài liệu và thảo luận"
+              />
+            </MoreActions>
+          )}
+        </div>
+        <h1>{p.title}</h1>
+        {p.summary && (
+          <>
+            <p className="rb-desktop whitespace-pre-wrap text-slate-600">{p.summary}</p>
+            <details className="rb-mobile">
+              <summary className="rb-link">Mục tiêu dự án</summary>
+              <p className="whitespace-pre-wrap">{p.summary}</p>
+            </details>
+          </>
+        )}
+        <div className="rb-row">
+          <span>{p.deadline ? "Hạn dự án · " + formatDateTimeVN(p.deadline) : "Chưa đặt hạn"}</span>
+          <strong className="text-teal-800">
+            {tasks.length - open}/{tasks.length} việc hoàn tất
+          </strong>
+        </div>
+        {p.status === "done" && open > 0 && (
+          <p className="text-amber-800">
+            Dự án đã đóng nhưng còn việc cũ chưa xong. Mở lại dự án để điều chỉnh.
+          </p>
+        )}
+      </section>
+      <div className="rb-mobile rb-switch">
+        <Link
+          href={base}
+          scroll={false}
+          aria-current={!discussion && !showDocs ? "page" : undefined}
+          onClick={() => setDiscussion(false)}
+        >
+          Công việc
+        </Link>
+        <Link
+          href={base + "?tab=docs"}
+          scroll={false}
+          aria-current={!discussion && showDocs ? "page" : undefined}
+          onClick={() => setDiscussion(false)}
+        >
+          Tài liệu
+        </Link>
+        <button type="button" aria-pressed={discussion} onClick={() => setDiscussion(true)}>
+          Góp ý ({comments.length})
+        </button>
+      </div>
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] items-start">
+        <section className={"rb-panel rb-task-panel " + (discussion ? "rb-desktop" : "")}>
+          <div className="rb-row mb-4">
+            <h2 className="rb-mobile">
+              {showDocs ? docs.length + " tài liệu" : open + " việc còn lại"}
+            </h2>
+            <div className="rb-actions rb-desktop">
+              <Link scroll={false} className={showDocs ? "rb-light" : "rb-primary"} href={base}>
+                Công việc ({tasks.length})
+              </Link>
+              <Link
+                scroll={false}
+                className={showDocs ? "rb-primary" : "rb-light"}
+                href={base + "?tab=docs"}
               >
-                <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{isPostingComment ? "Đang gửi..." : "Gửi bình luận"}</span>
-              </button>
+                Tài liệu ({docs.length})
+              </Link>
             </div>
-          </form>
+            {canEdit &&
+              (showDocs ? (
+                <DocEditor projectId={p.id} />
+              ) : p.status !== "done" ? (
+                <TaskEditor detail={detail} />
+              ) : null)}
+          </div>
+          {!showDocs ? (
+            <>
+              {!tasks.length && <p className="rb-empty">Chưa có công việc.</p>}
+              {tasks.map((t) => {
+                const d = describeDeadline(t.due_at, t.is_done ? "done" : "in_progress", now);
+                return (
+                  <article className="rb-line rb-project-task" id={"task-" + t.id} key={t.id}>
+                    <div className="min-w-0 flex-1">
+                      <small>
+                        {TASK_KIND[t.kind]} · {t.assignee?.display_name ?? "Chưa giao"}
+                      </small>
+                      <p className={t.is_done ? "line-through text-slate-500" : "font-semibold"}>
+                        {t.title}
+                      </p>
+                      {t.invalid && (
+                        <p className="text-xs text-orange-800">
+                          Cần giao lại cho thành viên có quyền.
+                        </p>
+                      )}
+                      <div className="rb-actions mt-2">
+                        <span className={"rb-chip " + d.className}>{d.label}</span>
+                        {t.due_at && <small>{formatDateTimeVN(t.due_at)}</small>}
+                      </div>
+                    </div>
+                    {canEdit && (
+                      <div className="rb-actions">
+                        {!t.invalid && (p.status !== "done" || !t.is_done) && (
+                          <TaskToggle task={t} />
+                        )}
+                        <MoreActions title={t.title}>
+                          <TaskEditor detail={detail} task={t} />
+                          <Remove
+                            item={t}
+                            table="project_tasks"
+                            projectId={p.id}
+                            label={"việc “" + t.title + "”"}
+                          />
+                        </MoreActions>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </>
+          ) : (
+            <>
+              {!docs.length && <p className="rb-empty">Chưa có tài liệu.</p>}
+              {docs.map((doc) => (
+                <article
+                  key={doc.id}
+                  className="space-y-3 border-t border-slate-200 py-5"
+                  id={"doc-" + doc.id}
+                >
+                  <div className="rb-row">
+                    <small>
+                      {DOC_TYPE_LABEL[doc.doc_type]} · {formatDateTimeVN(doc.updated_at)} ·{" "}
+                      {doc.updater?.display_name}
+                    </small>
+                    {canEdit && (
+                      <MoreActions title={doc.title}>
+                        <DocEditor projectId={p.id} doc={doc} />
+                        <Remove
+                          item={doc}
+                          table="project_docs"
+                          projectId={p.id}
+                          label="tài liệu và lịch sử các phiên bản"
+                        />
+                      </MoreActions>
+                    )}
+                  </div>
+                  <h2>{doc.title}</h2>
+                  <DocumentContent doc={doc} />
+                  {workflows && (
+                    <Link
+                      className="rb-link"
+                      href={
+                        historyId === doc.id
+                          ? base + "?tab=docs#doc-" + doc.id
+                          : revisionLink(doc.id, 0)
+                      }
+                    >
+                      {historyId === doc.id ? "Ẩn lịch sử" : "Phiên bản trước"}
+                    </Link>
+                  )}
+                  {historyId === doc.id && (
+                    <div className="space-y-3 rounded-xl bg-slate-50 p-3">
+                      {!revisions.length && <small>Chưa có phiên bản cũ.</small>}
+                      {revisions.slice(0, 10).map((r) => (
+                        <details key={r.id}>
+                          <summary className="cursor-pointer">
+                            {formatDateTimeVN(r.updated_at)} · {r.title}
+                          </summary>
+                          <DocumentContent doc={r} />
+                        </details>
+                      ))}
+                      <div className="rb-actions">
+                        {page > 0 && (
+                          <Link className="rb-link" href={revisionLink(doc.id, page - 1)}>
+                            Mới hơn
+                          </Link>
+                        )}
+                        {revisions.length > 10 && (
+                          <Link className="rb-link" href={revisionLink(doc.id, page + 1)}>
+                            Cũ hơn
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </>
+          )}
+        </section>
+        <section className={"rb-panel space-y-4 rb-discussion " + (discussion ? "" : "rb-desktop")}>
+          <div className="rb-row">
+            <h2>Thảo luận · {comments.length}</h2>
+            {comments.length > 2 && (
+              <button
+                type="button"
+                className="rb-link"
+                onClick={() => document.getElementById("reply-body")?.focus()}
+              >
+                Viết góp ý
+              </button>
+            )}
+          </div>
+          {!comments.length && <p className="rb-empty">Các Ban có thể góp ý tại đây.</p>}
+          {comments.map((c) => {
+            const parent = comments.find((o) => o.id === c.reply_to);
+            return (
+              <article
+                className="border-t border-slate-200 pt-3 space-y-2"
+                key={c.id}
+                id={"comment-" + c.id}
+              >
+                <strong>{c.author?.display_name ?? "Thành viên"}</strong>
+                <small className="block">
+                  {c.author?.system_role === "lead"
+                    ? "Lead"
+                    : c.authorTeams.map((t) => t.name).join(", ")}{" "}
+                  · {formatDateTimeVN(c.created_at)}
+                </small>
+                {parent && (
+                  <a
+                    className="block border-l-2 border-teal-600 pl-2 text-xs text-slate-500"
+                    href={"#comment-" + parent.id}
+                  >
+                    {parent.author?.display_name} · {parent.body.slice(0, 100)}
+                  </a>
+                )}
+                <p className="whitespace-pre-wrap">{c.body}</p>
+                <div className="rb-actions">
+                  {workflows && (
+                    <button
+                      className="rb-link"
+                      onClick={() => {
+                        setReply(c.id);
+                        document.getElementById("reply-body")?.focus();
+                      }}
+                    >
+                      Trả lời
+                    </button>
+                  )}
+                  {(isLead || c.author_id === currentUserId) && (
+                    <Remove table="project_comments" item={c} projectId={p.id} label="bình luận" />
+                  )}
+                </div>
+              </article>
+            );
+          })}
+          <Form action={addComment} reset submit="Gửi góp ý" done={() => setReply(undefined)}>
+            <input type="hidden" name="project_id" value={p.id} />
+            {replying && (
+              <>
+                <input type="hidden" name="reply_to" value={replying.id} />
+                <button type="button" className="rb-link" onClick={() => setReply(undefined)}>
+                  Trả lời {replying.author?.display_name} · Hủy
+                </button>
+              </>
+            )}
+            <label>
+              Góp ý cho dự án
+              <textarea
+                id="reply-body"
+                name="body"
+                rows={3}
+                required
+                maxLength={2000}
+                placeholder={workflows ? "Dùng @username để nhắc thành viên" : "Nhập góp ý"}
+              />
+            </label>
+            {workflows && (
+              <details>
+                <summary className="text-xs text-slate-500 cursor-pointer">
+                  Tên đăng nhập của nhóm
+                </summary>
+                {participants.map((m) => (
+                  <small className="block" key={m.id}>
+                    {m.display_name} · @{m.username}
+                  </small>
+                ))}
+              </details>
+            )}
+          </Form>
         </section>
       </div>
     </div>

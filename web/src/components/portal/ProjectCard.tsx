@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Calendar, CheckSquare, Eye, MessageSquare, Pencil } from "lucide-react";
-import { describeDeadline, PROJECT_STATUS_META } from "@/lib/portal/format";
+import { describeDeadline, formatDateTimeVN, PROJECT_STATUS_META } from "@/lib/portal/format";
 import type { ProjectSummaryView } from "@/lib/portal/queries";
 
 interface ProjectCardProps {
@@ -17,7 +17,7 @@ export function ProjectCard({ project, canEdit }: ProjectCardProps) {
   return (
     <Link
       href={`/portal/projects/${project.id}`}
-      className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition hover:border-slate-400 hover:shadow-sm"
+      className="rb-card group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition hover:border-slate-400 hover:shadow-sm"
     >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -40,7 +40,7 @@ export function ProjectCard({ project, canEdit }: ProjectCardProps) {
           </div>
 
           <span
-            className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium ${
+            className={`rb-desktop inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium ${
               canEdit ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"
             }`}
           >
@@ -59,17 +59,18 @@ export function ProjectCard({ project, canEdit }: ProjectCardProps) {
         </div>
 
         <h3 className="mt-3 text-base font-bold text-slate-900 group-hover:text-blue-700">
+          {project.work_code && <span className="mr-2 text-teal-700">{project.work_code}</span>}
           {project.title}
         </h3>
 
         {project.summary ? (
-          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600">
+          <p className="rb-desktop mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600">
             {project.summary}
           </p>
         ) : null}
       </div>
 
-      <div className="mt-4 space-y-3 border-t border-slate-100 pt-3.5">
+      <div className="mt-3 space-y-3">
         {project.taskTotal > 0 ? (
           <div className="space-y-1">
             <div className="flex items-center justify-between text-xs text-slate-500">
@@ -83,19 +84,19 @@ export function ProjectCard({ project, canEdit }: ProjectCardProps) {
             </div>
             <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
               <div
-                className="h-full rounded-full bg-slate-900 transition-all"
+                className="h-full rounded-full bg-teal-700 transition-all"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
           </div>
         ) : null}
 
-        <div className="flex items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span
             className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 ${deadlineInfo.className}`}
           >
             <Calendar className="h-3 w-3" aria-hidden="true" />
-            {deadlineInfo.label}
+            {project.deadline ? formatDateTimeVN(project.deadline) : deadlineInfo.label}
           </span>
           <span className="inline-flex items-center gap-1 text-slate-500">
             <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />

@@ -10,6 +10,7 @@ export interface PortalViewer {
   teamIds: Set<string>;
   teams: TeamRow[];
   isLead: boolean;
+  workflows: boolean;
 }
 
 /**
@@ -39,11 +40,11 @@ export const getPortalViewer = cache(async (): Promise<PortalViewer | null> => {
     return null;
   }
 
-  const [profileResult, membershipResult, teamsResult] = await Promise.all([
+  const [profileResult, membershipResult, teamsResult, schema] = await Promise.all([
     supabase
       .from("profiles")
       .select(
-        "id, username, display_name, nickname, instrument_role, system_role, is_active, created_at, updated_at"
+        "id, username, display_name, nickname, instrument_role, system_role, is_active, created_at, updated_at",
       )
       .eq("id", userId)
       .maybeSingle(),
@@ -52,9 +53,15 @@ export const getPortalViewer = cache(async (): Promise<PortalViewer | null> => {
       .from("teams")
       .select("id, slug, name, description, badge_color, created_at")
       .order("name", { ascending: true }),
+    // 002 installs all workflow features atomically, even for an empty project list.
+    supabase.from("projects").select("work_code").limit(1),
   ]);
 
-  if (profileResult.error || !profileResult.data || !profileResult.data.is_active) {
+  if (schema.error && schema.error.code !== "42703")
+    throw new Error("Không kiểm tra được phiên bản dữ liệu.");
+  if (profileResult.error || membershipResult.error || teamsResult.error)
+    throw new Error("Không tải được hồ sơ hoặc quyền thành viên.");
+  if (!profileResult.data || !profileResult.data.is_active) {
     return null;
   }
 
@@ -67,6 +74,7 @@ export const getPortalViewer = cache(async (): Promise<PortalViewer | null> => {
 
   return {
     profile,
+    workflows: !schema.error,
     teamMemberships: memberships,
     teamIds: new Set(memberships.map((m) => m.team_id)),
     teams: (teamsResult.data ?? []) as TeamRow[],

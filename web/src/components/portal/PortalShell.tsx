@@ -1,176 +1,168 @@
 "use client";
-
+import { createContext, useContext } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
-  ArrowLeft,
-  CalendarClock,
-  FolderKanban,
+  LayoutDashboard,
+  CalendarDays,
+  ListChecks,
+  BookOpen,
+  Bell,
+  Settings2,
   LogOut,
-  Shield,
-  Users,
+  ArrowUpRight,
+  Ellipsis,
+  FolderKanban,
+  ChevronRight,
 } from "lucide-react";
 import { signOutAction } from "@/app/actions/portal";
 import type { ProfileRow, TeamRow } from "@/types/database";
+import { Dialog, TaskFeedback } from "./Controls";
 
-interface PortalShellProps {
-  profile: ProfileRow;
-  userTeamIds: string[];
-  teams: TeamRow[];
-  children: React.ReactNode;
-}
+const mobileTabs = [
+  ["", "Tổng quan", LayoutDashboard],
+  ["mine", "Của tôi", ListChecks],
+  ["projects", "Dự án", FolderKanban],
+  ["calendar", "Lịch", CalendarDays],
+] as const;
+const extra = [
+  ["docs", "Tài liệu", BookOpen],
+  ["activity", "Thông báo", Bell],
+] as const;
+const WorkflowContext = createContext(false);
+export const useWorkflows = () => useContext(WorkflowContext);
+const href = (id: string) => (id ? "/portal?view=" + id : "/portal");
 
 export function PortalShell({
+  workflows,
   profile,
   userTeamIds,
   teams,
   children,
-}: PortalShellProps) {
+}: {
+  workflows: boolean;
+  profile: ProfileRow;
+  userTeamIds: string[];
+  teams: TeamRow[];
+  children: React.ReactNode;
+}) {
+  const utilities = extra.filter(([id]) => workflows || id !== "activity");
+  const tabs = [...mobileTabs, ...utilities];
   const pathname = usePathname();
-  const teamIdSet = new Set(userTeamIds);
-  const isLead = profile.system_role === "lead";
-
+  const selected = useSearchParams().get("view");
+  const view = pathname.startsWith("/portal/projects/")
+    ? "projects"
+    : pathname !== "/portal"
+      ? "extra"
+      : selected === "overview"
+        ? ""
+        : selected || "";
+  const current = (id: string) => (id === view ? "page" : undefined);
+  const account = (
+    <div className="rb-account">
+      <div className="min-w-0">
+        <p className="font-semibold">{profile.display_name}</p>
+        <small>
+          @{profile.username} · {profile.system_role === "lead" ? "Lead" : "Thành viên"}
+        </small>
+      </div>
+      <form action={signOutAction}>
+        <button className="rb-light" aria-label="Đăng xuất" title="Đăng xuất">
+          <LogOut size={17} />
+        </button>
+      </form>
+    </div>
+  );
+  const teamLinks = teams.map((t) => (
+    <Link
+      key={t.id}
+      aria-current={pathname === "/portal/teams/" + t.slug ? "page" : undefined}
+      href={"/portal/teams/" + t.slug}
+    >
+      <i className="size-2 shrink-0 rounded-full" style={{ backgroundColor: t.badge_color }} />
+      {t.name}
+      {userTeamIds.includes(t.id) && <span className="ml-auto text-xs text-teal-700">Ban tôi</span>}
+    </Link>
+  ));
+  const admin = profile.system_role === "lead" && (
+    <Link href="/portal/admin" aria-current={pathname === "/portal/admin" ? "page" : undefined}>
+      <Settings2 size={18} />
+      Quản trị
+    </Link>
+  );
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900">
-      <div className="mx-auto flex min-h-screen max-w-7xl flex-col lg:flex-row">
-        {/* Sidebar (Desktop) + Top Compact Header (Mobile) */}
-        <aside className="border-b border-slate-200 bg-white lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r">
-          <div className="flex h-full flex-col justify-between p-4">
-            <div className="space-y-6">
-              {/* Brand */}
-              <div className="flex items-center justify-between gap-2">
-                <Link href="/portal" className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-xs font-extrabold text-white">
-                    RB
-                  </div>
-                  <div className="leading-tight">
-                    <p className="font-display text-sm font-bold text-slate-900">
-                      Rắn Band Portal
-                    </p>
-                    <p className="text-[11px] text-slate-500">Nội bộ ver4 • 12 thành viên</p>
-                  </div>
-                </Link>
-                <Link
-                  href="/"
-                  title="Xem Trang Công khai"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                >
-                  <ArrowLeft className="h-3 w-3" aria-hidden="true" />
-                  <span>Web</span>
-                </Link>
-              </div>
-
-              {/* Navigation */}
-              <nav aria-label="Điều hướng Cổng nội bộ" className="space-y-5">
-                <div className="space-y-1">
-                  <Link
-                    href="/portal"
-                    className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
-                      pathname === "/portal"
-                        ? "bg-slate-900 text-white"
-                        : "text-slate-700 hover:bg-slate-100"
-                    }`}
-                  >
-                    <CalendarClock className="h-4 w-4" aria-hidden="true" />
-                    <span>Tổng quan & Deadline</span>
+    <div className="rb-shell">
+      <aside>
+        <div className="flex items-center justify-between gap-2">
+          <Link href="/portal" className="flex items-center gap-2.5 font-bold tracking-tight">
+            <span className="rounded-xl bg-teal-800 p-2 text-sm text-white">RB</span> Rắn Band
+          </Link>
+          <Link className="rb-light" href="/">
+            Web <ArrowUpRight size={14} />
+          </Link>
+        </div>
+        <nav aria-label="Không gian làm việc">
+          {tabs.map(([id, label, Icon]) => (
+            <Link key={id} aria-current={current(id)} href={href(id)}>
+              <Icon size={17} />
+              {id === "mine" ? "Việc của tôi" : id === "calendar" ? "Lịch hoạt động" : label}
+            </Link>
+          ))}
+          {admin}
+        </nav>
+        <nav aria-label="Các Ban">
+          <p className="rb-kicker">Các Ban</p>
+          {teamLinks}
+        </nav>
+        {account}
+      </aside>
+      <main>
+        <WorkflowContext.Provider value={workflows}>
+          <TaskFeedback>{children}</TaskFeedback>
+        </WorkflowContext.Provider>
+      </main>
+      <div className="rb-mobile-bar" role="navigation" aria-label="Điều hướng nhanh">
+        {mobileTabs.map(([id, label, Icon]) => (
+          <Link key={id} href={href(id)} aria-current={current(id)}>
+            <Icon size={21} strokeWidth={1.9} />
+            {label}
+          </Link>
+        ))}
+        <Dialog
+          title="Rắn Band"
+          label={
+            <>
+              <Ellipsis size={21} />
+              Thêm
+            </>
+          }
+          highlight={!mobileTabs.some(([id]) => id === view)}
+        >
+          {(close) => (
+            <div
+              className="rb-more-menu"
+              onClick={(e) => {
+                if ((e.target as Element).closest("a")) close();
+              }}
+            >
+              {account}
+              <nav aria-label="Tiện ích">
+                {utilities.map(([id, label, Icon]) => (
+                  <Link key={id} aria-current={current(id)} href={href(id)}>
+                    <Icon size={18} />
+                    {label}
+                    <ChevronRight size={16} className="ml-auto" />
                   </Link>
-
-                  {isLead ? (
-                    <Link
-                      href="/portal/admin"
-                      className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
-                        pathname.startsWith("/portal/admin")
-                          ? "bg-slate-900 text-white"
-                          : "text-slate-700 hover:bg-slate-100"
-                      }`}
-                    >
-                      <Shield className="h-4 w-4" aria-hidden="true" />
-                      <span>Quản trị Lead</span>
-                    </Link>
-                  ) : null}
-                </div>
-
-                <div>
-                  <p className="mb-1.5 flex items-center gap-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                    Các Ban ({teams.length})
-                  </p>
-                  <div className="space-y-1">
-                    {teams.length === 0 ? (
-                      <p className="px-3 text-xs text-slate-400">Chưa có Ban nào</p>
-                    ) : (
-                      teams.map((team) => {
-                        const active = pathname === `/portal/teams/${team.slug}`;
-                        const isMine = teamIdSet.has(team.id);
-                        return (
-                          <Link
-                            key={team.id}
-                            href={`/portal/teams/${team.slug}`}
-                            className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
-                              active
-                                ? "bg-slate-100 text-slate-900 ring-1 ring-slate-300"
-                                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                            }`}
-                          >
-                            <span className="flex min-w-0 items-center gap-2">
-                              <span
-                                className="h-2.5 w-2.5 shrink-0 rounded-full"
-                                style={{ backgroundColor: team.badge_color }}
-                              />
-                              <span className="truncate">{team.name}</span>
-                            </span>
-                            {isMine ? (
-                              <span className="shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
-                                Ban bạn
-                              </span>
-                            ) : null}
-                          </Link>
-                        );
-                      })
-                    )}
-                  </div>
-                </div>
+                ))}
+                {admin}
               </nav>
+              <nav aria-label="Các Ban">{teamLinks}</nav>
+              <Link href="/" className="rb-link inline-flex items-center gap-2">
+                Trang công khai <ArrowUpRight size={16} />
+              </Link>
             </div>
-
-            {/* Current User Card */}
-            <div className="mt-6 border-t border-slate-200 pt-4">
-              <div className="flex items-center justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <p className="truncate text-sm font-semibold text-slate-900">
-                      {profile.display_name}
-                    </p>
-                    {isLead ? (
-                      <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
-                        Lead
-                      </span>
-                    ) : null}
-                  </div>
-                  <p className="truncate text-xs text-slate-500">@{profile.username}</p>
-                </div>
-
-                <form action={signOutAction}>
-                  <button
-                    type="submit"
-                    title="Đăng xuất"
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                  >
-                    <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span className="lg:hidden">Thoát</span>
-                  </button>
-                </form>
-              </div>
-              <p className="mt-2 flex items-center gap-1 text-[11px] text-slate-400">
-                <FolderKanban className="h-3 w-3" aria-hidden="true" />
-                <span>Xem & comment mọi Ban • Sửa trong Ban mình</span>
-              </p>
-            </div>
-          </div>
-        </aside>
-
-        {/* Main Workspace */}
-        <main className="flex-1 px-4 py-6 sm:px-8 sm:py-8">{children}</main>
+          )}
+        </Dialog>
       </div>
     </div>
   );

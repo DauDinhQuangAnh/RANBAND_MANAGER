@@ -1,31 +1,36 @@
 import { notFound } from "next/navigation";
 import { canEditTeam, getPortalViewer } from "@/lib/portal/auth";
-import { getProjectDetail } from "@/lib/portal/queries";
+import { getProjectDetail, getRevisions } from "@/lib/portal/queries";
 import { ProjectWorkspaceClient } from "@/components/portal/ProjectWorkspaceClient";
-
-export const dynamic = "force-dynamic";
 
 export default async function ProjectDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ tab?: string; history?: string; page?: string }>;
 }) {
-  const { id } = await params;
-  const [viewer, detail] = await Promise.all([
-    getPortalViewer(),
-    getProjectDetail(id),
-  ]);
-
-  if (!viewer || !detail) {
-    notFound();
-  }
-
+  const [{ id }, qs, viewer] = await Promise.all([params, searchParams, getPortalViewer()]);
+  if (!viewer) return null;
+  const detail = await getProjectDetail(id);
+  if (!detail) notFound();
+  const historyId = viewer.workflows
+    ? (detail.docs.find((d) => d.id === qs.history)?.id ?? "")
+    : "";
+  const page = Math.max(0, Math.min(10000, Math.floor(Number(qs.page) || 0)));
+  const revisions = historyId ? await getRevisions(historyId, page) : [];
   return (
     <ProjectWorkspaceClient
+      key={id}
+      now={Date.now()}
       detail={detail}
       canEdit={canEditTeam(viewer, detail.project.team_id)}
       currentUserId={viewer.profile.id}
       isLead={viewer.isLead}
+      showDocs={qs.tab === "docs"}
+      historyId={historyId}
+      page={page}
+      revisions={revisions}
     />
   );
 }

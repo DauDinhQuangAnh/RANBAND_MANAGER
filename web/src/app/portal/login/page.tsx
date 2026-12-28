@@ -3,12 +3,13 @@ import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { LoginForm } from "@/components/portal/LoginForm";
 import { SetupRequiredCard } from "@/components/portal/SetupRequiredCard";
 
-/**
- * Trang đăng nhập được prerender tĩnh (Static CDN) để bấm nút "Nội bộ" từ trang chủ
- * phản hồi tức thì (<30ms) không bị cold start hay vòng redirect 307.
- * Nếu thành viên đã đăng nhập sẵn, LoginForm sẽ tự chuyển thẳng vào /portal.
- */
-export default function PortalLoginPage() {
+import { redirect } from "next/navigation";
+import { getPortalViewer } from "@/lib/portal/auth";
+
+export const dynamic = "force-dynamic";
+
+export default async function PortalLoginPage() {
+  if (await getPortalViewer()) redirect("/portal");
   if (!isSupabaseConfigured()) {
     return <SetupRequiredCard />;
   }

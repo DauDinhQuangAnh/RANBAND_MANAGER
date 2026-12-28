@@ -29,7 +29,8 @@ export async function updateSession(request: NextRequest) {
     if (isPortalRoute && !isLoginRoute) {
       const loginUrl = request.nextUrl.clone();
       loginUrl.pathname = "/portal/login";
-      loginUrl.searchParams.set("next", pathname);
+      loginUrl.search = "";
+      loginUrl.searchParams.set("next", pathname + request.nextUrl.search);
       const redirectResp = NextResponse.redirect(loginUrl);
       redirectResp.headers.set("Cache-Control", "private, no-store");
       return redirectResp;
@@ -38,6 +39,11 @@ export async function updateSession(request: NextRequest) {
   }
 
   const supabase = createServerClient(env.url, env.key, {
+    cookieOptions: {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+    },
     cookies: {
       getAll() {
         return request.cookies.getAll();
@@ -49,7 +55,7 @@ export async function updateSession(request: NextRequest) {
           supabaseResponse.headers.set("Cache-Control", "private, no-store");
         }
         cookiesToSet.forEach(({ name, value, options }) =>
-          supabaseResponse.cookies.set(name, value, options)
+          supabaseResponse.cookies.set(name, value, options),
         );
       },
     },
@@ -62,18 +68,17 @@ export async function updateSession(request: NextRequest) {
   if (isPortalRoute && !isLoginRoute && !claims) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/portal/login";
-    loginUrl.searchParams.set("next", pathname);
+    loginUrl.search = "";
+    loginUrl.searchParams.set("next", pathname + request.nextUrl.search);
+    loginUrl.searchParams.set("reason", "expired");
     const redirectResp = NextResponse.redirect(loginUrl);
     redirectResp.headers.set("Cache-Control", "private, no-store");
-    return redirectResp;
-  }
-
-  if (isLoginRoute && claims) {
-    const portalUrl = request.nextUrl.clone();
-    portalUrl.pathname = "/portal";
-    portalUrl.search = "";
-    const redirectResp = NextResponse.redirect(portalUrl);
-    redirectResp.headers.set("Cache-Control", "private, no-store");
+    // Xóa cookie phiên hết hạn để tránh vòng lặp redirect với LoginForm.
+    for (const cookie of request.cookies.getAll()) {
+      if (cookie.name.startsWith("sb-") && cookie.name.includes("-auth-token")) {
+        redirectResp.cookies.delete(cookie.name);
+      }
+    }
     return redirectResp;
   }
 

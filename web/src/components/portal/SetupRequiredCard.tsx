@@ -14,7 +14,8 @@ export function SetupRequiredCard() {
               Cổng Nội bộ Rắn Band — Chờ kết nối Supabase
             </h1>
             <p className="text-xs text-slate-500">
-              Hoàn tất 3 bước cấu hình bên dưới để kích hoạt đăng nhập 12 thành viên & phân quyền Ban
+              Hoàn tất 3 bước cấu hình bên dưới để kích hoạt đăng nhập 13 thành viên & phân quyền
+              Ban
             </p>
           </div>
         </div>
@@ -25,28 +26,32 @@ export function SetupRequiredCard() {
               1. Tạo project Supabase Free & chạy SQL Migration
             </p>
             <p className="mt-1 text-xs text-slate-600">
-              Chạy file <code className="rounded bg-white px-1.5 py-0.5">web/supabase/migrations/001_init_schema_and_rls.sql</code>{" "}
-              (và <code className="rounded bg-white px-1.5 py-0.5">web/supabase/seed.sql</code> để có sẵn Ban mẫu + Project Giới thiệu Band).
+              Chạy các migration 001 và 002 theo thứ tự trong web/supabase/migrations.
             </p>
           </li>
           <li className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
             <p className="font-semibold text-slate-900">
-              2. Điền biến môi trường vào <code className="rounded bg-white px-1.5 py-0.5">web/.env.local</code>
+              2. Điền biến môi trường vào{" "}
+              <code className="rounded bg-white px-1.5 py-0.5">web/.env.local</code>
             </p>
             <p className="mt-1 text-xs text-slate-600">
-              Sao chép từ <code className="rounded bg-white px-1.5 py-0.5">web/.env.example</code> và điền{" "}
-              <code className="rounded bg-white px-1 py-0.5">NEXT_PUBLIC_SUPABASE_URL</code>,{" "}
-              <code className="rounded bg-white px-1 py-0.5">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code>,{" "}
-              <code className="rounded bg-white px-1 py-0.5">SUPABASE_SERVICE_ROLE_KEY</code>.
+              Sao chép từ <code className="rounded bg-white px-1.5 py-0.5">web/.env.example</code>{" "}
+              và điền <code className="rounded bg-white px-1 py-0.5">NEXT_PUBLIC_SUPABASE_URL</code>
+              ,{" "}
+              <code className="rounded bg-white px-1 py-0.5">
+                NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+              </code>
+              , <code className="rounded bg-white px-1 py-0.5">SUPABASE_SERVICE_ROLE_KEY</code>.
             </p>
           </li>
           <li className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
             <p className="font-semibold text-slate-900">
-              3. Khởi tạo tài khoản Lead <code className="rounded bg-white px-1.5 py-0.5">quanganh</code>
+              3. Khởi tạo tài khoản Lead{" "}
+              <code className="rounded bg-white px-1.5 py-0.5">quanganh</code>
             </p>
             <div className="mt-1.5 flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 font-mono text-xs text-slate-100">
               <Terminal className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
-              <span>$env:LEAD_INIT_PASSWORD=&quot;MatKhauManh!&quot;; npm run seed:members</span>
+              <span>npm run seed:members (xem web/README.md)</span>
             </div>
           </li>
         </ol>
