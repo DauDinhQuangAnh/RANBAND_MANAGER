@@ -158,7 +158,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     leaderHighlights: [
       "Ban Chủ nhiệm CLB Lớp trưởng UIT",
       "CLB CSAC (Computer Science Art Club)",
-      "BCH Đoàn khoa HTTT • Đội CTXH UIT",
+      "BCH Đoàn khoa HTTT UIT",
+      "Đội CTXH & Mùa Hè Xanh UIT",
     ],
     leaderPhotoSerious: null,
     leaderPhotoChaotic: null,
@@ -225,6 +226,14 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
             institution: "Trường Đại học Công nghệ Thông tin – ĐHQG-HCM (UIT)",
             categoryTag: "Thiện nguyện & Cộng đồng",
             accentClass: "bg-emerald-200 text-emerald-950",
+          },
+          {
+            period: "2023",
+            role: "Thành viên Đội hình Chuyến Xe Công nghệ — Mùa Hè Xanh UIT",
+            organization: "Đội hình Chuyến Xe Công nghệ (Mùa Hè Xanh UIT 2023)",
+            institution: "Trường Đại học Công nghệ Thông tin – ĐHQG-HCM (UIT)",
+            categoryTag: "Tình nguyện Công nghệ",
+            accentClass: "bg-violet-200 text-violet-950",
           },
         ],
         contact: {

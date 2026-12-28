@@ -158,7 +158,9 @@ export function PublicBandShowcase() {
           </div>
 
           <div className="mt-6 flex items-center justify-between border-t-2 border-zinc-900/10 pt-4 text-sm font-extrabold text-zinc-900">
-            <span>Xem hồ sơ chi tiết & 4 dấu mốc UIT</span>
+            <span>
+              Xem hồ sơ chi tiết &amp; {unit.members[0]?.experiences?.length ?? 0} dấu mốc UIT
+            </span>
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border-2 border-zinc-900 bg-[#facc15] transition group-hover:translate-x-1 group-hover:bg-[#ff5722] group-hover:text-white">
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </span>
