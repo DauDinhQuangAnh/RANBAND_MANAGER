@@ -50,7 +50,7 @@ export function PublicBandShowcase() {
     const cutoutSrc = isChaotic
       ? unit.leaderPhotoChaotic || unit.leaderPhotoSerious
       : unit.leaderPhotoSerious || unit.leaderPhotoChaotic;
-    const cornerLabel = unit.id === "leader" ? unit.badge : unit.unitName;
+    const cornerLabel = unit.id === "leader" ? unit.badge : unit.leaderRole;
 
     return (
       <button
