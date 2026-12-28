@@ -136,9 +136,6 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                     <Users className="h-4 w-4" aria-hidden="true" />
                     Thành viên ({unit.members.length})
                   </h3>
-                  <span className="text-xs font-medium text-zinc-500">
-                    Bấm vào từng thành viên để xem chi tiết
-                  </span>
                 </div>
 
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">

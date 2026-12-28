@@ -107,9 +107,6 @@ export function PublicBandShowcase() {
                     {isChaotic ? unit.leaderEmojiChaotic : unit.leaderEmojiSerious}
                   </span>
                 </div>
-                <span className="mt-3.5 rounded-full border border-dashed border-zinc-900/60 bg-white/85 px-3 py-1 text-[11px] font-bold text-zinc-800">
-                  Khung chân dung tách nền Leader
-                </span>
               </div>
             )}
           </div>
@@ -222,15 +219,12 @@ export function PublicBandShowcase() {
                 className="max-h-full w-auto object-contain object-bottom drop-shadow-[0_12px_14px_rgba(24,24,27,0.28)] transition-transform duration-300 group-hover:scale-[1.04]"
               />
             ) : (
-              <div className="mb-5 flex flex-col items-center justify-center text-center">
+              <div className="mb-6 flex flex-col items-center justify-center text-center">
                 <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-5xl shadow-[4px_4px_0px_#18181b] transition-transform duration-300 group-hover:-translate-y-1">
                   <span aria-hidden="true">
                     {isChaotic ? unit.leaderEmojiChaotic : unit.leaderEmojiSerious}
                   </span>
                 </div>
-                <span className="mt-3 rounded-full border border-dashed border-zinc-900/60 bg-white/80 px-3 py-0.5 text-[11px] font-bold text-zinc-700">
-                  Khung sẵn ảnh tách nền
-                </span>
               </div>
             )}
           </div>
@@ -465,10 +459,6 @@ export function PublicBandShowcase() {
             <h2 className="mt-2.5 font-display text-3xl font-extrabold sm:text-4xl">
               Leader & Các Trưởng Ban
             </h2>
-            <p className="mt-1.5 text-sm text-zinc-600">
-              Bấm vào từng thẻ để xem <strong>giới thiệu Ban</strong> và{" "}
-              <strong>thông tin chi tiết thành viên</strong>.
-            </p>
           </div>
 
           {/* Hàng 1: Leader đứng 1 hàng riêng chính giữa — Spotlight Card hoành tráng */}
