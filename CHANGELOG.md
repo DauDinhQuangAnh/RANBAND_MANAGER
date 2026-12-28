@@ -15,13 +15,14 @@
   - **Ban Hậu cần (6):** **Lê Phước Lộc** *(Trưởng Ban)* cùng 5 thành viên kiêm nhiệm (`Đậu Đình Hải`, `Tuấn Kiệt`, `Vũ Thiện Tâm`, `Phan Lê Thế Sơn`, `Phong Phúc`).
 - Cập nhật đồng bộ ngữ cảnh tại `AGENTS.md`, `context/roster-and-teams.md`, `context/band-profile.md`, `content/ideas-backlog.md`.
 
-### 2. Ảnh chân dung tách nền (Đã hoàn thành 5/14 thành viên)
+### 2. Ảnh chân dung tách nền (Đã hoàn thành 6/14 thành viên)
 - Xử lý tách nền sắc nét, kiểm tra viền thủ công và tối ưu định dạng WebP trong `web/public/images/members/`:
   1. `quang-anh.webp` — **Đậu Đình Quang Anh** (Leader).
-  2. `phan-le-the-son.webp` — **Phan Lê Thế Sơn** (Trưởng Ban Âm nhạc — lên thẳng mặt tiền trang chủ & 2 Ban; đã dọn sạch người đứng sau, đầu đàn bass nền và loa sân khấu).
-  3. `pham-yen-trinh.webp` — **Phạm Yến Trinh** (Designer — Ban Truyền thông).
-  4. `vu-thien-tam.webp` — **Vũ Thiện Tâm** (Ban Truyền thông & Ban Hậu cần; đã cắt viền màn hình & dọn người đứng cạnh).
-  5. `phong-phuc.webp` — **Phong Phúc** (Ban Âm nhạc & Ban Hậu cần; đã xử lý tách tường gạch đỏ, vá kín khe tay cầm sách & viền cổ áo).
+  2. `dau-thi-thanh-mai.webp` — **Đậu Thị Thanh Mai** (Trưởng Ban Truyền thông — lên thẳng mặt tiền trang chủ & Ban Truyền thông).
+  3. `phan-le-the-son.webp` — **Phan Lê Thế Sơn** (Trưởng Ban Âm nhạc — lên thẳng mặt tiền trang chủ & 2 Ban; đã dọn sạch người đứng sau, đầu đàn bass nền và loa sân khấu).
+  4. `pham-yen-trinh.webp` — **Phạm Yến Trinh** (Designer — Ban Truyền thông).
+  5. `vu-thien-tam.webp` — **Vũ Thiện Tâm** (Ban Truyền thông & Ban Hậu cần; đã cắt viền màn hình & dọn người đứng cạnh).
+  6. `phong-phuc.webp` — **Phong Phúc** (Ban Âm nhạc & Ban Hậu cần; đã xử lý tách tường gạch đỏ, vá kín khe tay cầm sách & viền cổ áo).
 
 ### 3. Nâng cấp Giao diện Công khai (`/`) & Trải nghiệm Popup
 - **Đồng bộ 4 thẻ Poster trang chủ (bố cục 1 trên – 3 dưới):** Thẻ Leader (`👑 LEADER`) và 3 thẻ Trưởng Ban có kích thước, bố cục tối giản đồng đều (chỉ ảnh chân dung + nhãn góc + tên, không hiện mô tả dài ngoài trang chủ — bấm vào mới xem toàn bộ chi tiết).
@@ -46,7 +47,7 @@
 ---
 
 ## Việc đang chờ cập nhật tiếp
-- [ ] Nhận ảnh chân dung tách nền 9 thành viên còn lại *(ưu tiên 2 Trưởng Ban **Đậu Thị Thanh Mai** & **Lê Phước Lộc** để đủ 4/4 ảnh mặt tiền trang chủ)*.
+- [ ] Nhận ảnh chân dung tách nền 8 thành viên còn lại *(chỉ còn thiếu Trưởng Ban Hậu cần **Lê Phước Lộc** là đủ 4/4 ảnh mặt tiền trang chủ!)*.
 - [ ] Thu thập phiếu thông tin thành viên (biệt danh, công việc/ngành học, giới thiệu 2 chế độ Nghệ sĩ/Bất ổn, câu cửa miệng, dấu mốc CLB) để cập nhật hồ sơ chi tiết và cấp tài khoản thật trên `/portal`.
 - [ ] Bổ sung Logo Rắn Band (từ Designer Phạm Yến Trinh), bảng màu chính thức & link Fanpage Facebook / TikTok Rắn Band.
 - [ ] Trước khi mở `/portal` cho cả nhóm: tắt đăng ký tự do trên Supabase Dashboard, đổi mật khẩu mặc định và thêm `SUPABASE_SERVICE_ROLE_KEY` vào Vercel Env Vars.
