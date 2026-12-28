@@ -6,7 +6,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
-  Briefcase,
   Compass,
   Crown,
   GraduationCap,
@@ -76,12 +75,6 @@ export function PublicBandShowcase() {
               <Crown className="h-3.5 w-3.5" aria-hidden="true" />
               {unit.badge}
             </span>
-            {unit.leaderCurrentJob ? (
-              <span className="inline-flex items-center gap-1 rounded-full border-2 border-zinc-900 bg-white px-2.5 py-0.5 text-xs font-extrabold text-zinc-900">
-                <Briefcase className="h-3 w-3 text-[#ff5722]" aria-hidden="true" />
-                {unit.leaderCurrentJob}
-              </span>
-            ) : null}
           </div>
 
           <div className="relative z-10 flex flex-1 items-end justify-center px-4 pt-2">
