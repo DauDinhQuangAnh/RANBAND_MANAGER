@@ -32,7 +32,8 @@
 
 | Mã | Ý tưởng & Góc tiếp cận | Đồ nghề & Ghi chú Animation (Remotion) | Trạng thái |
 | :--- | :--- | :--- | :---: |
-| `LS-01` | **Live Session #01 — Bản mashup hoặc bài hát "tủ" nhất của ver4:** Chọn bài hát tất cả 12 thành viên đều thuộc và có thể hòa giọng đoạn cuối để khoe năng lượng đông vui, gắn kết. | Pocket 4 quay góc chính (có thể ghép thêm 1–2 điện thoại quay góc cận Guitar/Cajon/Organ đồng bộ trong DaVinci). Remotion chạy Lower-third + Lyrics tinh tế. | `Ý tưởng` |
+| `LS-TET2027` | **Live Session Tết 2027 (3 bài hát):** Dự án Live Session chính thức đầu tiên đang được cả nhóm triển khai chuẩn bị cho dịp Tết 2027. | DJI Pocket 4 + Mic Mini 3 + nhạc cụ Full Band (Guitar, Cajon, Organ, Vocal). | `Đang tiến hành` |
+| `LS-01` | **Live Session #01 — Bản mashup hoặc bài hát "tủ" nhất của ver4:** Chọn bài hát tất cả 14 thành viên đều thuộc và có thể hòa giọng đoạn cuối để khoe năng lượng đông vui, gắn kết. | Pocket 4 quay góc chính (có thể ghép thêm 1–2 điện thoại quay góc cận Guitar/Cajon/Organ đồng bộ trong DaVinci). Remotion chạy Lower-third + Lyrics tinh tế. | `Ý tưởng` |
 | `LS-02` | **Acoustic ngẫu hứng 1 góc Đồng Nai:** Mang Guitar + Cajon gọn nhẹ hát 1 đoạn ngắn (45–60s) giữa không gian mở thoáng đãng. | Cực dễ ăn đề xuất TikTok nếu khung hình đẹp và giọng hát tự nhiên. | `Ý tưởng` |
 | `LS-03` | **Đoán tên bài hát qua 3 nốt Organ / 1 nhịp Cajon:** Mini game âm nhạc giữa các thành viên, ai thua hát 1 câu phạt -> vừa hài vừa khoe được khả năng chơi nhạc cụ. | Quay dọc nhanh, nhịp cắt gắt + animation đếm ngược 3-2-1 bằng Remotion. | `Ý tưởng` |
 

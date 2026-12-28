@@ -75,7 +75,7 @@ export interface LiveSessionItem {
   id: string;
   title: string;
   vibeTag: string;
-  status: "Sắp lên sóng" | "Đã phát hành";
+  status: "Đang tiến hành" | "Sắp lên sóng" | "Đã phát hành";
   summary: string;
   videoUrl: string | null;
 }
@@ -573,40 +573,13 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
 
 export const LIVE_SESSIONS: LiveSessionItem[] = [
   {
-    id: "ls-01",
-    title: "Live Session #01 — Bản Mashup Mộc Mở Màn",
-    vibeTag: "Acoustic • Full Band",
-    status: "Sắp lên sóng",
-    summary: "Những giai điệu quen thuộc được phối lại mộc mạc với Guitar, Cajon, Organ và phần hòa giọng ấm áp.",
-    videoUrl: null,
-  },
-  {
-    id: "ls-02",
-    title: "Hát Mộc Hoàng Hôn — Một Góc Đồng Nai",
-    vibeTag: "Outdoor • Chill",
-    status: "Sắp lên sóng",
-    summary: "Một buổi chiều ngồi cùng nhau ngoài trời, thả trôi giai điệu nhẹ nhàng không kịch bản cầu kỳ.",
+    id: "ls-tet-2027",
+    title: "Live Session Tết 2027",
+    vibeTag: "3 bài hát",
+    status: "Đang tiến hành",
+    summary: "Dự án Live Session Tết 2027 gồm 3 bài hát đang được Rắn Band chuẩn bị và thực hiện.",
     videoUrl: null,
   },
 ];
 
-export const DONG_NAI_REVIEWS: DongNaiReviewItem[] = [
-  {
-    id: "rv-01",
-    placeName: "Khám phá thiên đường ăn vặt cuối tuần tại Đồng Nai",
-    area: "Đồng Nai",
-    summary: "Cùng hội bạn đi thẩm những món ăn vặt ngon – bổ – hợp túi tiền và chấm điểm chân thật nhất.",
-    scores: { vibe: "Vui hết nấc", taste: "Sắp chấm", hangout: "Hợp đi đông" },
-    status: "Sắp lên sóng",
-    videoUrl: null,
-  },
-  {
-    id: "rv-02",
-    placeName: "Góc cà phê sân vườn cực chill cho buổi tụ tập cuối tuần",
-    area: "Đồng Nai",
-    summary: "Tìm những không gian thoáng mát, nước ngon và thoải mái cho nhóm bạn ngồi trò chuyện, nghêu ngao.",
-    scores: { vibe: "Cực chill", taste: "Sắp chấm", hangout: "Rộng rãi" },
-    status: "Sắp lên sóng",
-    videoUrl: null,
-  },
-];
+export const DONG_NAI_REVIEWS: DongNaiReviewItem[] = [];
