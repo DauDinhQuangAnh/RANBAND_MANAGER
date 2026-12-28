@@ -25,7 +25,9 @@
   6. `phong-phuc.webp` — **Phong Phúc** (Trưởng Ban Hậu cần & Vocal Ban Âm nhạc — lên thẳng mặt tiền trang chủ & 2 Ban; đã xử lý tách tường gạch đỏ, vá kín khe tay cầm sách & viền cổ áo).
 
 ### 3. Nâng cấp Giao diện Công khai (`/`) & Trải nghiệm Popup
-- **Đồng bộ 4 thẻ Poster trang chủ (bố cục 1 trên – 3 dưới):** Thẻ Leader (`👑 LEADER`) và 3 thẻ Trưởng Ban có kích thước, bố cục tối giản đồng đều (chỉ ảnh chân dung + nhãn góc + tên, không hiện mô tả dài ngoài trang chủ — bấm vào mới xem toàn bộ chi tiết).
+- **Đồng bộ 4 thẻ Poster trang chủ theo bố cục hình thoi (Diamond 3 cột):**
+  - Cột giữa: `👑 LEADER` (**Đậu Đình Quang Anh**) trên — **`TRƯỞNG BAN ÂM NHẠC`** (**Phan Lê Thế Sơn**) dưới; 2 bên căn chính giữa theo chiều dọc là **`TRƯỞNG BAN TRUYỀN THÔNG`** (**Đậu Thị Thanh Mai**) và **`TRƯỞNG BAN HẬU CẦN`** (**Phong Phúc**).
+  - Cả 4 thẻ có kích thước, kiểu dáng tối giản đồng đều (chỉ ảnh tách nền + nhãn chức vụ + tên, bấm vào mới mở chi tiết). Trên mobile tự xếp dọc đúng thứ tự `Leader → Truyền thông → Âm nhạc → Hậu cần`.
 - **Sân khấu hiệu ứng hoạt ảnh theo từng Ban (`MemberStageBackdrop.tsx`):**
   - Vòng hào quang tỏa sáng, đĩa Vinyl đồng tâm, tia Sunburst & vòng chữ tròn Poster Indie xoay chậm, nốt nhạc lấp lánh (tôn trọng `prefers-reduced-motion`).
   - Đạo cụ minh họa chéo sau lưng đặc trưng từng Ban: **Guitar Acoustic** (Leader & Ban Âm nhạc), **Dải phim 35mm + Clapperboard + Máy quay cổ điển** (Ban Truyền thông), **Đường hành trình + Ghim Đồng Nai + La bàn** (Ban Hậu cần).
