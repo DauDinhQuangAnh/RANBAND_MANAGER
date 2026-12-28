@@ -29,6 +29,7 @@ import {
   LIVE_SESSIONS,
   type LeadershipUnit,
 } from "@/config/band-data";
+import { LeaderStageBackdrop } from "./LeaderStageBackdrop";
 import { SuggestionModal } from "./SuggestionModal";
 import { TeamLeaderModal } from "./TeamLeaderModal";
 
@@ -66,21 +67,11 @@ export function PublicBandShowcase() {
       >
         {/* Cột trái: Khung chân dung lớn cho ảnh tách nền của Leader */}
         <div
-          className={`relative flex min-h-[300px] flex-col justify-between overflow-hidden border-b-2 border-zinc-900 md:col-span-5 md:min-h-[360px] md:border-b-0 md:border-r-2 ${unit.accentBg}`}
+          className={`relative flex min-h-[320px] flex-col justify-between overflow-hidden border-b-2 border-zinc-900 md:col-span-5 md:min-h-[370px] md:border-b-0 md:border-r-2 ${unit.accentBg}`}
         >
-          <div
-            className="pointer-events-none absolute inset-0 opacity-20"
-            style={{
-              backgroundImage: "radial-gradient(#18181b 1.3px, transparent 1.3px)",
-              backgroundSize: "14px 14px",
-            }}
-          />
-          <div
-            className={`pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full ${unit.haloColor}`}
-          />
-          <div className="pointer-events-none absolute left-1/2 top-1/2 h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dashed border-zinc-900/25" />
+          <LeaderStageBackdrop isChaotic={isChaotic} />
 
-          <div className="relative z-10 flex items-center justify-between gap-2 p-4">
+          <div className="relative z-20 flex items-center justify-between gap-2 p-4">
             <span className="inline-flex items-center gap-1.5 rounded-lg border-2 border-zinc-900 bg-zinc-900 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#facc15] shadow-[2px_2px_0px_#ff5722]">
               <Crown className="h-3.5 w-3.5" aria-hidden="true" />
               {unit.badge}
@@ -98,7 +89,7 @@ export function PublicBandShowcase() {
               <img
                 src={cutoutSrc}
                 alt={unit.leaderName}
-                className="h-[290px] w-auto object-contain object-bottom drop-shadow-[0_14px_16px_rgba(24,24,27,0.3)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[325px]"
+                className="h-[290px] w-auto object-contain object-bottom drop-shadow-[0_14px_18px_rgba(24,24,27,0.36)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[325px]"
               />
             ) : (
               <div className="mb-7 flex flex-col items-center justify-center text-center">

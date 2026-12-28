@@ -58,11 +58,99 @@ dialog.indie-dialog::backdrop {
   backdrop-filter: blur(3px);
 }
 
+/* Hiệu ứng sân khấu phía sau thẻ Leader */
+@keyframes leader-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes leader-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes leader-halo-pulse {
+  0%,
+  100% {
+    transform: scale(0.97);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes leader-guitar-sway {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.6deg);
+  }
+}
+
+@keyframes leader-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.leader-spin-slow {
+  animation: leader-spin-slow 38s linear infinite;
+}
+
+.leader-spin-reverse {
+  animation: leader-spin-reverse 26s linear infinite;
+}
+
+.leader-halo-pulse {
+  animation: leader-halo-pulse 4.6s ease-in-out infinite;
+}
+
+.leader-guitar-sway {
+  animation: leader-guitar-sway 5.2s ease-in-out infinite;
+}
+
+.leader-float {
+  animation: leader-float 3.4s ease-in-out infinite;
+}
+
+.leader-float-delayed {
+  animation: leader-float 4.1s ease-in-out 0.9s infinite;
+}
+
+.leader-float-slow {
+  animation: leader-float 4.8s ease-in-out 0.4s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .indie-btn {
     transition: none;
+  }
+  .leader-spin-slow,
+  .leader-spin-reverse,
+  .leader-halo-pulse,
+  .leader-guitar-sway,
+  .leader-float,
+  .leader-float-delayed,
+  .leader-float-slow {
+    animation: none;
   }
 }
