@@ -24,6 +24,10 @@ node_modules/
 .remotion/
 .next/
 .vercel/
+supabase/.temp/
+supabase/.branches/
+web/supabase/.temp/
+web/supabase/.branches/
 out/
 dist/
 build/

@@ -6,9 +6,9 @@ create table auth.users(id uuid primary key);
 create function auth.uid() returns uuid language sql stable as $$ select current_setting('app.testuser',true)::uuid $$;
 grant usage on schema auth to authenticated;
 set client_min_messages to warning;
-\ir ../supabase/migrations/001_init_schema_and_rls.sql
+\ir ../supabase/migrations/20261228045821_init_schema_and_rls.sql
 \ir ../supabase/seed.sql
-\ir ../supabase/migrations/002_portal_workflows.sql
+\ir ../supabase/migrations/20261228163343_portal_workflows.sql
 insert into auth.users select ('00000000-0000-0000-0000-00000000000'||i)::uuid from generate_series(1,5) i;
 insert into profiles(id,username,display_name,system_role,is_active)
 select id,'test'||right(id::text,1),'Member '||right(id::text,1),case when right(id::text,1)='1' then 'lead' else 'member' end,right(id::text,1)<>'5' from auth.users;

@@ -23,7 +23,7 @@
 
 ## 2. Lược đồ Database (Supabase PostgreSQL — 3NF)
 
-Chi tiết SQL đầy đủ nằm tại [`web/supabase/migrations/001_init_schema_and_rls.sql`](../web/supabase/migrations/001_init_schema_and_rls.sql):
+Chi tiết SQL đầy đủ nằm tại [`web/supabase/migrations/20261228045821_init_schema_and_rls.sql`](../web/supabase/migrations/20261228045821_init_schema_and_rls.sql):
 1. `teams` — Danh sách các Ban (`id`, `slug`, `name`, `description`, `badge_color`).
 2. `profiles` — Hồ sơ 12 thành viên gắn 1-1 với `auth.users` (`id`, `username`, `display_name`, `nickname`, `instrument_role`, `system_role`, `is_active`).
 3. `team_members` — Bảng N-N cho phép 1 thành viên tham gia 1 hoặc nhiều Ban (`team_id`, `user_id`, `team_role`).

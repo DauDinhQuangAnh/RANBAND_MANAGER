@@ -21,18 +21,31 @@ Mở `http://localhost:3000`:
 
 Dùng Node.js 22.14+ và chạy lệnh trong `web/`. Tắt đăng ký công khai ở phần Auth của Supabase và cấu hình môi trường theo `.env.example`. Chỉ đặt service role ở máy chủ. Khi thử cục bộ, dùng project Supabase thử nghiệm riêng.
 
-### Database đã có migration 001
+### Migration và lịch sử triển khai
+
+Phiên bản 001 tương ứng với `20261228045821_init_schema_and_rls.sql`. Phiên bản 002 tương ứng với `20261228163343_portal_workflows.sql`. Production Rắn Band đã nhận cả hai migration qua Supabase. Giữ nguyên mã phiên bản trên Git để CLI nhận ra các thay đổi đã chạy.
+
+Từ thư mục `web/`, dùng Supabase CLI 3.8.0 để kiểm tra project trước khi nâng cấp. Đặt `SUPABASE_PROJECT_REF` trong môi trường PowerShell với mã project đích.
+
+```powershell
+if (!$env:SUPABASE_PROJECT_REF) { throw 'Thiếu mã project' }
+npx.cmd --yes supabase@3.8.0 migration list --remote=$env:SUPABASE_PROJECT_REF
+npx.cmd --yes supabase@3.8.0 db push --remote=$env:SUPABASE_PROJECT_REF --skip-vault --dry-run
+npx.cmd --yes supabase@3.8.0 db query --remote=$env:SUPABASE_PROJECT_REF --read-only --file supabase/verify_portal.sql
+```
+
+### Database khác đã có migration 001
 
 Portal có thể chạy với 001 để thử giao diện và các thao tác cơ bản. Khi chưa có 002, Portal ẩn mã đợt, phân loại lịch, thông báo, lịch sử tài liệu, trả lời bình luận và sửa hồ sơ/phân Ban. Các kiểm tra khi ghi ở mức database trong 002 chưa có hiệu lực. Tạo tài khoản và đặt lại mật khẩu cần cấu hình khóa quản trị trên máy chủ.
 
-1. Kiểm tra sao lưu và xác nhận đúng project. Chạy **một lần** [002_portal_workflows.sql](supabase/migrations/002_portal_workflows.sql) trong SQL Editor để bật đầy đủ tính năng. File bao gồm một transaction. Không chạy lại 001 hoặc nạp dữ liệu mẫu. Tải lại Portal sau khi nâng cấp.
+1. Kiểm tra sao lưu và xác nhận đúng project. Khi bản chạy thử chỉ liệt kê [migration 002](supabase/migrations/20261228163343_portal_workflows.sql), chạy lại lệnh `db push` bỏ `--dry-run` để nâng cấp và ghi lịch sử. Nếu phiên bản 001 chưa khớp, đối chiếu lịch sử trước. Không chạy lại 001 hoặc nạp dữ liệu mẫu. Tải lại Portal sau khi nâng cấp.
 2. Đưa bản web mới lên môi trường thử, kiểm tra đăng nhập, danh sách Ban, sửa việc và tài liệu, quyền xem chéo và đăng xuất. Kiểm tra các tài khoản mẫu cũ và thay mật khẩu từng tài khoản cần giữ nếu từng dùng script cũ với mật khẩu chung. Migration không đổi thông tin đăng nhập.
 3. Kiểm tra mục **Cần phân công** và các dự án cũ đã đóng khi còn việc mở. Lead hoặc Ban phụ trách có thể mở lại dự án, sửa việc và chọn lại người nhận. Các tài liệu cũ chưa có nội dung được giữ lại và phải bổ sung khi sửa. Lịch sử phiên bản bắt đầu từ lần sửa đầu tiên sau nâng cấp.
 4. Nếu cần lùi bản web, giữ dữ liệu và các bảng mới. Quy tắc kiểm tra ở database vẫn áp dụng với bản cũ. Kiểm tra lỗi ghi trước khi cho phép sửa tiếp.
 
 ### Database mới
 
-1. Chạy `supabase/migrations/001_init_schema_and_rls.sql` rồi `supabase/migrations/002_portal_workflows.sql`. Chỉ dùng `supabase/seed.sql` ở môi trường thử nếu cần ví dụ.
+1. Chạy `supabase/migrations/20261228045821_init_schema_and_rls.sql` rồi `supabase/migrations/20261228163343_portal_workflows.sql`. Chỉ dùng `supabase/seed.sql` ở môi trường thử nếu cần ví dụ.
 2. Tạo `.env.local` từ `.env.example`. Đặt `LEAD_INIT_PASSWORD` riêng trong môi trường tiến trình hoặc file cục bộ đã được Git bỏ qua. Sau khi chạy `npm run seed:members`, gỡ biến khởi tạo. Lệnh chỉ tạo tài khoản Lead và giữ nguyên hồ sơ sẵn có.
 3. Đăng nhập `/portal/login`. Trong Quản trị, tạo các Ban với mã `truyen-thong`, `am-nhac`, `hau-can` nếu chưa có. Cấp tài khoản và mật khẩu riêng cho từng người. Gán nhiều Ban và chức danh Trưởng Ban theo danh sách đã chốt.
 

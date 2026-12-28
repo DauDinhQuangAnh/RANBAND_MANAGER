@@ -1,0 +1,7 @@
+project_id = "ranband-manager"
+
+[auth]
+enable_signup = false
+
+[db.seed]
+enabled = false

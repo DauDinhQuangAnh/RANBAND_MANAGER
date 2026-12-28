@@ -1,6 +1,6 @@
 -- ============================================================================
 -- RANBAND_MANAGER — Sample Teams & Starter Projects Seed (3 Ban mẫu tạm thời)
--- Chạy sau khi đã chạy 001_init_schema_and_rls.sql.
+-- Chạy sau khi đã chạy 20261228045821_init_schema_and_rls.sql.
 -- Có sẵn Project cho cả 3 Ban để test phân quyền:
 --   * Thành viên Ban Truyền thông: sửa Project Truyền thông; chỉ xem & comment Project Âm nhạc/Hậu cần.
 --   * Thành viên Ban Âm nhạc: sửa Project Âm nhạc; chỉ xem & comment Project Truyền thông/Hậu cần.
