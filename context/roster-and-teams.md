@@ -18,7 +18,7 @@
 | 7 | **Tuấn Kiệt** *(chờ cập nhật họ đầy đủ)* | `[Chờ cập nhật]` | **Guitar** | **Ban Âm nhạc** + **Ban Hậu cần** | Kiêm nhiệm 2 Ban |
 | 8 | **Thiên** *(chờ cập nhật họ tên đầy đủ)* | `[Chờ cập nhật]` | **Organ** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
 | 9 | **Hồ Chí Dũng** | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
-| 10 | **Phong Phúc** *(chờ cập nhật họ đầy đủ nếu có)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** + **Ban Hậu cần** | Kiêm nhiệm 2 Ban |
+| 10 | **Phong Phúc** *(chờ cập nhật họ đầy đủ nếu có)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** + **Ban Hậu cần** | Kiêm nhiệm 2 Ban • Đã có ảnh tách nền (`phong-phuc.webp`) |
 | 11 | **Nguyễn Đông** *(chờ cập nhật tên đầy đủ nếu có)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
 | 12 | **Nguyên** *(chờ cập nhật họ tên đầy đủ)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
 | 13 | **Tiêu Tân** *(chờ cập nhật tên đầy đủ nếu có)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |

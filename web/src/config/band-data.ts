@@ -409,6 +409,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Phong Phúc",
         roleTitle: "Vocal • Ban Âm nhạc • Kiêm Ban Hậu cần",
         shortRole: "Vocal • Kiêm Hậu cần",
+        photoSerious: "/images/members/phong-phuc.webp",
+        photoChaotic: "/images/members/phong-phuc.webp",
         avatarEmojiSerious: "🎤",
         avatarEmojiChaotic: "✨",
         bioSerious:
@@ -551,6 +553,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Phong Phúc",
         roleTitle: "Ban Hậu cần • Vocal (Ban Âm nhạc)",
         shortRole: "Hậu cần • Vocal",
+        photoSerious: "/images/members/phong-phuc.webp",
+        photoChaotic: "/images/members/phong-phuc.webp",
         avatarEmojiSerious: "🎤",
         avatarEmojiChaotic: "✨",
         bioSerious:
