@@ -11,10 +11,12 @@ import {
   GraduationCap,
   Mail,
   Phone,
+  Sparkles,
   Users,
   X,
 } from "lucide-react";
 import type { LeadershipUnit, PublicMemberProfile } from "@/config/band-data";
+import { MemberStageBackdrop } from "./MemberStageBackdrop";
 
 interface TeamLeaderModalProps {
   unit: LeadershipUnit | null;
@@ -140,18 +142,25 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div
-                            className={`flex h-12 w-12 shrink-0 items-end justify-center overflow-hidden rounded-xl border-2 border-zinc-900 text-xl ${
-                              member.isLeaderOrHead ? "bg-[#facc15]" : "bg-zinc-100"
+                            className={`relative flex h-14 w-14 shrink-0 items-end justify-center overflow-hidden rounded-xl border-2 border-zinc-900 text-2xl shadow-[2px_2px_0px_#18181b] ${
+                              member.isLeaderOrHead ? "bg-[#facc15]" : unit.accentBg
                             }`}
                           >
+                            <div
+                              className="pointer-events-none absolute inset-0 opacity-20"
+                              style={{
+                                backgroundImage: "radial-gradient(#18181b 1px, transparent 1px)",
+                                backgroundSize: "8px 8px",
+                              }}
+                            />
                             {memberPhoto ? (
                               <img
                                 src={memberPhoto}
                                 alt={member.name}
-                                className="h-full w-full object-contain object-bottom"
+                                className="relative z-10 h-full w-full object-contain object-bottom"
                               />
                             ) : (
-                              <span className="self-center" aria-hidden="true">
+                              <span className="relative z-10 self-center" aria-hidden="true">
                                 {isChaotic ? member.avatarEmojiChaotic : member.avatarEmojiSerious}
                               </span>
                             )}
@@ -181,52 +190,82 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
               </div>
             </div>
           ) : (
-            /* Tầng 3: Hồ sơ Chi tiết Thành viên / Leader (Hoành tráng với Timeline kinh nghiệm!) */
+            /* Tầng 3: Hồ sơ Chi tiết Thành viên / Leader — Spotlight Poster hoành tráng đồng bộ cho MỌI thành viên */
             <div className="space-y-5 p-5 sm:p-6">
-              {/* Hero Profile Header */}
-              <div className="relative overflow-hidden rounded-2xl border-2 border-zinc-900 bg-white p-5 shadow-[3px_3px_0px_#18181b]">
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+              {/* Hero Poster Profile Card */}
+              <div
+                className={`group relative grid grid-cols-1 overflow-hidden rounded-2xl border-2 border-zinc-900 shadow-[4px_4px_0px_#18181b] sm:grid-cols-12 ${
+                  isChaotic ? "bg-violet-50/95" : "bg-white"
+                }`}
+              >
+                {/* Cột trái: Sân khấu chân dung hoành tráng có vòng xoay & đạo cụ theo Ban */}
+                <div
+                  className={`relative flex min-h-[245px] flex-col justify-between overflow-hidden border-b-2 border-zinc-900 sm:col-span-5 sm:min-h-[275px] sm:border-b-0 sm:border-r-2 ${unit.accentBg}`}
+                >
+                  <MemberStageBackdrop theme={unit.id} isChaotic={isChaotic} compact />
+
+                  <div className="relative z-20 flex items-center justify-between gap-2 p-3">
+                    <span className="inline-flex items-center gap-1 rounded-lg border-2 border-zinc-900 bg-zinc-900 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#facc15] shadow-[2px_2px_0px_#ff5722]">
+                      {selectedMember.isLeaderOrHead ? (
+                        <Crown className="h-3 w-3" aria-hidden="true" />
+                      ) : (
+                        <Sparkles className="h-3 w-3" aria-hidden="true" />
+                      )}
+                      {selectedMember.isLeaderOrHead ? unit.badge : unit.unitName}
+                    </span>
+                  </div>
+
                   <div
-                    className={`relative flex h-32 w-32 shrink-0 items-end justify-center overflow-hidden rounded-2xl border-2 border-zinc-900 text-5xl shadow-[4px_4px_0px_#18181b] ${
-                      isChaotic ? "bg-violet-100" : unit.accentBg
+                    className={`relative z-10 flex flex-1 justify-center px-3 ${
+                      activePhoto ? "items-end" : "items-center pb-5"
                     }`}
                   >
                     {activePhoto ? (
                       <img
                         src={activePhoto}
                         alt={selectedMember.name}
-                        className="h-full w-full object-contain object-bottom drop-shadow-[0_6px_8px_rgba(24,24,27,0.22)]"
+                        className="h-[210px] w-auto object-contain object-bottom drop-shadow-[0_12px_16px_rgba(24,24,27,0.34)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[235px]"
                       />
                     ) : (
-                      <span className="self-center" aria-hidden="true">
-                        {isChaotic
-                          ? selectedMember.avatarEmojiChaotic
-                          : selectedMember.avatarEmojiSerious}
-                      </span>
+                      <div className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-5xl shadow-[4px_4px_0px_#18181b]">
+                        <span aria-hidden="true">
+                          {isChaotic
+                            ? selectedMember.avatarEmojiChaotic
+                            : selectedMember.avatarEmojiSerious}
+                        </span>
+                      </div>
                     )}
                   </div>
+                </div>
 
-                  <div className="min-w-0 flex-1 space-y-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-display text-2xl font-extrabold leading-tight text-zinc-900">
-                        {selectedMember.name}
-                      </h3>
-                      {selectedMember.nickname ? (
-                        <span className="rounded-full border-2 border-zinc-900 bg-[#facc15] px-2.5 py-0.5 text-xs font-extrabold">
-                          {selectedMember.nickname}
-                        </span>
-                      ) : null}
-                    </div>
+                {/* Cột phải: Danh tính, vai trò & thẻ thông tin nổi bật */}
+                <div className="flex flex-col justify-center space-y-3 p-5 sm:col-span-7 sm:p-6">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-md border border-zinc-900 bg-zinc-100 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-zinc-800">
+                      {unit.cardTitle}
+                    </span>
+                    {selectedMember.nickname ? (
+                      <span className="rounded-full border-2 border-zinc-900 bg-[#facc15] px-2.5 py-0.5 text-xs font-extrabold">
+                        {selectedMember.nickname}
+                      </span>
+                    ) : null}
+                  </div>
 
-                    <p className="text-sm font-extrabold text-[#ff5722]">
+                  <div>
+                    <h3 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-[26px]">
+                      {selectedMember.name}
+                    </h3>
+                    <p className="mt-1 text-sm font-extrabold text-[#ff5722]">
                       {selectedMember.roleTitle}
                     </p>
+                  </div>
 
+                  {selectedMember.currentJob || selectedMember.educationLabel ? (
                     <div className="flex flex-wrap gap-2 pt-0.5">
                       {selectedMember.currentJob ? (
                         <span className="inline-flex items-center gap-1.5 rounded-lg border-2 border-zinc-900 bg-zinc-900 px-2.5 py-1 text-xs font-extrabold text-white">
                           <Briefcase className="h-3.5 w-3.5 text-[#facc15]" aria-hidden="true" />
-                          Công việc hiện tại: {selectedMember.currentJob}
+                          {selectedMember.currentJob}
                         </span>
                       ) : null}
                       {selectedMember.educationLabel ? (
@@ -236,6 +275,17 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                         </span>
                       ) : null}
                     </div>
+                  ) : null}
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {selectedMember.vibeTags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-lg border-2 border-zinc-900 bg-[#fffdf7] px-2.5 py-1 text-xs font-extrabold text-zinc-900 shadow-[2px_2px_0px_#18181b]"
+                      >
+                        #{tag}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -256,17 +306,6 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                       : selectedMember.signatureLine}”
                   </blockquote>
                 ) : null}
-
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {selectedMember.vibeTags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-lg border border-zinc-900 bg-zinc-50 px-2.5 py-1 text-xs font-bold text-zinc-800"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
               </div>
 
               {/* Timeline Kinh nghiệm hoạt động CLB / Đoàn - Hội (nếu có) */}

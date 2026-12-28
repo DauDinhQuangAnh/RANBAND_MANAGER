@@ -28,7 +28,7 @@ import {
   LIVE_SESSIONS,
   type LeadershipUnit,
 } from "@/config/band-data";
-import { LeaderStageBackdrop } from "./LeaderStageBackdrop";
+import { MemberStageBackdrop } from "./MemberStageBackdrop";
 import { SuggestionModal } from "./SuggestionModal";
 import { TeamLeaderModal } from "./TeamLeaderModal";
 
@@ -68,7 +68,7 @@ export function PublicBandShowcase() {
         <div
           className={`relative flex min-h-[320px] flex-col justify-between overflow-hidden border-b-2 border-zinc-900 md:col-span-5 md:min-h-[370px] md:border-b-0 md:border-r-2 ${unit.accentBg}`}
         >
-          <LeaderStageBackdrop isChaotic={isChaotic} />
+          <MemberStageBackdrop theme={unit.id} isChaotic={isChaotic} />
 
           <div className="relative z-20 flex items-center justify-between gap-2 p-4">
             <span className="inline-flex items-center gap-1.5 rounded-lg border-2 border-zinc-900 bg-zinc-900 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#facc15] shadow-[2px_2px_0px_#ff5722]">
@@ -165,26 +165,16 @@ export function PublicBandShowcase() {
           isChaotic ? "bg-violet-50/90" : "bg-white"
         }`}
       >
-        {/* Khung chân dung dọc cỡ lớn sẵn sàng cho ảnh tách nền PNG/WebP */}
+        {/* Khung chân dung dọc cỡ lớn đồng bộ hiệu ứng sân khấu theo từng Ban */}
         <div
           className={`relative flex w-full flex-col justify-between overflow-hidden border-b-2 border-zinc-900 ${
             isFeaturedLeader ? "h-80 sm:h-[340px]" : "h-72 sm:h-80"
           } ${unit.accentBg}`}
         >
-          {/* Họa tiết chấm nhẹ + hào quang phía sau nhân vật tách nền */}
-          <div
-            className="pointer-events-none absolute inset-0 opacity-20"
-            style={{
-              backgroundImage: "radial-gradient(#18181b 1.2px, transparent 1.2px)",
-              backgroundSize: "14px 14px",
-            }}
-          />
-          <div
-            className={`pointer-events-none absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full ${unit.haloColor}`}
-          />
+          <MemberStageBackdrop theme={unit.id} isChaotic={isChaotic} />
 
           {/* Top badges */}
-          <div className="relative z-10 flex items-center justify-between gap-2 p-4">
+          <div className="relative z-20 flex items-center justify-between gap-2 p-4">
             <span className="rounded-lg border-2 border-zinc-900 bg-white px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-zinc-900 shadow-[2px_2px_0px_#18181b]">
               {unit.badge}
             </span>
@@ -194,17 +184,21 @@ export function PublicBandShowcase() {
             </span>
           </div>
 
-          {/* Ảnh tách nền (nếu đã có) hoặc khung chân dung sẵn chờ thả hình */}
-          <div className="relative z-10 flex flex-1 items-end justify-center px-4">
+          {/* Ảnh tách nền (đứng sát đáy) hoặc huy hiệu trung tâm (căn giữa trong vòng hào quang) */}
+          <div
+            className={`relative z-10 flex flex-1 justify-center px-4 ${
+              cutoutSrc ? "items-end" : "items-center pb-5"
+            }`}
+          >
             {cutoutSrc ? (
               <img
                 src={cutoutSrc}
                 alt={unit.leaderName}
-                className="max-h-full w-auto object-contain object-bottom drop-shadow-[0_12px_14px_rgba(24,24,27,0.28)] transition-transform duration-300 group-hover:scale-[1.04]"
+                className="max-h-full w-auto object-contain object-bottom drop-shadow-[0_14px_18px_rgba(24,24,27,0.34)] transition-transform duration-300 group-hover:scale-[1.04]"
               />
             ) : (
-              <div className="mb-6 flex flex-col items-center justify-center text-center">
-                <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-5xl shadow-[4px_4px_0px_#18181b] transition-transform duration-300 group-hover:-translate-y-1">
+              <div className="flex flex-col items-center justify-center text-center">
+                <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-5xl shadow-[5px_5px_0px_#18181b] transition-transform duration-300 group-hover:-translate-y-1">
                   <span aria-hidden="true">
                     {isChaotic ? unit.leaderEmojiChaotic : unit.leaderEmojiSerious}
                   </span>

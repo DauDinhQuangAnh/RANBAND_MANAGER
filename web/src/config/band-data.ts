@@ -45,8 +45,10 @@ export interface PublicMemberProfile {
   };
 }
 
+export type LeadershipUnitId = "leader" | "truyen-thong" | "am-nhac" | "hau-can";
+
 export interface LeadershipUnit {
-  id: string;
+  id: LeadershipUnitId;
   badge: string;
   cardTitle: string;
   unitName: string;
@@ -242,7 +244,7 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     badge: "Trưởng Ban",
     cardTitle: "Ban Truyền thông",
     unitName: "Ban Truyền thông",
-    accentBg: "bg-rose-200",
+    accentBg: "bg-rose-300",
     accentText: "text-rose-950",
     haloColor: "bg-rose-400/25",
     leaderName: "Đậu Thị Thanh Mai",
@@ -317,7 +319,7 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     badge: "Trưởng Ban",
     cardTitle: "Ban Âm nhạc",
     unitName: "Ban Âm nhạc",
-    accentBg: "bg-sky-200",
+    accentBg: "bg-sky-300",
     accentText: "text-sky-950",
     haloColor: "bg-sky-500/25",
     leaderName: "Phan Lê Thế Sơn",
@@ -431,7 +433,7 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     badge: "Trưởng Ban",
     cardTitle: "Ban Hậu cần",
     unitName: "Ban Hậu cần",
-    accentBg: "bg-emerald-200",
+    accentBg: "bg-emerald-300",
     accentText: "text-emerald-950",
     haloColor: "bg-emerald-500/25",
     leaderName: "Lê Phước Lộc",
