@@ -175,9 +175,11 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                             <p className="mt-0.5 text-xs font-semibold leading-snug text-zinc-600">
                               {member.shortRole}
                             </p>
-                            <p className="mt-0.5 text-[11px] text-zinc-500">
-                              Biệt danh: {member.nickname}
-                            </p>
+                            {member.nickname ? (
+                              <p className="mt-0.5 text-[11px] text-zinc-500">
+                                Biệt danh: {member.nickname}
+                              </p>
+                            ) : null}
                           </div>
                         </div>
                         <ChevronRight
@@ -221,9 +223,11 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                       <h3 className="font-display text-2xl font-extrabold leading-tight text-zinc-900">
                         {selectedMember.name}
                       </h3>
-                      <span className="rounded-full border-2 border-zinc-900 bg-[#facc15] px-2.5 py-0.5 text-xs font-extrabold">
-                        {selectedMember.nickname}
-                      </span>
+                      {selectedMember.nickname ? (
+                        <span className="rounded-full border-2 border-zinc-900 bg-[#facc15] px-2.5 py-0.5 text-xs font-extrabold">
+                          {selectedMember.nickname}
+                        </span>
+                      ) : null}
                     </div>
 
                     <p className="text-sm font-extrabold text-[#ff5722]">
@@ -257,11 +261,13 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                   {isChaotic ? selectedMember.bioChaotic : selectedMember.bioSerious}
                 </p>
 
-                <blockquote className="rounded-xl border-l-4 border-zinc-900 bg-[#fffdf7] px-4 py-2.5 text-sm font-semibold italic text-zinc-800">
-                  “{isChaotic && selectedMember.signatureLineChaotic
-                    ? selectedMember.signatureLineChaotic
-                    : selectedMember.signatureLine}”
-                </blockquote>
+                {selectedMember.signatureLine || selectedMember.signatureLineChaotic ? (
+                  <blockquote className="rounded-xl border-l-4 border-zinc-900 bg-[#fffdf7] px-4 py-2.5 text-sm font-semibold italic text-zinc-800">
+                    “{isChaotic && selectedMember.signatureLineChaotic
+                      ? selectedMember.signatureLineChaotic
+                      : selectedMember.signatureLine}”
+                  </blockquote>
+                ) : null}
 
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {selectedMember.vibeTags.map((tag) => (

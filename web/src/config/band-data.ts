@@ -20,20 +20,20 @@ export interface MemberExperienceItem {
 export interface PublicMemberProfile {
   id: string;
   name: string;
-  nickname: string;
+  nickname?: string;
   roleTitle: string;
   shortRole: string;
   currentJob?: string;
   educationLabel?: string;
   isLeaderOrHead?: boolean;
-  /** Đường dẫn ảnh tách nền PNG/WebP đặt trong web/public/images/members/ (VD: "/images/members/quanganh.png") */
+  /** Đường dẫn ảnh tách nền PNG/WebP đặt trong web/public/images/members/ (VD: "/images/members/quang-anh.webp") */
   photoSerious?: string | null;
   photoChaotic?: string | null;
   avatarEmojiSerious: string;
   avatarEmojiChaotic: string;
   bioSerious: string;
   bioChaotic: string;
-  signatureLine: string;
+  signatureLine?: string;
   signatureLineChaotic?: string;
   vibeTags: string[];
   experiences?: MemberExperienceItem[];
@@ -251,15 +251,15 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     accentBg: "bg-rose-200",
     accentText: "text-rose-950",
     haloColor: "bg-rose-400/25",
-    leaderName: "Trưởng Ban Truyền thông",
-    leaderNickname: "Mẫu tạm",
-    leaderRole: "Phụ trách nội dung & hình ảnh",
+    leaderName: "Đậu Thị Thanh Mai",
+    leaderNickname: "Trưởng Ban",
+    leaderRole: "Trưởng Ban Truyền thông",
     leaderPhotoSerious: null,
     leaderPhotoChaotic: null,
     leaderEmojiSerious: "🎬",
     leaderEmojiChaotic: "😜",
     shortTaglineSerious: "Kể câu chuyện của Rắn Band bằng những khung hình gần gũi và vui nhộn.",
-    shortTaglineChaotic: "Đội quân chuyên bắt trend, lưu giữ khoảnh khắc dìm hàng không sót một ai.",
+    shortTaglineChaotic: "Đội quân chuyên bắt trend, lưu giữ khoảnh khắc hậu trường vui nhộn.",
     unitDescription:
       "Ban Truyền thông chịu trách nhiệm lên ý tưởng, kể chuyện qua hình ảnh/video và giữ nhịp giao lưu hàng ngày cùng khán giả yêu mến Rắn Band.",
     unitHighlights: [
@@ -269,44 +269,57 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     ],
     members: [
       {
-        id: "tt-01",
-        name: "Trưởng Ban Truyền thông (Mẫu)",
-        nickname: "Đầu tàu Content",
+        id: "tt-thanh-mai",
+        name: "Đậu Thị Thanh Mai",
         roleTitle: "Trưởng Ban Truyền thông",
-        shortRole: "Trưởng Ban • Ý tưởng",
+        shortRole: "Trưởng Ban Truyền thông",
         isLeaderOrHead: true,
         avatarEmojiSerious: "🎬",
         avatarEmojiChaotic: "😜",
-        bioSerious: "Dẫn dắt định hướng nội dung, giữ màu sắc trẻ trung và chân thật trong từng sản phẩm.",
-        bioChaotic: "Mỗi lần mở miệng là ra thêm ba kịch bản lầy lội khiến cả nhóm cười không ngậm được mồm.",
-        signatureLine: "Cứ tự nhiên đi, khoảnh khắc tự nhiên nhất mới là khoảnh khắc viral!",
-        vibeTags: ["Kịch bản", "Bắt trend", "Truyền thông"],
+        bioSerious:
+          "Đảm nhận vai trò Trưởng Ban Truyền thông — dẫn dắt nội dung, hình ảnh và kết nối câu chuyện của Rắn Band đến khán giả.",
+        bioChaotic:
+          "Đầu tàu Ban Truyền thông — chuyên lên kèo nội dung vui nhộn và bắt trọn từng khoảnh khắc đáng nhớ của nhóm.",
+        vibeTags: ["Trưởng Ban", "Truyền thông"],
       },
       {
-        id: "tt-02",
-        name: "Thành viên Truyền thông 02 (Mẫu)",
-        nickname: "Góc máy chất",
-        roleTitle: "Hình ảnh & Ghi hình",
-        shortRole: "Ghi hình & Dựng",
+        id: "tt-dinh-hai",
+        name: "Đậu Đình Hải",
+        roleTitle: "Thành viên Ban Truyền thông • Kiêm Ban Hậu cần",
+        shortRole: "Truyền thông • Kiêm Hậu cần",
         avatarEmojiSerious: "📷",
-        avatarEmojiChaotic: "🕵️",
-        bioSerious: "Bắt trọn những góc hình tự nhiên, đầy cảm xúc từ lúc hát mộc đến những chuyến đi chơi.",
-        bioChaotic: "Đi đâu cũng cầm máy sẵn — đồng đội vừa lộ biểu cảm lạ là thành meme ngay.",
-        signatureLine: "Đứng yên 3 giây, góc này lên hình bao đẹp!",
-        vibeTags: ["Ghi hình", "Ánh sáng", "Hậu trường"],
+        avatarEmojiChaotic: "😎",
+        bioSerious:
+          "Thành viên đồng hành cùng cả Ban Truyền thông và Ban Hậu cần trong các dự án sản xuất nội dung và hoạt động của nhóm.",
+        bioChaotic:
+          "Thành viên đa năng chạy hai đầu việc Truyền thông lẫn Hậu cần mỗi khi Rắn Band lên kèo.",
+        vibeTags: ["Truyền thông", "Hậu cần"],
       },
       {
-        id: "tt-03",
-        name: "Thành viên Truyền thông 03 (Mẫu)",
-        nickname: "Chủ xị giao lưu",
-        roleTitle: "Cộng đồng & Tương tác",
-        shortRole: "Kết nối khán giả",
-        avatarEmojiSerious: "💬",
+        id: "tt-thien-tam",
+        name: "Vũ Thiện Tâm",
+        roleTitle: "Thành viên Ban Truyền thông • Kiêm Ban Hậu cần",
+        shortRole: "Truyền thông • Kiêm Hậu cần",
+        avatarEmojiSerious: "✨",
         avatarEmojiChaotic: "🔥",
-        bioSerious: "Trò chuyện cùng khán giả, tổng hợp yêu cầu bài hát và địa điểm thú vị tại Đồng Nai.",
-        bioChaotic: "Trả lời bình luận mặn hơn cả muối biển, luôn sẵn sàng bắt chuyện với mọi người.",
-        signatureLine: "Nhắn gì tụi mình cũng rep hết nha!",
-        vibeTags: ["Tương tác", "Cộng đồng", "Hài hước"],
+        bioSerious:
+          "Thành viên Ban Truyền thông đồng thời hỗ trợ Ban Hậu cần chuẩn bị cho các buổi ghi hình và trải nghiệm thực tế.",
+        bioChaotic:
+          "Góp mặt đều đặn từ khâu Truyền thông tới Hậu cần trong mọi buổi tụ tập của Rắn Band.",
+        vibeTags: ["Truyền thông", "Hậu cần"],
+      },
+      {
+        id: "tt-yen-trinh",
+        name: "Yến Trinh",
+        roleTitle: "Thành viên Ban Truyền thông",
+        shortRole: "Thành viên Ban Truyền thông",
+        avatarEmojiSerious: "💬",
+        avatarEmojiChaotic: "😄",
+        bioSerious:
+          "Thành viên Ban Truyền thông — cùng nhóm xây dựng nội dung trẻ trung, gần gũi và lan tỏa năng lượng tích cực.",
+        bioChaotic:
+          "Góp năng lượng vui vẻ và màu sắc riêng cho các sản phẩm truyền thông của Rắn Band.",
+        vibeTags: ["Truyền thông"],
       },
     ],
   },
@@ -318,15 +331,15 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     accentBg: "bg-sky-200",
     accentText: "text-sky-950",
     haloColor: "bg-sky-500/25",
-    leaderName: "Trưởng Ban Âm nhạc",
-    leaderNickname: "Mẫu tạm",
-    leaderRole: "Phụ trách chuyên môn & phối bài",
+    leaderName: "Phan Lê Thế Sơn",
+    leaderNickname: "Trưởng Ban",
+    leaderRole: "Trưởng Ban Âm nhạc",
     leaderPhotoSerious: null,
     leaderPhotoChaotic: null,
     leaderEmojiSerious: "🎸",
     leaderEmojiChaotic: "🥁",
     shortTaglineSerious: "Giữ linh hồn âm nhạc mộc mạc cho các bản Live Session của nhóm.",
-    shortTaglineChaotic: "Lúc tập thì nghiêm túc, lúc nghỉ giải lao thì hay bẻ nhạc ballad sang nhạc quẩy.",
+    shortTaglineChaotic: "Lúc tập thì nghiêm túc, lúc nghỉ giải lao thì tấu hài không trượt nhịp.",
     unitDescription:
       "Ban Âm nhạc là trái tim của Rắn Band — nơi chọn bài, chia bè, hòa quyện Guitar, Cajon, Organ và giọng hát để mang đến những số Live Session mộc mạc, gần gũi.",
     unitHighlights: [
@@ -336,79 +349,118 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     ],
     members: [
       {
-        id: "an-01",
-        name: "Trưởng Ban Âm nhạc (Mẫu)",
-        nickname: "Giữ nhịp chính",
-        roleTitle: "Trưởng Ban • Guitar chính",
-        shortRole: "Trưởng Ban • Guitar",
+        id: "an-the-son",
+        name: "Phan Lê Thế Sơn",
+        roleTitle: "Trưởng Ban Âm nhạc • Kiêm Ban Hậu cần",
+        shortRole: "Trưởng Ban • Kiêm Hậu cần",
         isLeaderOrHead: true,
         avatarEmojiSerious: "🎸",
         avatarEmojiChaotic: "🤣",
-        bioSerious: "Định hình màu sắc bản phối acoustic, dẫn nhịp cho cả ban nhạc khi lên sóng Live Session.",
-        bioChaotic: "Lên dây đàn hết 15 phút, đánh sai một nốt là cười nguyên buổi tập.",
-        signatureLine: "Cảm xúc thật quan trọng hơn mọi kỹ thuật!",
-        vibeTags: ["Guitar", "Phối bài", "Acoustic"],
+        bioSerious:
+          "Đảm nhận vai trò Trưởng Ban Âm nhạc kiêm hỗ trợ Ban Hậu cần — dẫn dắt màu sắc âm nhạc cho các buổi tập và Live Session của Rắn Band.",
+        bioChaotic:
+          "Trưởng Ban Âm nhạc kiêm chân Hậu cần nhiệt huyết — cứ lên nhạc là cháy hết mình.",
+        vibeTags: ["Trưởng Ban", "Âm nhạc", "Hậu cần"],
       },
       {
-        id: "an-02",
-        name: "Thành viên Âm nhạc 02 (Mẫu)",
-        nickname: "Tay trống Cajon",
-        roleTitle: "Cajon • Tiết tấu",
-        shortRole: "Cajon",
-        avatarEmojiSerious: "🥁",
-        avatarEmojiChaotic: "💥",
-        bioSerious: "Giữ tiết tấu chắc chắn, tạo điểm nhấn bùng nổ cho mỗi đoạn điệp khúc.",
-        bioChaotic: "Chỉ cần đập một tiếng 'BÙM' là cả nhóm lập tức chuyển từ tấu hài sang diễn sâu.",
-        signatureLine: "Nhịp chắc thì bài nào cũng cuốn!",
-        vibeTags: ["Cajon", "Giữ nhịp", "Năng lượng"],
+        id: "an-chi-dung",
+        name: "Hồ Chí Dũng",
+        roleTitle: "Thành viên Ban Âm nhạc",
+        shortRole: "Thành viên Ban Âm nhạc",
+        avatarEmojiSerious: "🎵",
+        avatarEmojiChaotic: "😄",
+        bioSerious:
+          "Thành viên Ban Âm nhạc — đồng hành cùng nhóm trong các buổi tập luyện và thu âm Live Session mộc mạc.",
+        bioChaotic:
+          "Thành viên Ban Âm nhạc mang năng lượng thoải mái, vui vẻ trong mỗi buổi tập.",
+        vibeTags: ["Âm nhạc"],
       },
       {
-        id: "an-03",
-        name: "Thành viên Âm nhạc 03 (Mẫu)",
-        nickname: "Phím đàn cảm xúc",
-        roleTitle: "Organ • Hòa âm",
-        shortRole: "Organ",
-        avatarEmojiSerious: "🎹",
-        avatarEmojiChaotic: "😈",
-        bioSerious: "Đắp lớp hòa âm mềm mại, làm dày không gian âm nhạc cho các bản ballad và mashup.",
-        bioChaotic: "Chuyên gia đổi điệu bất ngờ để thử độ nhịn cười của ca sĩ.",
-        signatureLine: "Thêm một hợp âm màu là cả bài khác hẳn liền.",
-        vibeTags: ["Organ", "Hòa âm", "Sáng tạo"],
+        id: "an-phong-phuc",
+        name: "Phong Phúc",
+        roleTitle: "Thành viên Ban Âm nhạc • Kiêm Ban Hậu cần",
+        shortRole: "Âm nhạc • Kiêm Hậu cần",
+        avatarEmojiSerious: "🎶",
+        avatarEmojiChaotic: "⚡",
+        bioSerious:
+          "Thành viên Ban Âm nhạc kiêm hỗ trợ Ban Hậu cần — góp sức cả trên sân khấu tập nhạc lẫn khâu chuẩn bị phía sau.",
+        bioChaotic:
+          "Vừa góp mặt trong Ban Âm nhạc vừa sát cánh cùng đội Hậu cần ở các buổi đi kèo.",
+        vibeTags: ["Âm nhạc", "Hậu cần"],
       },
       {
-        id: "an-04",
-        name: "Thành viên Âm nhạc 04 (Mẫu)",
-        nickname: "Giọng ca chính",
-        roleTitle: "Vocal • Dẫn cảm xúc",
-        shortRole: "Vocal",
+        id: "an-nguyen-dong",
+        name: "Nguyễn Đông",
+        roleTitle: "Thành viên Ban Âm nhạc",
+        shortRole: "Thành viên Ban Âm nhạc",
+        avatarEmojiSerious: "🎼",
+        avatarEmojiChaotic: "😁",
+        bioSerious:
+          "Thành viên Ban Âm nhạc — góp phần tạo nên màu sắc hòa âm gần gũi và giàu cảm xúc cho Rắn Band.",
+        bioChaotic:
+          "Góp tiếng nhạc lẫn tiếng cười trong những buổi tập cuối tuần của cả nhóm.",
+        vibeTags: ["Âm nhạc"],
+      },
+      {
+        id: "an-nguyen",
+        name: "Nguyên",
+        roleTitle: "Thành viên Ban Âm nhạc",
+        shortRole: "Thành viên Ban Âm nhạc",
         avatarEmojiSerious: "🎤",
         avatarEmojiChaotic: "🤭",
-        bioSerious: "Kể chuyện bằng giọng hát mộc mạc, truyền cảm và gần gũi với người nghe.",
-        bioChaotic: "Đang hát cực phiêu mà lỡ nhìn mặt đồng đội là bật cười ngay lập tức.",
-        signatureLine: "Hát như đang tâm sự cùng hội bạn thân!",
-        vibeTags: ["Vocal", "Live Session", "Cảm xúc"],
+        bioSerious:
+          "Thành viên Ban Âm nhạc — cùng anh em xây dựng những tiết mục Live Session chân thật và truyền cảm.",
+        bioChaotic:
+          "Mang chất riêng đầy năng lượng vào từng buổi tập và ghi hình của Rắn Band.",
+        vibeTags: ["Âm nhạc"],
+      },
+      {
+        id: "an-tuan-kiet",
+        name: "Tuấn Kiệt",
+        roleTitle: "Thành viên Ban Âm nhạc • Kiêm Ban Hậu cần",
+        shortRole: "Âm nhạc • Kiêm Hậu cần",
+        avatarEmojiSerious: "🥁",
+        avatarEmojiChaotic: "💥",
+        bioSerious:
+          "Thành viên Ban Âm nhạc kiêm Ban Hậu cần — đồng hành từ khâu chuẩn bị cho tới khi cất tiếng nhạc.",
+        bioChaotic:
+          "Có mặt từ lúc dọn đồ Hậu cần cho tới lúc chốt bài cùng Ban Âm nhạc.",
+        vibeTags: ["Âm nhạc", "Hậu cần"],
+      },
+      {
+        id: "an-tieu-tan",
+        name: "Tiêu Tân",
+        roleTitle: "Thành viên Ban Âm nhạc",
+        shortRole: "Thành viên Ban Âm nhạc",
+        avatarEmojiSerious: "🎹",
+        avatarEmojiChaotic: "😎",
+        bioSerious:
+          "Thành viên Ban Âm nhạc — góp sức hoàn thiện các bản phối và buổi trình diễn mộc của Rắn Band.",
+        bioChaotic:
+          "Luôn sẵn sàng nhập cuộc cùng anh em trong mọi buổi tập và số Live Session sắp tới.",
+        vibeTags: ["Âm nhạc"],
       },
     ],
   },
   {
     id: "hau-can",
     badge: "Trưởng Ban",
-    cardTitle: "Ban Hậu cần & Hoạt động",
-    unitName: "Ban Hậu cần & Hoạt động",
+    cardTitle: "Ban Hậu cần",
+    unitName: "Ban Hậu cần",
     accentBg: "bg-emerald-200",
     accentText: "text-emerald-950",
     haloColor: "bg-emerald-500/25",
-    leaderName: "Trưởng Ban Hậu cần",
-    leaderNickname: "Mẫu tạm",
-    leaderRole: "Tổ chức lịch trình & trải nghiệm",
+    leaderName: "Lê Phước Lộc",
+    leaderNickname: "Trưởng Ban",
+    leaderRole: "Trưởng Ban Hậu cần",
     leaderPhotoSerious: null,
     leaderPhotoChaotic: null,
     leaderEmojiSerious: "🧭",
     leaderEmojiChaotic: "🍜",
     shortTaglineSerious: "Hậu phương vững chắc cho mọi chuyến đi khám phá và dự án cộng đồng.",
-    shortTaglineChaotic: "Thổ địa nắm trọn bản đồ quán ngon Đồng Nai và là 'tạp hóa di động' của nhóm.",
+    shortTaglineChaotic: "Lo trọn hậu cần cho mọi kèo vui ở Đồng Nai — cứ lên lịch là có mặt!",
     unitDescription:
-      "Ban Hậu cần & Hoạt động lo khâu tìm kiếm những điểm dừng chân thú vị tại Đồng Nai, sắp xếp lịch sinh hoạt gọn gàng và cùng cả nhóm ươm mầm các hoạt động thiện nguyện.",
+      "Ban Hậu cần lo khâu chuẩn bị cho từng buổi ghi hình, tìm kiếm những điểm dừng chân thú vị tại Đồng Nai và cùng cả nhóm ươm mầm các hoạt động thiện nguyện.",
     unitHighlights: [
       "Tìm kiếm không gian & địa điểm hay tại Đồng Nai",
       "Chuẩn bị chu đáo cho mỗi buổi ghi hình & sinh hoạt",
@@ -416,31 +468,83 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     ],
     members: [
       {
-        id: "hc-01",
-        name: "Trưởng Ban Hậu cần (Mẫu)",
-        nickname: "Thổ địa Đồng Nai",
-        roleTitle: "Trưởng Ban Hậu cần & Hoạt động",
-        shortRole: "Trưởng Ban • Tổ chức",
+        id: "hc-phuoc-loc",
+        name: "Lê Phước Lộc",
+        roleTitle: "Trưởng Ban Hậu cần",
+        shortRole: "Trưởng Ban Hậu cần",
         isLeaderOrHead: true,
         avatarEmojiSerious: "🧭",
         avatarEmojiChaotic: "🍜",
-        bioSerious: "Chu đáo trong từng khâu chuẩn bị để mọi buổi gặp mặt và trải nghiệm của nhóm đều trọn vẹn.",
-        bioChaotic: "Hỏi quán ăn ngon hay góc chill nào ở Đồng Nai là đọc vanh vách trong 3 giây.",
-        signatureLine: "Đi đâu cũng được, miễn là vui và đầy đủ đồ nghề!",
-        vibeTags: ["Khám phá", "Tổ chức", "Chu đáo"],
+        bioSerious:
+          "Đảm nhận vai trò Trưởng Ban Hậu cần — giữ nhịp chuẩn bị chu đáo để mọi buổi ghi hình, sinh hoạt và chuyến đi của Rắn Band diễn ra trọn vẹn.",
+        bioChaotic:
+          "Đầu tàu hậu phương vững chắc của cả nhóm — có mặt là mọi kèo đều gọn gàng từ A tới Z.",
+        vibeTags: ["Trưởng Ban", "Hậu cần"],
       },
       {
-        id: "hc-02",
-        name: "Thành viên Hậu cần 02 (Mẫu)",
-        nickname: "Hậu phương ấm áp",
-        roleTitle: "Hỗ trợ sự kiện & Cộng đồng",
-        shortRole: "Hỗ trợ & Cộng đồng",
-        avatarEmojiSerious: "🤝",
-        avatarEmojiChaotic: "🎒",
-        bioSerious: "Luôn sẵn sàng hỗ trợ mọi người sau cánh gà và dành nhiều tâm huyết cho mảng thiện nguyện.",
-        bioChaotic: "Mở ba lô ra cái gì cũng có, từ dây đàn dự phòng cho tới đồ ăn vặt cứu đói.",
-        signatureLine: "Một chút chuẩn bị kỹ giúp cả nhóm thoải mái cháy hết mình!",
-        vibeTags: ["Hậu cần", "Thiện nguyện", "Tận tâm"],
+        id: "hc-dinh-hai",
+        name: "Đậu Đình Hải",
+        roleTitle: "Thành viên Ban Hậu cần • Kiêm Ban Truyền thông",
+        shortRole: "Hậu cần • Kiêm Truyền thông",
+        avatarEmojiSerious: "📷",
+        avatarEmojiChaotic: "😎",
+        bioSerious:
+          "Thành viên đồng hành cùng cả Ban Hậu cần và Ban Truyền thông trong các buổi ghi hình và hoạt động nhóm.",
+        bioChaotic:
+          "Thành viên đa năng chạy hai đầu việc Hậu cần lẫn Truyền thông mỗi khi Rắn Band lên kèo.",
+        vibeTags: ["Hậu cần", "Truyền thông"],
+      },
+      {
+        id: "hc-tuan-kiet",
+        name: "Tuấn Kiệt",
+        roleTitle: "Thành viên Ban Hậu cần • Kiêm Ban Âm nhạc",
+        shortRole: "Hậu cần • Kiêm Âm nhạc",
+        avatarEmojiSerious: "🥁",
+        avatarEmojiChaotic: "💥",
+        bioSerious:
+          "Thành viên Ban Hậu cần kiêm Ban Âm nhạc — hỗ trợ chu đáo phía sau cánh gà trước mỗi buổi tập và ghi hình.",
+        bioChaotic:
+          "Có mặt từ lúc chuẩn bị Hậu cần cho tới lúc lên nhạc cùng cả nhóm.",
+        vibeTags: ["Hậu cần", "Âm nhạc"],
+      },
+      {
+        id: "hc-thien-tam",
+        name: "Vũ Thiện Tâm",
+        roleTitle: "Thành viên Ban Hậu cần • Kiêm Ban Truyền thông",
+        shortRole: "Hậu cần • Kiêm Truyền thông",
+        avatarEmojiSerious: "✨",
+        avatarEmojiChaotic: "🔥",
+        bioSerious:
+          "Thành viên Ban Hậu cần kiêm Ban Truyền thông — luôn sẵn sàng hỗ trợ công tác tổ chức và sản xuất cho nhóm.",
+        bioChaotic:
+          "Góp mặt đều đặn từ khâu Hậu cần tới Truyền thông trong mọi buổi tụ tập của Rắn Band.",
+        vibeTags: ["Hậu cần", "Truyền thông"],
+      },
+      {
+        id: "hc-the-son",
+        name: "Phan Lê Thế Sơn",
+        roleTitle: "Thành viên Ban Hậu cần • Trưởng Ban Âm nhạc",
+        shortRole: "Hậu cần • Trưởng Ban Âm nhạc",
+        avatarEmojiSerious: "🎸",
+        avatarEmojiChaotic: "🤣",
+        bioSerious:
+          "Trưởng Ban Âm nhạc đồng thời sát cánh cùng Ban Hậu cần trong các hoạt động chung và buổi quay ngoại cảnh.",
+        bioChaotic:
+          "Vừa cầm trịch Ban Âm nhạc vừa xung phong lo Hậu cần cực nhiệt cho anh em.",
+        vibeTags: ["Hậu cần", "Âm nhạc"],
+      },
+      {
+        id: "hc-phong-phuc",
+        name: "Phong Phúc",
+        roleTitle: "Thành viên Ban Hậu cần • Kiêm Ban Âm nhạc",
+        shortRole: "Hậu cần • Kiêm Âm nhạc",
+        avatarEmojiSerious: "🎶",
+        avatarEmojiChaotic: "⚡",
+        bioSerious:
+          "Thành viên Ban Hậu cần kiêm Ban Âm nhạc — đồng hành cùng nhóm từ khâu chuẩn bị đến khi hoàn thiện sản phẩm.",
+        bioChaotic:
+          "Sát cánh cùng cả đội Hậu cần lẫn Ban Âm nhạc trong mọi buổi hoạt động của nhóm.",
+        vibeTags: ["Hậu cần", "Âm nhạc"],
       },
     ],
   },
