@@ -46,7 +46,7 @@ export function SuggestionModal({
         }
       }}
       aria-labelledby="suggestion-modal-title"
-      className="indie-dialog m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border-2 border-zinc-900 bg-[#fffdf7] p-0 text-zinc-900 shadow-[6px_6px_0px_#18181b]"
+      className="indie-dialog m-auto w-[calc(100%-1.5rem)] max-w-2xl rounded-2xl border-2 border-zinc-900 bg-[#fffdf7] p-0 text-zinc-900 shadow-[6px_6px_0px_#18181b] sm:w-[calc(100%-3rem)]"
     >
       <div className="flex items-center justify-between border-b-2 border-zinc-900 bg-[#facc15] px-5 py-4">
         <div className="flex items-center gap-2">

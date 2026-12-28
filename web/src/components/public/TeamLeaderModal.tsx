@@ -69,7 +69,7 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
         }
       }}
       aria-labelledby="unit-modal-title"
-      className="indie-dialog m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl border-2 border-zinc-900 bg-[#fffdf7] p-0 text-zinc-900 shadow-[6px_6px_0px_#18181b]"
+      className="indie-dialog m-auto max-h-[90vh] w-[calc(100%-1.5rem)] max-w-5xl overflow-y-auto rounded-2xl border-2 border-zinc-900 bg-[#fffdf7] p-0 text-zinc-900 shadow-[6px_6px_0px_#18181b] sm:w-[calc(100%-3rem)]"
     >
       {unit ? (
         <div>
@@ -128,7 +128,7 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {unit.members.map((member) => {
                     const memberPhoto = isChaotic
                       ? member.photoChaotic || member.photoSerious
@@ -190,21 +190,21 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
               </div>
             </div>
           ) : (
-            /* Tầng 3: Hồ sơ Chi tiết Thành viên / Leader — Spotlight Poster hoành tráng đồng bộ cho MỌI thành viên */
-            <div className="space-y-5 p-5 sm:p-6">
+            /* Tầng 3: Hồ sơ Chi tiết Thành viên / Leader — Spotlight Poster rộng rãi đồng bộ cho MỌI thành viên */
+            <div className="space-y-5 p-5 sm:p-7">
               {/* Hero Poster Profile Card */}
               <div
-                className={`group relative grid grid-cols-1 overflow-hidden rounded-2xl border-2 border-zinc-900 shadow-[4px_4px_0px_#18181b] sm:grid-cols-12 ${
+                className={`group relative grid grid-cols-1 overflow-hidden rounded-2xl border-2 border-zinc-900 shadow-[4px_4px_0px_#18181b] md:grid-cols-12 ${
                   isChaotic ? "bg-violet-50/95" : "bg-white"
                 }`}
               >
                 {/* Cột trái: Sân khấu chân dung hoành tráng có vòng xoay & đạo cụ theo Ban */}
                 <div
-                  className={`relative flex min-h-[245px] flex-col justify-between overflow-hidden border-b-2 border-zinc-900 sm:col-span-5 sm:min-h-[275px] sm:border-b-0 sm:border-r-2 ${unit.accentBg}`}
+                  className={`relative flex min-h-[280px] flex-col justify-between overflow-hidden border-b-2 border-zinc-900 md:col-span-5 md:min-h-[320px] md:border-b-0 md:border-r-2 ${unit.accentBg}`}
                 >
-                  <MemberStageBackdrop theme={unit.id} isChaotic={isChaotic} compact />
+                  <MemberStageBackdrop theme={unit.id} isChaotic={isChaotic} />
 
-                  <div className="relative z-20 flex items-center justify-between gap-2 p-3">
+                  <div className="relative z-20 flex items-center justify-between gap-2 p-3.5">
                     <span className="inline-flex items-center gap-1 rounded-lg border-2 border-zinc-900 bg-zinc-900 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#facc15] shadow-[2px_2px_0px_#ff5722]">
                       {selectedMember.isLeaderOrHead ? (
                         <Crown className="h-3 w-3" aria-hidden="true" />
@@ -216,18 +216,18 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                   </div>
 
                   <div
-                    className={`relative z-10 flex flex-1 justify-center px-3 ${
-                      activePhoto ? "items-end" : "items-center pb-5"
+                    className={`relative z-10 flex flex-1 justify-center px-4 ${
+                      activePhoto ? "items-end" : "items-center pb-6"
                     }`}
                   >
                     {activePhoto ? (
                       <img
                         src={activePhoto}
                         alt={selectedMember.name}
-                        className="h-[210px] w-auto object-contain object-bottom drop-shadow-[0_12px_16px_rgba(24,24,27,0.34)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[235px]"
+                        className="h-[250px] w-auto object-contain object-bottom drop-shadow-[0_14px_18px_rgba(24,24,27,0.34)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[285px]"
                       />
                     ) : (
-                      <div className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-5xl shadow-[4px_4px_0px_#18181b]">
+                      <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-5xl shadow-[5px_5px_0px_#18181b]">
                         <span aria-hidden="true">
                           {isChaotic
                             ? selectedMember.avatarEmojiChaotic
@@ -239,7 +239,7 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                 </div>
 
                 {/* Cột phải: Danh tính, vai trò & thẻ thông tin nổi bật */}
-                <div className="flex flex-col justify-center space-y-3 p-5 sm:col-span-7 sm:p-6">
+                <div className="flex flex-col justify-center space-y-3.5 p-5 sm:p-7 md:col-span-7">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-md border border-zinc-900 bg-zinc-100 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-zinc-800">
                       {unit.cardTitle}
@@ -252,10 +252,10 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                   </div>
 
                   <div>
-                    <h3 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-[26px]">
+                    <h3 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-3xl">
                       {selectedMember.name}
                     </h3>
-                    <p className="mt-1 text-sm font-extrabold text-[#ff5722]">
+                    <p className="mt-1 text-sm font-extrabold text-[#ff5722] sm:text-base">
                       {selectedMember.roleTitle}
                     </p>
                   </div>
@@ -263,13 +263,13 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                   {selectedMember.currentJob || selectedMember.educationLabel ? (
                     <div className="flex flex-wrap gap-2 pt-0.5">
                       {selectedMember.currentJob ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-lg border-2 border-zinc-900 bg-zinc-900 px-2.5 py-1 text-xs font-extrabold text-white">
+                        <span className="inline-flex items-center gap-1.5 rounded-lg border-2 border-zinc-900 bg-zinc-900 px-3 py-1 text-xs font-extrabold text-white">
                           <Briefcase className="h-3.5 w-3.5 text-[#facc15]" aria-hidden="true" />
                           {selectedMember.currentJob}
                         </span>
                       ) : null}
                       {selectedMember.educationLabel ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-900 bg-[#fffdf7] px-2.5 py-1 text-xs font-bold text-zinc-800">
+                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-900 bg-[#fffdf7] px-3 py-1 text-xs font-bold text-zinc-800">
                           <GraduationCap className="h-3.5 w-3.5 text-[#ff5722]" aria-hidden="true" />
                           {selectedMember.educationLabel}
                         </span>
@@ -321,17 +321,12 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                     </span>
                   </div>
 
-                  <ol className="relative space-y-3.5 pl-6 before:absolute before:bottom-2 before:left-[9px] before:top-2 before:w-0.5 before:bg-zinc-900">
+                  <ol className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
                     {selectedMember.experiences.map((exp) => (
                       <li
                         key={`${exp.period}-${exp.role}`}
-                        className="relative rounded-xl border-2 border-zinc-900 bg-[#fffdf7] p-4 shadow-[2px_2px_0px_#18181b]"
+                        className="rounded-xl border-2 border-zinc-900 bg-[#fffdf7] p-4 shadow-[2px_2px_0px_#18181b]"
                       >
-                        <span
-                          className="absolute -left-[22px] top-5 h-3.5 w-3.5 rounded-full border-2 border-zinc-900 bg-[#ff5722]"
-                          aria-hidden="true"
-                        />
-
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="inline-flex items-center gap-1 rounded-md border border-zinc-900 bg-zinc-900 px-2.5 py-0.5 text-[11px] font-extrabold text-[#facc15]">
                             <Calendar className="h-3 w-3" aria-hidden="true" />
