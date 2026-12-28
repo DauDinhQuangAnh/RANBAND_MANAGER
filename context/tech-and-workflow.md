@@ -48,7 +48,7 @@ Rắn Band chọn **mô hình lai** để vừa tận dụng tối đa khả nă
    - AI Agent lập trình mọi animation thương hiệu:
      - Intro / Outro logo Rắn Band.
      - Phụ đề nhảy theo từng chữ kiểu TikTok năng động (từ timestamp của Whisper).
-     - Lower-third giới thiệu tên + biệt danh + vai trò từng người trong 12 thành viên.
+     - Lower-third giới thiệu tên + biệt danh + vai trò từng người trong 13 thành viên.
      - Thẻ đánh giá / chấm điểm địa điểm cho series **Review Đồng Nai**.
      - Lời bài hát (lyrics) chạy mượt cho **Live Session**.
    - Xuất thành video hoàn chỉnh **hoặc** lớp overlay nền trong suốt thả vào DaVinci Resolve.

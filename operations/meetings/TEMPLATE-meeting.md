@@ -2,7 +2,7 @@
 
 - **Ngày:** `YYYY-MM-DD`
 - **Địa điểm:** `[Ghi rõ khu vực Đồng Nai]`
-- **Tham dự:** `[X/12 thành viên — ghi chú ai vắng nếu có]`
+- **Tham dự:** `[X/13 thành viên — ghi chú ai vắng nếu có]`
 - **Chủ trì:** Quang Anh
 
 ---

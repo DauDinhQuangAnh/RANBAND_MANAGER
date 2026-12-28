@@ -17,8 +17,8 @@
 ## 2. Checklist Thiết lập (Setup) & Bảo mật Page
 
 ### Thiết lập nhận diện ban đầu (Cập nhật ngay khi có Logo & Ảnh nhóm)
-- [ ] Đồng bộ **Avatar** (logo rõ nét trên màn hình nhỏ) và **Ảnh bìa** (ảnh cả 12 thành viên ver4 vui vẻ) giữa Fanpage & TikTok.
-- [ ] Viết **Bio / Mô tả ngắn** đúng chất Rắn Band (gợi ý nháp: *"Ban nhạc nghiệp dư 12 đứa chơi thân ở Đồng Nai 🎸 Hát thật, tấu hài thật, review thật • ver4"*).
+- [ ] Đồng bộ **Avatar** (logo rõ nét trên màn hình nhỏ) và **Ảnh bìa** (ảnh cả 13 thành viên ver4 vui vẻ) giữa Fanpage & TikTok.
+- [ ] Viết **Bio / Mô tả ngắn** đúng chất Rắn Band (gợi ý nháp: *"Ban nhạc nghiệp dư 13 đứa chơi thân ở Đồng Nai 🎸 Hát thật, tấu hài thật, review thật • ver4"*).
 - [ ] Gắn thông tin liên hệ chính thức trên Page: **Đậu Đình Quang Anh** — SĐT `0976 814 910` — Email `ddqa2208@gmail.com`.
 - [ ] Gắn nút hành động (Nhắn tin) và gắn link **Web Rắn Band** (`https://ranband-manager.vercel.app`) ngay trên mô tả cả hai kênh.
 
@@ -39,8 +39,8 @@
 - [ ] Caption ngắn gọn hài hước + có **1 câu hỏi gợi mở** để kéo người xem bình luận.
 - [ ] Gắn đúng hashtag nền + hashtag địa phương (`#RanBand #RanBandVer4 #DongNai` + hashtag chủ đề).
 
-### Chiến thuật "Tương tác mồi" trong 30 phút đầu (Lợi thế của nhóm 12 người!)
-- Ngay khi bài/video vừa lên sóng, gửi link vào nhóm chat chung của 12 thành viên:
+### Chiến thuật "Tương tác mồi" trong 30 phút đầu (Lợi thế của nhóm 13 người!)
+- Ngay khi bài/video vừa lên sóng, gửi link vào nhóm chat chung của 13 thành viên:
   - Mỗi thành viên xem **hết video** (không lướt qua nhanh 2 giây sẽ làm tụt thời gian xem trung bình!).
   - Thả cảm xúc và để lại **comment tung hứng hài hước thật tự nhiên** (kiểu "bóc phốt" nhau hoặc kể thêm 1 câu chuyện hậu trường ngắn) để kích thích người lạ đọc comment rồi tham gia nói chuyện theo.
   - Fanpage vào **trả lời lại comment** của cả thành viên lẫn khán giả mới trong 1 giờ đầu.
@@ -48,7 +48,7 @@
 ### Tuyến nội dung bổ trợ riêng cho Facebook Fanpage (ngoài Video)
 Facebook khác TikTok ở chỗ người dùng thích tương tác qua **ảnh và chữ**. Xen kẽ giữa các video, Page nên đăng thêm 1–2 bài nhẹ mỗi tuần:
 - **Ảnh hậu trường / ảnh dìm vui vẻ** trong buổi tập nhạc hoặc đi ăn chơi.
-- **Mini-poll / Bài hỏi ý kiến khán giả Đồng Nai:** *"Cuối tuần này 12 đứa tụi mình nên đi thẩm quán nào ở Đồng Nai?"* hoặc *"Live Session số tiếp theo mọi người muốn Rắn Band cover bài nào?"*.
+- **Mini-poll / Bài hỏi ý kiến khán giả Đồng Nai:** *"Cuối tuần này 13 đứa tụi mình nên đi thẩm quán nào ở Đồng Nai?"* hoặc *"Live Session số tiếp theo mọi người muốn Rắn Band cover bài nào?"*.
 - **Cập nhật ngắn hành trình ver4:** Các cột mốc nhỏ vui vẻ (100 follow đầu tiên, buổi tập xuyên mưa, thành viên đi trễ...).
 
 ---

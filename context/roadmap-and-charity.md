@@ -7,12 +7,12 @@
 ## 1. Lộ trình tổng thể theo giai đoạn
 
 ### Giai đoạn 1: Khởi động & Định hình Truyền thông (Hiện tại)
-- **Mục tiêu:** Mọi người bắt đầu biết đến Rắn Band — nhớ đây là một nhóm nhạc 12 người ở Đồng Nai vừa vui/hài vừa chơi nhạc thật.
+- **Mục tiêu:** Mọi người bắt đầu biết đến Rắn Band — nhớ đây là một nhóm nhạc 13 người ở Đồng Nai vừa vui/hài vừa chơi nhạc thật.
 - **Việc cần làm:**
   - Hoàn thiện bộ ngữ cảnh trong repo (`roster-and-teams.md`, `brand-assets.md` khi có logo và danh sách thành viên).
   - Tạo kênh **TikTok Rắn Band** đồng bộ với Fanpage mới tạo.
   - Cài đặt hoàn chỉnh xưởng hậu kỳ AI (**DaVinci Resolve Free + Remotion + FFmpeg + Whisper**) trên máy ROG Strix G16.
-  - Sản xuất loạt video đầu tay gồm: giới thiệu 12 thành viên (vibe hài), 2–3 clip bắt trend/vlog ngắn, 1–2 video Review địa điểm Đồng Nai và 1 bản Live Session mộc.
+  - Sản xuất loạt video đầu tay gồm: giới thiệu 13 thành viên (vibe hài), 2–3 clip bắt trend/vlog ngắn, 1–2 video Review địa điểm Đồng Nai và 1 bản Live Session mộc.
 - **Chưa làm ở giai đoạn này:** Chưa nhận show kiếm tiền, chưa tổ chức thiện nguyện quy mô lớn vội vàng.
 
 ### Giai đoạn 2: Vào guồng sản xuất & Cộng đồng Đồng Nai
@@ -40,8 +40,8 @@
 ### Những nguyên tắc & lưu ý thực tế cần ghi nhớ khi bắt đầu triển khai sau này
 1. **An toàn vệ sinh thực phẩm là số 1:** Người nhận là bệnh nhân và người nhà đang chăm bệnh — nguyên liệu phải rõ nguồn gốc, nấu sạch sẽ, đóng hộp gọn gàng, còn nóng/mới trong ngày.
 2. **Tôn trọng quy định bệnh viện & trật tự:** Nên khảo sát trước khu vực cổng bệnh viện hoặc liên hệ trước Phòng Công tác Xã hội (CTXH) của bệnh viện (nếu phát quy mô khá) để được hướng dẫn vị trí phát gọn gàng, tránh ùn tắc giao thông và tránh trùng giờ với các đoàn từ thiện khác.
-3. **Làm nhỏ, đều và thật tâm trước:** Bắt đầu từ quy mô vừa sức 12 anh em tự đóng góp (ví dụ 30–50 phần ăn nhẹ hoặc nước uống) để rút kinh nghiệm vận hành hậu cần, thay vì làm quá to ngay lần đầu.
+3. **Làm nhỏ, đều và thật tâm trước:** Bắt đầu từ quy mô vừa sức 13 anh em tự đóng góp (ví dụ 30–50 phần ăn nhẹ hoặc nước uống) để rút kinh nghiệm vận hành hậu cần, thay vì làm quá to ngay lần đầu.
 4. **Cách làm truyền thông tinh tế cho mảng Thiện nguyện:**
-   - **Tôn trọng quyền riêng tư & lòng tự trọng của người nhận:** Tránh quay cận mặt bệnh nhân/người có hoàn cảnh khó khăn nếu chưa được đồng ý; nên tập trung quay quá trình 12 anh em đi chợ, tự nấu ăn vui vẻ, đóng gói chỉn chu và góc quay rộng/ấm áp lúc trao tặng.
+   - **Tôn trọng quyền riêng tư & lòng tự trọng của người nhận:** Tránh quay cận mặt bệnh nhân/người có hoàn cảnh khó khăn nếu chưa được đồng ý; nên tập trung quay quá trình 13 anh em đi chợ, tự nấu ăn vui vẻ, đóng gói chỉn chu và góc quay rộng/ấm áp lúc trao tặng.
    - Mục tiêu của video thiện nguyện là **lan tỏa năng lượng tích cực & lưu giữ kỷ niệm đẹp của Rắn Band**, không làm màu hay thương mại hóa nỗi đau của người khác.
 5. **Minh bạch tài chính tuyệt đối:** Nếu sau này có mở rộng hoặc có người ngoài ủng hộ thêm, mọi khoản thu – chi – hóa đơn đi chợ đều phải ghi chép rõ ràng trong `operations/` và công khai minh bạch.

@@ -1,6 +1,6 @@
 # RANBAND_MANAGER — Hệ thống Quản lý & Sáng tạo Nội dung Rắn Band (ver4)
 
-Repository trung tâm lưu trữ toàn bộ **ngữ cảnh, kế hoạch truyền thông, kịch bản, lịch hoạt động và công cụ AI hậu kỳ/animation** cho **Rắn Band (ver4)** — nhóm nhạc 12 thành viên tại Đồng Nai.
+Repository trung tâm lưu trữ toàn bộ **ngữ cảnh, kế hoạch truyền thông, kịch bản, lịch hoạt động và công cụ AI hậu kỳ/animation** cho **Rắn Band (ver4)** — nhóm nhạc 13 thành viên tại Đồng Nai.
 
 ## Mục tiêu của Repository
 
@@ -12,7 +12,7 @@ Repository trung tâm lưu trữ toàn bộ **ngữ cảnh, kế hoạch truyề
 
 - **Cho AI Agent đọc trước:** [`AGENTS.md`](AGENTS.md) và [`context/README.md`](context/README.md)
 - **Hồ sơ chi tiết Rắn Band:** [`context/band-profile.md`](context/band-profile.md)
-- **Danh sách 12 thành viên & các ban:** [`context/roster-and-teams.md`](context/roster-and-teams.md) *(chờ cập nhật)*
+- **Danh sách 13 thành viên & 3 Ban:** [`context/roster-and-teams.md`](context/roster-and-teams.md)
 - **Bộ nhận diện (Logo, màu, font):** [`context/brand-assets.md`](context/brand-assets.md) *(chờ cập nhật)*
 - **Lộ trình & Tầm nhìn Thiện nguyện:** [`context/roadmap-and-charity.md`](context/roadmap-and-charity.md)
 - **Thiết bị & Quy trình Edit AI (2 máy):** [`context/tech-and-workflow.md`](context/tech-and-workflow.md)

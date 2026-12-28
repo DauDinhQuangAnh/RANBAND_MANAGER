@@ -40,7 +40,7 @@
 - **Caption ngắn (đúng vibe hài Rắn Band):**
   > `[Viết 1-2 dòng ngắn gọn, tự nhiên]`
 - **Câu hỏi kéo comment:**
-  > `[Ví dụ: Ở Đồng Nai còn quán nào chịu nổi độ ồn của 12 đứa tụi mình không? Chỉ giùm với!]`
+  > `[Ví dụ: Ở Đồng Nai còn quán nào chịu nổi độ ồn của 13 đứa tụi mình không? Chỉ giùm với!]`
 - **Hashtag gợi ý:**
   `#RanBand #RanBandVer4 #DongNai #BienHoa #BandNhacNghiepDu #[HashtagChuDe]`
 

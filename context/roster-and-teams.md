@@ -1,11 +1,11 @@
 # Danh sách Thành viên & Cơ cấu Các Ban — Rắn Band (ver4)
 
-> **Trạng thái:** **Đã chốt đủ 14 thành viên + 1 Leader + 3 Trưởng Ban + Phân công nhạc cụ & Vocal** (cập nhật ngày `2026-12-28`).  
+> **Trạng thái:** **Đã chốt đủ 13 thành viên + 1 Leader + 3 Trưởng Ban + Phân công nhạc cụ & Vocal** (cập nhật ngày `2026-12-28`).
 > **Lưu ý:** Họ tên đầy đủ của một số thành viên, biệt danh, công việc/ngành học, ảnh tách nền và tiểu sử cá nhân sẽ được bổ sung tiếp khi mọi người điền phiếu thông tin.
 
 ---
 
-## 1. Danh sách 14 thành viên hiện tại
+## 1. Danh sách 13 thành viên hiện tại
 
 | STT | Tên hiển thị | Username Portal | Vai trò / Nhạc cụ | Thuộc Ban | Ghi chú |
 | :-: | :--- | :--- | :--- | :--- | :--- |
@@ -20,9 +20,8 @@
 | 9 | **Hồ Chí Dũng** | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
 | 10 | **Phong Phúc** *(chờ cập nhật họ đầy đủ nếu có)* | `[Chờ cập nhật]` | **Trưởng Ban Hậu cần • Vocal** | **Ban Hậu cần** + **Ban Âm nhạc** | Đã chốt Trưởng Ban Hậu cần • Kiêm Vocal • Đã có ảnh tách nền (`phong-phuc.webp`) |
 | 11 | **Nguyễn Đông** *(chờ cập nhật tên đầy đủ nếu có)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
-| 12 | **Nguyên** *(chờ cập nhật họ tên đầy đủ)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
-| 13 | **Tiêu Tân** *(chờ cập nhật tên đầy đủ nếu có)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
-| 14 | **Lê Phước Lộc** | `[Chờ cập nhật]` | Thành viên Ban Hậu cần | **Ban Hậu cần** | Thành viên Ban Hậu cần |
+| 12 | **Tiêu Tân** *(chờ cập nhật tên đầy đủ nếu có)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
+| 13 | **Lê Phước Lộc** | `[Chờ cập nhật]` | Thành viên Ban Hậu cần | **Ban Hậu cần** | Thành viên Ban Hậu cần |
 
 ---
 
@@ -31,7 +30,7 @@
 | Tên Ban | Slug `/portal` | Sĩ số | Trưởng ban | Thành viên | Nhiệm vụ chính |
 | :--- | :--- | :-: | :--- | :--- | :--- |
 | **Ban Truyền thông** | `truyen-thong` | 4 | **Đậu Thị Thanh Mai** | **Đậu Thị Thanh Mai**, Đậu Đình Hải *(Cajon • kiêm Hậu cần)*, Vũ Thiện Tâm *(kiêm Hậu cần)*, Phạm Yến Trinh *(Designer)* *(+ Lead Quang Anh hỗ trợ)* | Kịch bản, thiết kế hình ảnh, quay DJI Pocket 4, dựng hậu kỳ AI (Remotion/DaVinci), quản lý Fanpage & TikTok |
-| **Ban Âm nhạc** | `am-nhac` | 9 | **Phan Lê Thế Sơn** | **Phan Lê Thế Sơn** *(Guitar • kiêm Hậu cần)*, Tuấn Kiệt *(Guitar • kiêm Hậu cần)*, Đậu Đình Hải *(Cajon • kiêm Truyền thông & Hậu cần)*, Thiên *(Organ)*, Hồ Chí Dũng *(Vocal)*, Phong Phúc *(Vocal • Trưởng Ban Hậu cần)*, Nguyễn Đông *(Vocal)*, Nguyên *(Vocal)*, Tiêu Tân *(Vocal)* | Chọn bài, tập luyện Guitar / Cajon / Organ / Vocal, chuẩn bị Live Session |
+| **Ban Âm nhạc** | `am-nhac` | 8 | **Phan Lê Thế Sơn** | **Phan Lê Thế Sơn** *(Guitar • kiêm Hậu cần)*, Tuấn Kiệt *(Guitar • kiêm Hậu cần)*, Đậu Đình Hải *(Cajon • kiêm Truyền thông & Hậu cần)*, Thiên *(Organ)*, Hồ Chí Dũng *(Vocal)*, Phong Phúc *(Vocal • Trưởng Ban Hậu cần)*, Nguyễn Đông *(Vocal)*, Tiêu Tân *(Vocal)* | Chọn bài, tập luyện Guitar / Cajon / Organ / Vocal, chuẩn bị Live Session |
 | **Ban Hậu cần** | `hau-can` | 6 | **Phong Phúc** | **Phong Phúc** *(Vocal • kiêm Âm nhạc)*, Lê Phước Lộc, Đậu Đình Hải *(Cajon • kiêm Truyền thông)*, Tuấn Kiệt *(Guitar • kiêm Âm nhạc)*, Vũ Thiện Tâm *(kiêm Truyền thông)*, Phan Lê Thế Sơn *(Guitar • Trưởng Ban Âm nhạc)* | Địa điểm review Đồng Nai, quản lý nhạc cụ/thiết bị, hậu cần buổi quay & chuẩn bị dài hạn cho mảng Thiện nguyện |
 
 ---
@@ -41,6 +40,6 @@
 - **Guitar (2):** Phan Lê Thế Sơn *(Trưởng Ban Âm nhạc)*, Tuấn Kiệt.
 - **Cajon (1):** Đậu Đình Hải.
 - **Organ (1):** Thiên.
-- **Vocal (5):** Hồ Chí Dũng, Phong Phúc, Nguyễn Đông, Nguyên, Tiêu Tân.
+- **Vocal (4):** Hồ Chí Dũng, Phong Phúc, Nguyễn Đông, Tiêu Tân.
 - **Ekip quay & truyền thông:** Lead Quang Anh + Đậu Thị Thanh Mai *(Trưởng Ban)*, Đậu Đình Hải, Vũ Thiện Tâm, Phạm Yến Trinh *(Designer)*.
 - **Lực lượng Hậu cần (6 thành viên):** **Phong Phúc** *(Trưởng Ban)* cùng Lê Phước Lộc và 4 thành viên kiêm nhiệm từ Ban Truyền thông & Ban Âm nhạc.

@@ -5,17 +5,23 @@
 
 ---
 
-## [2026-12-28] — Hoàn thiện Đội hình 14 Thành viên, Ảnh tách nền & Giao diện Poster Indie
+## [2026-12-29] — Triển khai Portal trên điện thoại
+
+- Đã triển khai giao diện mobile và migration 002 trên production. Portal hỗ trợ lịch hoạt động, giao việc, hoàn tác, lịch sử tài liệu và thông báo trong nhóm.
+- Đã tắt đăng ký tự do và cấu hình khóa quản trị ở phía máy chủ trên Vercel Production.
+- Đã thử cấp tài khoản, phân Ban và đổi mật khẩu qua trang Lead bằng tài khoản tạm. Đăng nhập thành công với mật khẩu mới và xác nhận mật khẩu cũ bị từ chối. Đã dọn dữ liệu thử.
+
+## [2026-12-28] — Hoàn thiện Đội hình 13 Thành viên, Ảnh tách nền & Giao diện Poster Indie
 
 ### 1. Nhân sự, Cơ cấu 3 Ban & Nhạc cụ (`context/`, `web/src/config/band-data.ts`)
-- Chốt danh sách thật **14 thành viên** (1 Leader + 3 Ban, có thành viên kiêm nhiệm giữa các Ban):
+- Chốt danh sách thật **13 thành viên** (1 Leader + 3 Ban, có thành viên kiêm nhiệm giữa các Ban):
   - **Leader:** **Đậu Đình Quang Anh** (IT — Data Analysis, 5 dấu mốc hoạt động tại Trường ĐH CNTT – ĐHQG-HCM (UIT), thông tin liên hệ chính thức).
   - **Ban Truyền thông (4):** **Đậu Thị Thanh Mai** *(Trưởng Ban)*, **Đậu Đình Hải** *(kiêm Hậu cần & Cajon)*, **Vũ Thiện Tâm** *(kiêm Hậu cần)*, **Phạm Yến Trinh** *(Designer)*.
-  - **Ban Âm nhạc (9):** **Phan Lê Thế Sơn** *(Trưởng Ban • Guitar • kiêm Hậu cần)*, **Tuấn Kiệt** *(Guitar • kiêm Hậu cần)*, **Đậu Đình Hải** *(Cajon)*, **Thiên** *(Organ)*, và 5 Vocal: **Hồ Chí Dũng**, **Phong Phúc** *(kiêm Hậu cần)*, **Nguyễn Đông**, **Nguyên**, **Tiêu Tân**.
+  - **Ban Âm nhạc (8):** **Phan Lê Thế Sơn** *(Trưởng Ban • Guitar • kiêm Hậu cần)*, **Tuấn Kiệt** *(Guitar • kiêm Hậu cần)*, **Đậu Đình Hải** *(Cajon)*, **Thiên** *(Organ)*, và 4 Vocal: **Hồ Chí Dũng**, **Phong Phúc** *(kiêm Hậu cần)*, **Nguyễn Đông**, **Tiêu Tân**.
   - **Ban Hậu cần (6):** **Phong Phúc** *(Trưởng Ban • kiêm Vocal)* cùng **Lê Phước Lộc** và 4 thành viên kiêm nhiệm (`Đậu Đình Hải`, `Tuấn Kiệt`, `Vũ Thiện Tâm`, `Phan Lê Thế Sơn`).
 - Cập nhật đồng bộ ngữ cảnh tại `AGENTS.md`, `context/roster-and-teams.md`, `context/band-profile.md`, `content/ideas-backlog.md`.
 
-### 2. Ảnh chân dung tách nền (Đã hoàn thành 6/14 thành viên)
+### 2. Ảnh chân dung tách nền (Đã hoàn thành 6/13 thành viên)
 - Xử lý tách nền sắc nét, kiểm tra viền thủ công và tối ưu định dạng WebP trong `web/public/images/members/`:
   1. `quang-anh.webp` — **Đậu Đình Quang Anh** (Leader).
   2. `dau-thi-thanh-mai.webp` — **Đậu Thị Thanh Mai** (Trưởng Ban Truyền thông — lên thẳng mặt tiền trang chủ & Ban Truyền thông).
@@ -49,7 +55,7 @@
 ---
 
 ## Việc đang chờ cập nhật tiếp
-- [ ] Nhận ảnh chân dung tách nền 8 thành viên còn lại *(mặt tiền trang chủ đã đủ **4/4** ảnh thật: Quang Anh, Thanh Mai, Thế Sơn, Phong Phúc!)*.
+- [ ] Nhận ảnh chân dung tách nền 7 thành viên còn lại *(mặt tiền trang chủ đã đủ **4/4** ảnh thật: Quang Anh, Thanh Mai, Thế Sơn, Phong Phúc!)*.
 - [ ] Thu thập phiếu thông tin thành viên (biệt danh, công việc/ngành học, giới thiệu 2 chế độ Nghệ sĩ/Bất ổn, câu cửa miệng, dấu mốc CLB) để cập nhật hồ sơ chi tiết và cấp tài khoản thật trên `/portal`.
 - [ ] Bổ sung Logo Rắn Band (từ Designer Phạm Yến Trinh), bảng màu chính thức & link Fanpage Facebook / TikTok Rắn Band.
-- [ ] Trước khi mở `/portal` cho cả nhóm: tắt đăng ký tự do trên Supabase Dashboard, đổi mật khẩu mặc định và thêm `SUPABASE_SERVICE_ROLE_KEY` vào Vercel Env Vars.
+- [ ] Trước khi mở `/portal` cho cả nhóm, rà soát tài khoản và phân Ban theo danh sách đã chốt. Đổi mật khẩu mặc định nếu còn sử dụng.

@@ -27,7 +27,7 @@ Thư mục này là trung tâm xử lý hậu kỳ video cho **Rắn Band (ver4)
 [2. Xưởng Animation AI — Remotion]
    ├── Intro / Outro Logo Rắn Band (tự đọc từ assets/brand/)
    ├── Phụ đề nhảy từng từ kiểu TikTok hài (từ file .json của Whisper)
-   ├── Lower-third tên + vai trò 12 thành viên
+   ├── Lower-third tên + vai trò 13 thành viên
    ├── Thẻ chấm điểm địa điểm Review Đồng Nai
    └── Lyrics chạy mượt cho Live Session
    (Xuất thành clip hoàn chỉnh HOẶC overlay nền trong suốt vào video-studio/renders/)

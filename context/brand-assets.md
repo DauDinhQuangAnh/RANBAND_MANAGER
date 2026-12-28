@@ -14,7 +14,7 @@
 | Logo vector (SVG) | `assets/brand/logo-main.svg` | `[Chờ cung cấp]` | Ưu tiên tốt nhất để AI làm animation vẽ nét / chuyển động mượt trong Remotion |
 | Logo phiên bản trắng / tối giản | `assets/brand/logo-white.png` | `[Chờ cung cấp]` | Đặt watermark mờ trên video tối màu / Live Session |
 | Avatar chuẩn (Fanpage / TikTok) | `assets/brand/avatar.png` | `[Chờ cung cấp]` | Đồng bộ hình đại diện các kênh |
-| Ảnh bìa (Cover Fanpage) | `assets/brand/cover.png` | `[Chờ cung cấp]` | Banner giới thiệu 12 thành viên ver4 |
+| Ảnh bìa (Cover Fanpage) | `assets/brand/cover.png` | `[Chờ cung cấp]` | Banner giới thiệu 13 thành viên ver4 |
 
 ---
 
@@ -47,5 +47,5 @@
 - **Slogan / Catchphrase:** `[Chờ cập nhật]`
 - **Câu chào mở đầu video (Hook/Intro quen thuộc):** `[Chờ cập nhật — AI có thể đề xuất sau khi biết danh sách thành viên]`
 - **Phong cách chuyển động (Motion Style):**
-  - **Trend / Vlog / Review:** Năng động, nảy mượt (bouncy spring), pop-up chữ theo nhịp nói, highlight từ khóa hài hước, có hiệu ứng "tên + vai trò" khi từng thành viên xuất hiện để khán giả nhớ mặt cả 12 người.
+  - **Trend / Vlog / Review:** Năng động, nảy mượt (bouncy spring), pop-up chữ theo nhịp nói, highlight từ khóa hài hước, có hiệu ứng "tên + vai trò" khi từng thành viên xuất hiện để khán giả nhớ mặt cả 13 người.
   - **Live Session:** Tối giản, tinh tế, tập trung vào âm nhạc và cảm xúc (lower-third tên bài hát + nghệ sĩ cover/sáng tác, lyrics gọn đẹp không che mặt người chơi nhạc).

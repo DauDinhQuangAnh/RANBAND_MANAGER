@@ -15,7 +15,7 @@ RANBAND_MANAGER/
 ├── context/                         # [MỤC NGỮ CẢNH] Toàn bộ bối cảnh về Rắn Band ver4
 │   ├── README.md                    # File này: bản đồ cấu trúc file + trạng thái dữ liệu
 │   ├── band-profile.md              # Bản sắc, lịch sử ver4, vibe hài hước, địa bàn Đồng Nai, kênh truyền thông
-│   ├── roster-and-teams.md          # Danh sách 12 thành viên & cơ cấu các ban (chờ Lead điền)
+│   ├── roster-and-teams.md          # Danh sách 13 thành viên & cơ cấu 3 Ban
 │   ├── brand-assets.md              # Logo, bảng màu, font chữ, slogan, nhạc hiệu (chờ Lead cung cấp)
 │   ├── roadmap-and-charity.md       # Lộ trình phát triển & tầm nhìn Thiện nguyện (phát đồ ăn cổng bệnh viện)
 │   ├── tech-and-workflow.md         # Thiết bị quay, nhạc cụ, mô hình 2 máy (Cty + ROG G16) & quy trình Edit AI
@@ -61,7 +61,7 @@ RANBAND_MANAGER/
 | Mục ngữ cảnh | File | Trạng thái | Ghi chú |
 | :--- | :--- | :---: | :--- |
 | Bản sắc, lịch sử ver4, địa bàn, định hướng | `context/band-profile.md` | **Đã có đầy đủ nền tảng** | Chờ bổ sung link Fanpage & kênh TikTok mới sau khi lập |
-| Danh sách 12 thành viên & các ban | `context/roster-and-teams.md` | **Chờ Lead cung cấp** | Đã dựng sẵn bảng mẫu để điền nhanh |
+| Danh sách 13 thành viên & 3 Ban | `context/roster-and-teams.md` | **Đã chốt 13 thành viên & 3 Ban** | Đang chờ bổ sung tiểu sử chi tiết, username Portal & 7 ảnh tách nền còn lại |
 | Bộ nhận diện (Logo, màu, font, slogan) | `context/brand-assets.md` | **Chờ Lead cung cấp** | Đặt file logo vào `assets/brand/` khi có |
 | Lộ trình phát triển & Tầm nhìn Thiện nguyện | `context/roadmap-and-charity.md` | **Đã ghi chi tiết** | Sẽ tinh chỉnh thêm khi nhóm vào guồng |
 | Thiết bị, máy tính & Quy trình Edit AI | `context/tech-and-workflow.md` | **Đã ghi chi tiết** | Đã ghi rõ mô hình 2 máy (máy công ty + laptop ROG Strix G16) & pipeline Edit AI |
