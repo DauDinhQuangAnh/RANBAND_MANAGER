@@ -36,10 +36,106 @@ export function PublicBandShowcase() {
   );
 
   const heroCopy = isChaotic ? BAND_META.heroChaotic : BAND_META.heroSerious;
+  const leaderUnit = LEADERSHIP_UNITS[0];
+  const departmentUnits = LEADERSHIP_UNITS.slice(1);
 
   function openSuggestion(category: "review_place" | "song_request") {
     setModalCategory(category);
     setModalOpen(true);
+  }
+
+  function renderUnitCard(unit: LeadershipUnit, isFeaturedLeader: boolean) {
+    const cutoutSrc = isChaotic
+      ? unit.leaderPhotoChaotic || unit.leaderPhotoSerious
+      : unit.leaderPhotoSerious || unit.leaderPhotoChaotic;
+
+    return (
+      <button
+        key={unit.id}
+        type="button"
+        onClick={() => setSelectedUnit(unit)}
+        className={`indie-btn group flex h-full w-full flex-col overflow-hidden rounded-3xl text-left transition-colors ${
+          isChaotic ? "bg-violet-50/90" : "bg-white"
+        }`}
+      >
+        {/* Khung chân dung dọc cỡ lớn sẵn sàng cho ảnh tách nền PNG/WebP */}
+        <div
+          className={`relative flex w-full flex-col justify-between overflow-hidden border-b-2 border-zinc-900 ${
+            isFeaturedLeader ? "h-80 sm:h-[340px]" : "h-72 sm:h-80"
+          } ${unit.accentBg}`}
+        >
+          {/* Họa tiết chấm nhẹ + hào quang phía sau nhân vật tách nền */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-20"
+            style={{
+              backgroundImage: "radial-gradient(#18181b 1.2px, transparent 1.2px)",
+              backgroundSize: "14px 14px",
+            }}
+          />
+          <div
+            className={`pointer-events-none absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full ${unit.haloColor}`}
+          />
+
+          {/* Top badges */}
+          <div className="relative z-10 flex items-center justify-between gap-2 p-4">
+            <span className="rounded-lg border-2 border-zinc-900 bg-white px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-zinc-900 shadow-[2px_2px_0px_#18181b]">
+              {unit.badge}
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full border-2 border-zinc-900 bg-white/95 px-2.5 py-0.5 text-xs font-extrabold text-zinc-900">
+              <Users className="h-3.5 w-3.5" aria-hidden="true" />
+              {unit.members.length}
+            </span>
+          </div>
+
+          {/* Ảnh tách nền (nếu đã có) hoặc khung chân dung sẵn chờ thả hình */}
+          <div className="relative z-10 flex flex-1 items-end justify-center px-4">
+            {cutoutSrc ? (
+              <img
+                src={cutoutSrc}
+                alt={unit.leaderName}
+                className="max-h-full w-auto object-contain object-bottom drop-shadow-[0_12px_14px_rgba(24,24,27,0.28)] transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            ) : (
+              <div className="mb-5 flex flex-col items-center justify-center text-center">
+                <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-5xl shadow-[4px_4px_0px_#18181b] transition-transform duration-300 group-hover:-translate-y-1">
+                  <span aria-hidden="true">
+                    {isChaotic ? unit.leaderEmojiChaotic : unit.leaderEmojiSerious}
+                  </span>
+                </div>
+                <span className="mt-3 rounded-full border border-dashed border-zinc-900/60 bg-white/80 px-3 py-0.5 text-[11px] font-bold text-zinc-700">
+                  Khung sẵn ảnh tách nền
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Phần nội dung dưới thẻ */}
+        <div className="flex flex-1 flex-col justify-between p-5">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#ff5722]">
+              {unit.cardTitle}
+            </p>
+            <h3 className="mt-1 font-display text-xl font-extrabold leading-snug text-zinc-900 group-hover:text-[#ff5722]">
+              {unit.leaderName}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-700">
+              {isChaotic ? unit.shortTaglineChaotic : unit.shortTaglineSerious}
+            </p>
+          </div>
+
+          <div className="mt-5 flex items-center justify-between border-t border-zinc-200 pt-3.5 text-xs font-extrabold text-zinc-900">
+            <span>
+              {isFeaturedLeader ? "Xem chi tiết Leader" : "Xem Ban & Thành viên"}
+            </span>
+            <ArrowRight
+              className="h-4 w-4 transition group-hover:translate-x-1 group-hover:text-[#ff5722]"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+      </button>
+    );
   }
 
   return (
@@ -235,77 +331,31 @@ export function PublicBandShowcase() {
           </div>
         </section>
 
-        {/* 2. ĐÚNG 4 THẺ: LEADER & 3 TRƯỞNG BAN (Bấm vào -> Giới thiệu Ban + Danh sách sơ bộ -> Bấm từng người -> Chi tiết) */}
-        <section id="doi-ngu" className="scroll-mt-24 space-y-6">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <span className="inline-block rounded-lg border-2 border-zinc-900 bg-[#facc15] px-2.5 py-0.5 text-xs font-extrabold uppercase">
-                Đội ngũ & Các Ban
-              </span>
-              <h2 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
-                Leader & Các Trưởng Ban
-              </h2>
-              <p className="mt-1 text-sm text-zinc-600">
-                Bấm vào từng thẻ để xem <strong>giới thiệu Ban</strong> và{" "}
-                <strong>thành viên chi tiết</strong> bên trong.
-              </p>
-            </div>
+        {/* 2. BỐ CỤC 1-TRÊN / 3-DƯỚI: LEADER CHÍNH GIỮA HÀNG TRÊN, 3 TRƯỞNG BAN HÀNG DƯỚI */}
+        <section id="doi-ngu" className="scroll-mt-24 space-y-8">
+          <div className="text-center">
+            <span className="inline-block rounded-lg border-2 border-zinc-900 bg-[#facc15] px-3 py-0.5 text-xs font-extrabold uppercase">
+              Đội ngũ & Các Ban
+            </span>
+            <h2 className="mt-2.5 font-display text-3xl font-extrabold sm:text-4xl">
+              Leader & Các Trưởng Ban
+            </h2>
+            <p className="mt-1.5 text-sm text-zinc-600">
+              Bấm vào từng thẻ để xem <strong>giới thiệu Ban</strong> và{" "}
+              <strong>thông tin chi tiết thành viên</strong>.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {LEADERSHIP_UNITS.map((unit) => (
-              <button
-                key={unit.id}
-                type="button"
-                onClick={() => setSelectedUnit(unit)}
-                className={`indie-btn group flex flex-col justify-between rounded-2xl p-5 text-left transition-colors ${
-                  isChaotic ? "bg-violet-50/80" : "bg-white"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`rounded-lg border-2 border-zinc-900 px-2.5 py-0.5 text-[11px] font-extrabold uppercase ${unit.accentBg} ${unit.accentText}`}
-                    >
-                      {unit.badge}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-zinc-500">
-                      <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                      {unit.members.length}
-                    </span>
-                  </div>
+          {/* Hàng 1: Leader đứng 1 hàng riêng chính giữa */}
+          {leaderUnit ? (
+            <div className="mx-auto max-w-sm">
+              {renderUnitCard(leaderUnit, true)}
+            </div>
+          ) : null}
 
-                  <div className="mt-4 flex items-start gap-3">
-                    <div
-                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-zinc-900 text-2xl shadow-[2px_2px_0px_#18181b] ${unit.accentBg}`}
-                      aria-hidden="true"
-                    >
-                      {isChaotic ? unit.leaderEmojiChaotic : unit.leaderEmojiSerious}
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="font-display text-base font-extrabold leading-snug text-zinc-900 group-hover:text-[#ff5722]">
-                        {unit.leaderName}
-                      </h3>
-                      <p className="mt-0.5 text-xs font-bold leading-snug text-zinc-600">
-                        {unit.cardTitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  <p className="mt-3.5 text-sm leading-relaxed text-zinc-700">
-                    {isChaotic ? unit.shortTaglineChaotic : unit.shortTaglineSerious}
-                  </p>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between border-t border-zinc-200 pt-3 text-xs font-extrabold text-zinc-900">
-                  <span>Xem Ban & Thành viên</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition group-hover:translate-x-1 group-hover:text-[#ff5722]"
-                    aria-hidden="true"
-                  />
-                </div>
-              </button>
-            ))}
+          {/* Hàng 2: 3 thẻ Trưởng Ban cỡ lớn bên dưới */}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {departmentUnits.map((unit) => renderUnitCard(unit, false))}
           </div>
         </section>
 

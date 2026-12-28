@@ -15,6 +15,9 @@ export interface PublicMemberProfile {
   roleTitle: string;
   shortRole: string;
   isLeaderOrHead?: boolean;
+  /** Đường dẫn ảnh tách nền PNG/WebP đặt trong web/public/images/members/ (VD: "/images/members/quanganh.png") */
+  photoSerious?: string | null;
+  photoChaotic?: string | null;
   avatarEmojiSerious: string;
   avatarEmojiChaotic: string;
   bioSerious: string;
@@ -34,9 +37,13 @@ export interface LeadershipUnit {
   unitName: string;
   accentBg: string;
   accentText: string;
+  haloColor: string;
   leaderName: string;
   leaderNickname: string;
   leaderRole: string;
+  /** Ảnh tách nền PNG/WebP đứng nổi trên thẻ dọc cỡ lớn */
+  leaderPhotoSerious?: string | null;
+  leaderPhotoChaotic?: string | null;
   leaderEmojiSerious: string;
   leaderEmojiChaotic: string;
   shortTaglineSerious: string;
@@ -115,9 +122,12 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     unitName: "Điều hành & Định hướng",
     accentBg: "bg-[#facc15]",
     accentText: "text-zinc-900",
+    haloColor: "bg-orange-400/35",
     leaderName: "Quang Anh",
     leaderNickname: "Lead",
     leaderRole: "Leader Rắn Band",
+    leaderPhotoSerious: null,
+    leaderPhotoChaotic: null,
     leaderEmojiSerious: "⚡",
     leaderEmojiChaotic: "🫡",
     shortTaglineSerious: "Người giữ nhịp kết nối các ban và định hướng hành trình dài hạn của nhóm.",
@@ -156,9 +166,12 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     unitName: "Ban Truyền thông",
     accentBg: "bg-orange-200",
     accentText: "text-orange-950",
+    haloColor: "bg-[#ff5722]/25",
     leaderName: "Trưởng Ban Truyền thông",
     leaderNickname: "Mẫu tạm",
     leaderRole: "Phụ trách nội dung & hình ảnh",
+    leaderPhotoSerious: null,
+    leaderPhotoChaotic: null,
     leaderEmojiSerious: "🎬",
     leaderEmojiChaotic: "😜",
     shortTaglineSerious: "Kể câu chuyện của Rắn Band bằng những khung hình gần gũi và vui nhộn.",
@@ -223,9 +236,12 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     unitName: "Ban Âm nhạc",
     accentBg: "bg-sky-200",
     accentText: "text-sky-950",
+    haloColor: "bg-sky-500/25",
     leaderName: "Trưởng Ban Âm nhạc",
     leaderNickname: "Mẫu tạm",
     leaderRole: "Phụ trách chuyên môn & phối bài",
+    leaderPhotoSerious: null,
+    leaderPhotoChaotic: null,
     leaderEmojiSerious: "🎸",
     leaderEmojiChaotic: "🥁",
     shortTaglineSerious: "Giữ linh hồn âm nhạc mộc mạc cho các bản Live Session của nhóm.",
@@ -304,9 +320,12 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     unitName: "Ban Hậu cần & Hoạt động",
     accentBg: "bg-emerald-200",
     accentText: "text-emerald-950",
+    haloColor: "bg-emerald-500/25",
     leaderName: "Trưởng Ban Hậu cần",
     leaderNickname: "Mẫu tạm",
     leaderRole: "Tổ chức lịch trình & trải nghiệm",
+    leaderPhotoSerious: null,
+    leaderPhotoChaotic: null,
     leaderEmojiSerious: "🧭",
     leaderEmojiChaotic: "🍜",
     shortTaglineSerious: "Hậu phương vững chắc cho mọi chuyến đi khám phá và dự án cộng đồng.",

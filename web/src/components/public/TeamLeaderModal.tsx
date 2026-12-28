@@ -114,7 +114,11 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                 </div>
 
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {unit.members.map((member) => (
+                  {unit.members.map((member) => {
+                    const memberPhoto = isChaotic
+                      ? member.photoChaotic || member.photoSerious
+                      : member.photoSerious || member.photoChaotic;
+                    return (
                     <button
                       key={member.id}
                       type="button"
@@ -123,12 +127,21 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <div
-                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-zinc-900 text-xl ${
+                          className={`flex h-12 w-12 shrink-0 items-end justify-center overflow-hidden rounded-xl border-2 border-zinc-900 text-xl ${
                             member.isLeaderOrHead ? "bg-[#facc15]" : "bg-zinc-100"
                           }`}
-                          aria-hidden="true"
                         >
-                          {isChaotic ? member.avatarEmojiChaotic : member.avatarEmojiSerious}
+                          {memberPhoto ? (
+                            <img
+                              src={memberPhoto}
+                              alt={member.name}
+                              className="h-full w-full object-contain object-bottom"
+                            />
+                          ) : (
+                            <span className="self-center" aria-hidden="true">
+                              {isChaotic ? member.avatarEmojiChaotic : member.avatarEmojiSerious}
+                            </span>
+                          )}
                         </div>
                         <div className="min-w-0">
                           <p className="font-display text-sm font-extrabold leading-snug text-zinc-900 group-hover:text-[#ff5722]">
@@ -147,7 +160,8 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                         aria-hidden="true"
                       />
                     </button>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -156,14 +170,29 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
             <div className="space-y-5 p-5 sm:p-6">
               <div className="flex flex-col gap-4 rounded-2xl border-2 border-zinc-900 bg-white p-5 sm:flex-row sm:items-center">
                 <div
-                  className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border-2 border-zinc-900 text-4xl shadow-[3px_3px_0px_#18181b] ${
-                    isChaotic ? "bg-violet-100" : "bg-[#facc15]"
+                  className={`flex h-28 w-28 shrink-0 items-end justify-center overflow-hidden rounded-2xl border-2 border-zinc-900 text-4xl shadow-[3px_3px_0px_#18181b] ${
+                    isChaotic ? "bg-violet-100" : unit.accentBg
                   }`}
-                  aria-hidden="true"
                 >
-                  {isChaotic
-                    ? selectedMember.avatarEmojiChaotic
-                    : selectedMember.avatarEmojiSerious}
+                  {(isChaotic
+                    ? selectedMember.photoChaotic || selectedMember.photoSerious
+                    : selectedMember.photoSerious || selectedMember.photoChaotic) ? (
+                    <img
+                      src={
+                        (isChaotic
+                          ? selectedMember.photoChaotic || selectedMember.photoSerious
+                          : selectedMember.photoSerious || selectedMember.photoChaotic)!
+                      }
+                      alt={selectedMember.name}
+                      className="h-full w-full object-contain object-bottom drop-shadow-[0_6px_8px_rgba(24,24,27,0.22)]"
+                    />
+                  ) : (
+                    <span className="self-center" aria-hidden="true">
+                      {isChaotic
+                        ? selectedMember.avatarEmojiChaotic
+                        : selectedMember.avatarEmojiSerious}
+                    </span>
+                  )}
                 </div>
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
