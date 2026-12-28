@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "../styles/theme-tokens.css";
+
+@theme inline {
+  --font-sans: "Be Vietnam Pro", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Be Vietnam Pro", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--brand-paper);
+  color: var(--brand-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Nền giấy kẻ chấm nhẹ cho Trang Công khai phong cách Poster Indie */
+.indie-paper-bg {
+  background-color: var(--brand-paper);
+  background-image: radial-gradient(rgba(24, 24, 27, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.indie-card {
+  background-color: var(--brand-surface);
+  border: var(--indie-border);
+  box-shadow: var(--indie-shadow);
+}
+
+.indie-card-sm {
+  background-color: var(--brand-surface);
+  border: var(--indie-border);
+  box-shadow: var(--indie-shadow-sm);
+}
+
+.indie-btn {
+  border: var(--indie-border);
+  box-shadow: var(--indie-shadow-sm);
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.indie-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px var(--brand-ink);
+}
+
+.indie-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--brand-ink);
+}
+
+/* Native HTML <dialog> backdrop */
+dialog.indie-dialog::backdrop {
+  background: rgba(24, 24, 27, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .indie-btn {
+    transition: none;
+  }
+}

@@ -19,7 +19,13 @@ RANBAND_MANAGER/
 │   ├── brand-assets.md              # Logo, bảng màu, font chữ, slogan, nhạc hiệu (chờ Lead cung cấp)
 │   ├── roadmap-and-charity.md       # Lộ trình phát triển & tầm nhìn Thiện nguyện (phát đồ ăn cổng bệnh viện)
 │   ├── tech-and-workflow.md         # Thiết bị quay, nhạc cụ, mô hình 2 máy (Cty + ROG G16) & quy trình Edit AI
-│   └── web-and-portal-vision.md     # Ý tưởng sơ bộ Website công khai (/) & Cổng quản lý theo Ban (/portal)
+│   ├── web-and-portal-vision.md     # Ý tưởng sơ bộ Website công khai (/) & Cổng quản lý theo Ban (/portal)
+│   └── web-design-plan.md           # Bản thiết kế chi tiết Web & Portal đã được Lead duyệt (MVP v1)
+│
+├── web/                             # [WEBSITE & PORTAL] Next.js 16 + Tailwind + Supabase (Deploy Vercel Free)
+│   ├── README.md                    # Hướng dẫn chạy cục bộ, nối Supabase và deploy Vercel
+│   ├── supabase/migrations/         # SQL schema 3NF + PostgreSQL RLS bảo vệ quyền sửa theo Ban
+│   └── src/                         # Trang công khai (/) + Cổng nội bộ (/portal) + cấu hình band-data.ts
 │
 ├── channels/                        # [QUẢN LÝ PAGE & KÊNH] Vận hành Fanpage FB & TikTok
 │   ├── page-management.md           # Setup Page, phân quyền, SOP đăng bài/tương tác, văn phong, bản quyền nhạc
@@ -59,7 +65,7 @@ RANBAND_MANAGER/
 | Bộ nhận diện (Logo, màu, font, slogan) | `context/brand-assets.md` | **Chờ Lead cung cấp** | Đặt file logo vào `assets/brand/` khi có |
 | Lộ trình phát triển & Tầm nhìn Thiện nguyện | `context/roadmap-and-charity.md` | **Đã ghi chi tiết** | Sẽ tinh chỉnh thêm khi nhóm vào guồng |
 | Thiết bị, máy tính & Quy trình Edit AI | `context/tech-and-workflow.md` | **Đã ghi chi tiết** | Đã ghi rõ mô hình 2 máy (máy công ty + laptop ROG Strix G16) & pipeline Edit AI |
-| Ý tưởng sơ bộ Web & Cổng nội bộ (`/portal`) | `context/web-and-portal-vision.md` | **Kế hoạch sơ bộ** | Next.js + Vercel Free + Supabase Free; phân quyền theo Ban, không hardcode mật khẩu |
+| Ý tưởng sơ bộ Web & Cổng nội bộ (`/portal`) | `context/web-and-portal-vision.md` | **Đã nâng lên Design Spec** | Xem bản thiết kế đã duyệt tại `context/web-design-plan.md` và mã nguồn tại `web/` |
 | Quản lý Fanpage & Kênh TikTok | `channels/page-management.md` | **Đã dựng SOP sơ bộ** | Chờ cập nhật link Page & Ban Truyền thông phụ trách |
 
 ---

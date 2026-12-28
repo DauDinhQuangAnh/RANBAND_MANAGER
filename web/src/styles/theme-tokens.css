@@ -1,0 +1,32 @@
+/* ============================================================================
+ * RANBAND DESIGN TOKENS
+ * Khi Lead Quang Anh cung cấp Logo & Bảng màu chính thức, chỉ cần cập nhật
+ * nhóm biến --brand-* bên dưới là toàn bộ Trang Công khai (/) tự đồng bộ màu!
+ * ============================================================================ */
+
+:root {
+  /* --- Trang Công khai (/): Phong cách Poster Indie / Zine vui nhộn --- */
+  --brand-paper: #fffdf7;
+  --brand-surface: #ffffff;
+  --brand-ink: #18181b;
+  --brand-muted: #52525b;
+
+  /* Màu thương hiệu tạm (thay theo Logo Rắn Band khi có) */
+  --brand-primary: #ff5722;       /* Cam cháy năng lượng */
+  --brand-primary-ink: #ffffff;
+  --brand-secondary: #16a34a;     /* Xanh lá "Rắn" trẻ trung */
+  --brand-accent: #facc15;        /* Vàng sticker nổi bật */
+  --brand-chaotic: #7c3aed;       /* Tím nhấn khi bật "Chế độ Bất ổn" */
+
+  --indie-border: 2px solid var(--brand-ink);
+  --indie-shadow: 4px 4px 0px var(--brand-ink);
+  --indie-shadow-sm: 2px 2px 0px var(--brand-ink);
+
+  /* --- Cổng Nội bộ (/portal): Workspace tối giản kiểu Notion / Linear --- */
+  --portal-bg: #f8fafc;
+  --portal-surface: #ffffff;
+  --portal-border: #e2e8f0;
+  --portal-ink: #0f172a;
+  --portal-muted: #64748b;
+  --portal-accent: #0f172a;
+}

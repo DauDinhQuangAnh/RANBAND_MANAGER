@@ -16,7 +16,7 @@ Repository trung tâm lưu trữ toàn bộ **ngữ cảnh, kế hoạch truyề
 - **Bộ nhận diện (Logo, màu, font):** [`context/brand-assets.md`](context/brand-assets.md) *(chờ cập nhật)*
 - **Lộ trình & Tầm nhìn Thiện nguyện:** [`context/roadmap-and-charity.md`](context/roadmap-and-charity.md)
 - **Thiết bị & Quy trình Edit AI (2 máy):** [`context/tech-and-workflow.md`](context/tech-and-workflow.md)
-- **Ý tưởng sơ bộ Web & Cổng Nội bộ (`/portal`):** [`context/web-and-portal-vision.md`](context/web-and-portal-vision.md)
+- **Ý tưởng & Bản Thiết kế Web + Cổng Nội bộ (`/portal`):** [`context/web-design-plan.md`](context/web-design-plan.md) | Mã nguồn: [`web/`](web/README.md)
 - **Quản lý Page & Chỉ số Kênh:** [`channels/page-management.md`](channels/page-management.md) | [`channels/analytics-log.md`](channels/analytics-log.md)
 - **Chiến lược & Kho ý tưởng Content:** [`content/strategy.md`](content/strategy.md) | [`content/ideas-backlog.md`](content/ideas-backlog.md)
 - **Khu vực Video Studio (Remotion / FFmpeg / DaVinci):** [`video-studio/README.md`](video-studio/README.md)

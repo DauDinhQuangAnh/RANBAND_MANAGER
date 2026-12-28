@@ -29,7 +29,7 @@
 4. `context/brand-assets.md` — Logo, màu sắc, font chữ, nhận diện thương hiệu (cập nhật khi Lead cung cấp).
 5. `context/roadmap-and-charity.md` — Lộ trình phát triển & tầm nhìn mảng thiện nguyện.
 6. `context/tech-and-workflow.md` — Cấu hình 2 máy (máy công ty + laptop ROG Strix G16), thiết bị quay và quy trình edit video với AI.
-7. `context/web-and-portal-vision.md` — Ý tưởng sơ bộ Website công khai (`/`) & Cổng quản lý nội bộ theo Ban (`/portal`).
+7. `context/web-and-portal-vision.md` & `context/web-design-plan.md` — Ý tưởng & Bản thiết kế Website công khai (`/`) + Cổng quản lý nội bộ theo Ban (`/portal`), mã nguồn tại `web/`.
 8. `channels/page-management.md` — Quy trình quản lý Fanpage Facebook & TikTok, tương tác và lưu ý bản quyền âm nhạc.
 
 ## 3. Nguyên tắc làm việc của AI Agent

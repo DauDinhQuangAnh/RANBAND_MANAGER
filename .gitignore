@@ -19,14 +19,17 @@ video-studio/renders/
 video-studio/cache/
 video-studio/exports/
 
-# Node.js / Remotion
+# Node.js / Remotion / Next.js
 node_modules/
 .remotion/
+.next/
+.vercel/
 out/
 dist/
 build/
 .cache/
 npm-debug.log*
+next-env.d.ts
 
 # Python / Whisper / Local AI models
 .venv/
