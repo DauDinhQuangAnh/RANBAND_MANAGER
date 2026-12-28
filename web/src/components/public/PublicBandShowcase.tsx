@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Compass,
+  Crown,
   Guitar,
   HeartHandshake,
   Lock,
@@ -69,7 +70,10 @@ export function PublicBandShowcase() {
 
           {/* Nhãn góc trên trái tối giản, đồng nhất 4 thẻ */}
           <div className="relative z-20 flex items-center justify-start p-3.5">
-            <span className="rounded-lg border-2 border-zinc-900 bg-white px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-zinc-900 shadow-[2px_2px_0px_#18181b]">
+            <span className="inline-flex items-center gap-1 rounded-lg border-2 border-zinc-900 bg-white px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-zinc-900 shadow-[2px_2px_0px_#18181b]">
+              {unit.id === "leader" ? (
+                <Crown className="h-3.5 w-3.5 text-[#ff5722]" aria-hidden="true" />
+              ) : null}
               {cornerLabel}
             </span>
           </div>
