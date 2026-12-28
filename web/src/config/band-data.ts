@@ -411,17 +411,17 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
       {
         id: "an-phong-phuc",
         name: "Phong Phúc",
-        roleTitle: "Vocal • Ban Âm nhạc • Kiêm Ban Hậu cần",
-        shortRole: "Vocal • Kiêm Hậu cần",
+        roleTitle: "Vocal • Ban Âm nhạc • Trưởng Ban Hậu cần",
+        shortRole: "Vocal • Trưởng Ban Hậu cần",
         photoSerious: "/images/members/phong-phuc.webp",
         photoChaotic: "/images/members/phong-phuc.webp",
         avatarEmojiSerious: "🎤",
         avatarEmojiChaotic: "✨",
         bioSerious:
-          "Đảm nhận Vocal trong Ban Âm nhạc kiêm hỗ trợ Ban Hậu cần — góp sức cả trên sân khấu tập nhạc lẫn khâu chuẩn bị phía sau.",
+          "Đảm nhận Vocal trong Ban Âm nhạc đồng thời là Trưởng Ban Hậu cần — góp sức cả trên sân khấu tập nhạc lẫn khâu tổ chức phía sau.",
         bioChaotic:
-          "Vừa góp giọng trong Ban Âm nhạc vừa sát cánh cùng đội Hậu cần ở các buổi đi kèo.",
-        vibeTags: ["Vocal", "Âm nhạc", "Hậu cần"],
+          "Vừa góp giọng trong Ban Âm nhạc vừa cầm trịch đội Hậu cần ở mọi buổi đi kèo.",
+        vibeTags: ["Vocal", "Trưởng Ban Hậu cần", "Âm nhạc"],
       },
       {
         id: "an-nguyen-dong",
@@ -472,11 +472,11 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     accentBg: "bg-emerald-300",
     accentText: "text-emerald-950",
     haloColor: "bg-emerald-500/25",
-    leaderName: "Lê Phước Lộc",
+    leaderName: "Phong Phúc",
     leaderNickname: "Trưởng Ban",
     leaderRole: "Trưởng Ban Hậu cần",
-    leaderPhotoSerious: null,
-    leaderPhotoChaotic: null,
+    leaderPhotoSerious: "/images/members/phong-phuc.webp",
+    leaderPhotoChaotic: "/images/members/phong-phuc.webp",
     leaderEmojiSerious: "🧭",
     leaderEmojiChaotic: "🍜",
     shortTaglineSerious: "Hậu phương vững chắc cho mọi chuyến đi khám phá và dự án cộng đồng.",
@@ -485,18 +485,33 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
       "Ban Hậu cần lo khâu chuẩn bị cho từng buổi ghi hình, tìm kiếm những điểm dừng chân thú vị tại Đồng Nai và cùng cả nhóm ươm mầm các hoạt động thiện nguyện.",
     members: [
       {
+        id: "hc-phong-phuc",
+        name: "Phong Phúc",
+        roleTitle: "Trưởng Ban Hậu cần • Vocal (Ban Âm nhạc)",
+        shortRole: "Trưởng Ban • Vocal",
+        isLeaderOrHead: true,
+        photoSerious: "/images/members/phong-phuc.webp",
+        photoChaotic: "/images/members/phong-phuc.webp",
+        avatarEmojiSerious: "🧭",
+        avatarEmojiChaotic: "✨",
+        bioSerious:
+          "Đảm nhận vai trò Trưởng Ban Hậu cần kiêm Vocal Ban Âm nhạc — giữ nhịp chuẩn bị chu đáo để mọi buổi ghi hình, sinh hoạt và chuyến đi của Rắn Band diễn ra trọn vẹn.",
+        bioChaotic:
+          "Đầu tàu hậu phương vững chắc của cả nhóm kiêm giọng ca Ban Âm nhạc — có mặt là mọi kèo đều gọn gàng từ A tới Z.",
+        vibeTags: ["Trưởng Ban", "Hậu cần", "Vocal"],
+      },
+      {
         id: "hc-phuoc-loc",
         name: "Lê Phước Lộc",
-        roleTitle: "Trưởng Ban Hậu cần",
-        shortRole: "Trưởng Ban Hậu cần",
-        isLeaderOrHead: true,
+        roleTitle: "Thành viên Ban Hậu cần",
+        shortRole: "Thành viên Ban Hậu cần",
         avatarEmojiSerious: "🧭",
         avatarEmojiChaotic: "🍜",
         bioSerious:
-          "Đảm nhận vai trò Trưởng Ban Hậu cần — giữ nhịp chuẩn bị chu đáo để mọi buổi ghi hình, sinh hoạt và chuyến đi của Rắn Band diễn ra trọn vẹn.",
+          "Thành viên Ban Hậu cần — đồng hành chuẩn bị chu đáo cho các buổi ghi hình, sinh hoạt và hoạt động cộng đồng của Rắn Band.",
         bioChaotic:
-          "Đầu tàu hậu phương vững chắc của cả nhóm — có mặt là mọi kèo đều gọn gàng từ A tới Z.",
-        vibeTags: ["Trưởng Ban", "Hậu cần"],
+          "Hậu phương cực nhiệt của cả nhóm trong mọi kèo tụ tập và khám phá tại Đồng Nai.",
+        vibeTags: ["Hậu cần"],
       },
       {
         id: "hc-dinh-hai",
@@ -553,21 +568,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         bioChaotic:
           "Vừa cầm Guitar dẫn dắt Ban Âm nhạc vừa xung phong lo Hậu cần cực nhiệt cho anh em.",
         vibeTags: ["Hậu cần", "Guitar"],
-      },
-      {
-        id: "hc-phong-phuc",
-        name: "Phong Phúc",
-        roleTitle: "Ban Hậu cần • Vocal (Ban Âm nhạc)",
-        shortRole: "Hậu cần • Vocal",
-        photoSerious: "/images/members/phong-phuc.webp",
-        photoChaotic: "/images/members/phong-phuc.webp",
-        avatarEmojiSerious: "🎤",
-        avatarEmojiChaotic: "✨",
-        bioSerious:
-          "Thành viên Ban Hậu cần kiêm Vocal Ban Âm nhạc — đồng hành cùng nhóm từ khâu chuẩn bị đến khi hoàn thiện sản phẩm.",
-        bioChaotic:
-          "Sát cánh cùng cả đội Hậu cần lẫn góp giọng trong Ban Âm nhạc ở mọi buổi hoạt động.",
-        vibeTags: ["Hậu cần", "Vocal"],
       },
     ],
   },

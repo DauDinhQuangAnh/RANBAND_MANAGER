@@ -18,11 +18,11 @@
 | 7 | **Tuấn Kiệt** *(chờ cập nhật họ đầy đủ)* | `[Chờ cập nhật]` | **Guitar** | **Ban Âm nhạc** + **Ban Hậu cần** | Kiêm nhiệm 2 Ban |
 | 8 | **Thiên** *(chờ cập nhật họ tên đầy đủ)* | `[Chờ cập nhật]` | **Organ** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
 | 9 | **Hồ Chí Dũng** | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
-| 10 | **Phong Phúc** *(chờ cập nhật họ đầy đủ nếu có)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** + **Ban Hậu cần** | Kiêm nhiệm 2 Ban • Đã có ảnh tách nền (`phong-phuc.webp`) |
+| 10 | **Phong Phúc** *(chờ cập nhật họ đầy đủ nếu có)* | `[Chờ cập nhật]` | **Trưởng Ban Hậu cần • Vocal** | **Ban Hậu cần** + **Ban Âm nhạc** | Đã chốt Trưởng Ban Hậu cần • Kiêm Vocal • Đã có ảnh tách nền (`phong-phuc.webp`) |
 | 11 | **Nguyễn Đông** *(chờ cập nhật tên đầy đủ nếu có)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
 | 12 | **Nguyên** *(chờ cập nhật họ tên đầy đủ)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
 | 13 | **Tiêu Tân** *(chờ cập nhật tên đầy đủ nếu có)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
-| 14 | **Lê Phước Lộc** | `[Chờ cập nhật]` | **Trưởng Ban Hậu cần** | **Ban Hậu cần** | Đã chốt Trưởng Ban Hậu cần |
+| 14 | **Lê Phước Lộc** | `[Chờ cập nhật]` | Thành viên Ban Hậu cần | **Ban Hậu cần** | Thành viên Ban Hậu cần |
 
 ---
 
@@ -31,8 +31,8 @@
 | Tên Ban | Slug `/portal` | Sĩ số | Trưởng ban | Thành viên | Nhiệm vụ chính |
 | :--- | :--- | :-: | :--- | :--- | :--- |
 | **Ban Truyền thông** | `truyen-thong` | 4 | **Đậu Thị Thanh Mai** | **Đậu Thị Thanh Mai**, Đậu Đình Hải *(Cajon • kiêm Hậu cần)*, Vũ Thiện Tâm *(kiêm Hậu cần)*, Phạm Yến Trinh *(Designer)* *(+ Lead Quang Anh hỗ trợ)* | Kịch bản, thiết kế hình ảnh, quay DJI Pocket 4, dựng hậu kỳ AI (Remotion/DaVinci), quản lý Fanpage & TikTok |
-| **Ban Âm nhạc** | `am-nhac` | 9 | **Phan Lê Thế Sơn** | **Phan Lê Thế Sơn** *(Guitar • kiêm Hậu cần)*, Tuấn Kiệt *(Guitar • kiêm Hậu cần)*, Đậu Đình Hải *(Cajon • kiêm Truyền thông & Hậu cần)*, Thiên *(Organ)*, Hồ Chí Dũng *(Vocal)*, Phong Phúc *(Vocal • kiêm Hậu cần)*, Nguyễn Đông *(Vocal)*, Nguyên *(Vocal)*, Tiêu Tân *(Vocal)* | Chọn bài, tập luyện Guitar / Cajon / Organ / Vocal, chuẩn bị Live Session |
-| **Ban Hậu cần** | `hau-can` | 6 | **Lê Phước Lộc** | **Lê Phước Lộc**, Đậu Đình Hải *(Cajon • kiêm Truyền thông)*, Tuấn Kiệt *(Guitar • kiêm Âm nhạc)*, Vũ Thiện Tâm *(kiêm Truyền thông)*, Phan Lê Thế Sơn *(Guitar • Trưởng Ban Âm nhạc)*, Phong Phúc *(Vocal • kiêm Âm nhạc)* | Địa điểm review Đồng Nai, quản lý nhạc cụ/thiết bị, hậu cần buổi quay & chuẩn bị dài hạn cho mảng Thiện nguyện |
+| **Ban Âm nhạc** | `am-nhac` | 9 | **Phan Lê Thế Sơn** | **Phan Lê Thế Sơn** *(Guitar • kiêm Hậu cần)*, Tuấn Kiệt *(Guitar • kiêm Hậu cần)*, Đậu Đình Hải *(Cajon • kiêm Truyền thông & Hậu cần)*, Thiên *(Organ)*, Hồ Chí Dũng *(Vocal)*, Phong Phúc *(Vocal • Trưởng Ban Hậu cần)*, Nguyễn Đông *(Vocal)*, Nguyên *(Vocal)*, Tiêu Tân *(Vocal)* | Chọn bài, tập luyện Guitar / Cajon / Organ / Vocal, chuẩn bị Live Session |
+| **Ban Hậu cần** | `hau-can` | 6 | **Phong Phúc** | **Phong Phúc** *(Vocal • kiêm Âm nhạc)*, Lê Phước Lộc, Đậu Đình Hải *(Cajon • kiêm Truyền thông)*, Tuấn Kiệt *(Guitar • kiêm Âm nhạc)*, Vũ Thiện Tâm *(kiêm Truyền thông)*, Phan Lê Thế Sơn *(Guitar • Trưởng Ban Âm nhạc)* | Địa điểm review Đồng Nai, quản lý nhạc cụ/thiết bị, hậu cần buổi quay & chuẩn bị dài hạn cho mảng Thiện nguyện |
 
 ---
 
@@ -43,4 +43,4 @@
 - **Organ (1):** Thiên.
 - **Vocal (5):** Hồ Chí Dũng, Phong Phúc, Nguyễn Đông, Nguyên, Tiêu Tân.
 - **Ekip quay & truyền thông:** Lead Quang Anh + Đậu Thị Thanh Mai *(Trưởng Ban)*, Đậu Đình Hải, Vũ Thiện Tâm, Phạm Yến Trinh *(Designer)*.
-- **Lực lượng Hậu cần (6 thành viên):** Lê Phước Lộc *(Trưởng Ban)* làm nòng cốt cùng 5 thành viên kiêm nhiệm từ Ban Truyền thông & Ban Âm nhạc.
+- **Lực lượng Hậu cần (6 thành viên):** **Phong Phúc** *(Trưởng Ban)* cùng Lê Phước Lộc và 4 thành viên kiêm nhiệm từ Ban Truyền thông & Ban Âm nhạc.
