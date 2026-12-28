@@ -329,8 +329,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     leaderName: "Phan Lê Thế Sơn",
     leaderNickname: "Trưởng Ban",
     leaderRole: "Trưởng Ban Âm nhạc",
-    leaderPhotoSerious: null,
-    leaderPhotoChaotic: null,
+    leaderPhotoSerious: "/images/members/phan-le-the-son.webp",
+    leaderPhotoChaotic: "/images/members/phan-le-the-son.webp",
     leaderEmojiSerious: "🎸",
     leaderEmojiChaotic: "🥁",
     shortTaglineSerious: "Giữ linh hồn âm nhạc mộc mạc cho các bản Live Session của nhóm.",
@@ -344,6 +344,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         roleTitle: "Trưởng Ban Âm nhạc • Guitar • Kiêm Ban Hậu cần",
         shortRole: "Trưởng Ban • Guitar",
         isLeaderOrHead: true,
+        photoSerious: "/images/members/phan-le-the-son.webp",
+        photoChaotic: "/images/members/phan-le-the-son.webp",
         avatarEmojiSerious: "🎸",
         avatarEmojiChaotic: "🤣",
         bioSerious:
@@ -540,6 +542,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Phan Lê Thế Sơn",
         roleTitle: "Ban Hậu cần • Trưởng Ban Âm nhạc (Guitar)",
         shortRole: "Hậu cần • Guitar",
+        photoSerious: "/images/members/phan-le-the-son.webp",
+        photoChaotic: "/images/members/phan-le-the-son.webp",
         avatarEmojiSerious: "🎸",
         avatarEmojiChaotic: "🤣",
         bioSerious:

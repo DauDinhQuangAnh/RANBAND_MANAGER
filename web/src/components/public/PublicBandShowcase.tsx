@@ -88,7 +88,7 @@ export function PublicBandShowcase() {
               <img
                 src={cutoutSrc}
                 alt={unit.leaderName}
-                className="h-[275px] w-auto object-contain object-bottom drop-shadow-[0_14px_18px_rgba(24,24,27,0.34)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[295px]"
+                className="max-h-[275px] max-w-full w-auto object-contain object-bottom drop-shadow-[0_14px_18px_rgba(24,24,27,0.34)] transition-transform duration-300 group-hover:scale-[1.04] sm:max-h-[295px]"
               />
             ) : (
               <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-5xl shadow-[5px_5px_0px_#18181b] transition-transform duration-300 group-hover:-translate-y-1">
