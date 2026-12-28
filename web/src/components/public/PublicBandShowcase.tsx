@@ -5,7 +5,11 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  Award,
+  Briefcase,
   Compass,
+  Crown,
+  GraduationCap,
   Guitar,
   HeartHandshake,
   Lock,
@@ -44,6 +48,124 @@ export function PublicBandShowcase() {
   function openSuggestion(category: "review_place" | "song_request") {
     setModalCategory(category);
     setModalOpen(true);
+  }
+
+  function renderLeaderSpotlightCard(unit: LeadershipUnit) {
+    const cutoutSrc = isChaotic
+      ? unit.leaderPhotoChaotic || unit.leaderPhotoSerious
+      : unit.leaderPhotoSerious || unit.leaderPhotoChaotic;
+
+    return (
+      <button
+        key={unit.id}
+        type="button"
+        onClick={() => setSelectedUnit(unit)}
+        className={`indie-btn group grid w-full grid-cols-1 overflow-hidden rounded-3xl text-left transition-colors md:grid-cols-12 ${
+          isChaotic ? "bg-violet-50/95" : "bg-white"
+        }`}
+      >
+        {/* Cột trái: Khung chân dung lớn cho ảnh tách nền của Leader */}
+        <div
+          className={`relative flex min-h-[300px] flex-col justify-between overflow-hidden border-b-2 border-zinc-900 md:col-span-5 md:min-h-[360px] md:border-b-0 md:border-r-2 ${unit.accentBg}`}
+        >
+          <div
+            className="pointer-events-none absolute inset-0 opacity-20"
+            style={{
+              backgroundImage: "radial-gradient(#18181b 1.3px, transparent 1.3px)",
+              backgroundSize: "14px 14px",
+            }}
+          />
+          <div
+            className={`pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full ${unit.haloColor}`}
+          />
+          <div className="pointer-events-none absolute left-1/2 top-1/2 h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dashed border-zinc-900/25" />
+
+          <div className="relative z-10 flex items-center justify-between gap-2 p-4">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border-2 border-zinc-900 bg-zinc-900 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#facc15] shadow-[2px_2px_0px_#ff5722]">
+              <Crown className="h-3.5 w-3.5" aria-hidden="true" />
+              {unit.badge}
+            </span>
+            {unit.leaderCurrentJob ? (
+              <span className="inline-flex items-center gap-1 rounded-full border-2 border-zinc-900 bg-white px-2.5 py-0.5 text-xs font-extrabold text-zinc-900">
+                <Briefcase className="h-3 w-3 text-[#ff5722]" aria-hidden="true" />
+                {unit.leaderCurrentJob}
+              </span>
+            ) : null}
+          </div>
+
+          <div className="relative z-10 flex flex-1 items-end justify-center px-5">
+            {cutoutSrc ? (
+              <img
+                src={cutoutSrc}
+                alt={unit.leaderName}
+                className="max-h-full w-auto object-contain object-bottom drop-shadow-[0_14px_16px_rgba(24,24,27,0.3)] transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            ) : (
+              <div className="mb-7 flex flex-col items-center justify-center text-center">
+                <div className="flex h-32 w-32 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-6xl shadow-[5px_5px_0px_#18181b] transition-transform duration-300 group-hover:-translate-y-1">
+                  <span aria-hidden="true">
+                    {isChaotic ? unit.leaderEmojiChaotic : unit.leaderEmojiSerious}
+                  </span>
+                </div>
+                <span className="mt-3.5 rounded-full border border-dashed border-zinc-900/60 bg-white/85 px-3 py-1 text-[11px] font-bold text-zinc-800">
+                  Khung chân dung tách nền Leader
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Cột phải: Thông tin hoành tráng của Leader (IT + Dấu ấn UIT) */}
+        <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-7">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-md border border-zinc-900 bg-orange-100 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-orange-950">
+                {unit.cardTitle}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-md border border-zinc-900/20 bg-zinc-100 px-2.5 py-0.5 text-[11px] font-bold text-zinc-700">
+                <GraduationCap className="h-3.5 w-3.5 text-zinc-800" aria-hidden="true" />
+                ĐH CNTT – ĐHQG-HCM (UIT)
+              </span>
+            </div>
+
+            <div>
+              <h3 className="font-display text-2xl font-extrabold tracking-tight text-zinc-900 group-hover:text-[#ff5722] sm:text-3xl">
+                {unit.leaderName}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-700 sm:text-base">
+                {isChaotic ? unit.shortTaglineChaotic : unit.shortTaglineSerious}
+              </p>
+            </div>
+
+            {unit.leaderHighlights && unit.leaderHighlights.length > 0 ? (
+              <div className="space-y-2 pt-1">
+                <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-zinc-500">
+                  <Award className="h-3.5 w-3.5 text-[#ff5722]" aria-hidden="true" />
+                  Dấu ấn hoạt động nổi bật (2021 – 2024)
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {unit.leaderHighlights.map((hl) => (
+                    <span
+                      key={hl}
+                      className="rounded-xl border-2 border-zinc-900 bg-[#fffdf7] px-3 py-1.5 text-xs font-extrabold text-zinc-900 shadow-[2px_2px_0px_#18181b]"
+                    >
+                      {hl}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          <div className="mt-6 flex items-center justify-between border-t-2 border-zinc-900/10 pt-4 text-sm font-extrabold text-zinc-900">
+            <span>Xem hồ sơ chi tiết & 4 dấu mốc UIT</span>
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border-2 border-zinc-900 bg-[#facc15] transition group-hover:translate-x-1 group-hover:bg-[#ff5722] group-hover:text-white">
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </div>
+        </div>
+      </button>
+    );
   }
 
   function renderUnitCard(unit: LeadershipUnit, isFeaturedLeader: boolean) {
@@ -347,10 +469,10 @@ export function PublicBandShowcase() {
             </p>
           </div>
 
-          {/* Hàng 1: Leader đứng 1 hàng riêng chính giữa */}
+          {/* Hàng 1: Leader đứng 1 hàng riêng chính giữa — Spotlight Card hoành tráng */}
           {leaderUnit ? (
-            <div className="mx-auto max-w-sm">
-              {renderUnitCard(leaderUnit, true)}
+            <div className="mx-auto max-w-4xl">
+              {renderLeaderSpotlightCard(leaderUnit)}
             </div>
           ) : null}
 

@@ -11,8 +11,9 @@
 | :--- | :--- |
 | **Tên nhóm** | **Rắn Band** (phiên bản hiện tại: **ver4**) |
 | **Ý nghĩa `ver4`** | Đã trải qua **4 đợt tuyển thành viên** kể từ khi thành lập |
-| **Trưởng nhóm (Lead)** | **Đậu Đình Quang Anh** |
+| **Trưởng nhóm (Lead)** | **Đậu Đình Quang Anh** (Công việc hiện tại: **IT**) |
 | **Liên hệ chính thức** | SĐT: `0976 814 910` • Email: `ddqa2208@gmail.com` |
+| **Kinh nghiệm hoạt động (UIT)** | Trường Đại học Công nghệ Thông tin – ĐHQG-HCM (UIT): Ban Chủ nhiệm CLB Lớp trưởng UIT (2022–2023), Thành viên CLB CSAC – Computer Science Art Club (2021–2024), Ủy viên BCH Đoàn khoa Hệ thống Thông tin UIT (2021–2023), Thành viên Đội Công tác Xã hội UIT (2023–2024) |
 | **Quy mô hiện tại** | **12 thành viên** *(chi tiết từng người & các ban xem tại `context/roster-and-teams.md`)* |
 | **Khu vực hoạt động** | **Đồng Nai** |
 | **Tính chất nhóm** | Ban nhạc nghiệp dư (amateur band) định hướng phát triển truyền thông đa mảng |

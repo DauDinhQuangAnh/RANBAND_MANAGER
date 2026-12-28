@@ -8,12 +8,23 @@
  * - Bấm vào thẻ -> Giới thiệu Ban + danh sách sơ bộ thành viên -> Bấm từng người -> Chi tiết.
  */
 
+export interface MemberExperienceItem {
+  period: string;
+  role: string;
+  organization: string;
+  institution: string;
+  categoryTag: string;
+  accentClass: string;
+}
+
 export interface PublicMemberProfile {
   id: string;
   name: string;
   nickname: string;
   roleTitle: string;
   shortRole: string;
+  currentJob?: string;
+  educationLabel?: string;
   isLeaderOrHead?: boolean;
   /** Đường dẫn ảnh tách nền PNG/WebP đặt trong web/public/images/members/ (VD: "/images/members/quanganh.png") */
   photoSerious?: string | null;
@@ -24,6 +35,13 @@ export interface PublicMemberProfile {
   bioChaotic: string;
   signatureLine: string;
   vibeTags: string[];
+  experiences?: MemberExperienceItem[];
+  contact?: {
+    phoneDisplay: string;
+    phoneHref: string;
+    email: string;
+    emailHref: string;
+  };
   stats: {
     energy: number; // 1 - 10
     comedy: number; // 1 - 10
@@ -41,6 +59,8 @@ export interface LeadershipUnit {
   leaderName: string;
   leaderNickname: string;
   leaderRole: string;
+  leaderCurrentJob?: string;
+  leaderHighlights?: string[];
   /** Ảnh tách nền PNG/WebP đứng nổi trên thẻ dọc cỡ lớn */
   leaderPhotoSerious?: string | null;
   leaderPhotoChaotic?: string | null;
@@ -134,12 +154,20 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     leaderName: "Đậu Đình Quang Anh",
     leaderNickname: "Lead",
     leaderRole: "Leader Rắn Band",
+    leaderCurrentJob: "IT",
+    leaderHighlights: [
+      "Ban Chủ nhiệm CLB Lớp trưởng UIT",
+      "CLB CSAC (Computer Science Art Club)",
+      "BCH Đoàn khoa HTTT • Đội CTXH UIT",
+    ],
     leaderPhotoSerious: null,
     leaderPhotoChaotic: null,
     leaderEmojiSerious: "⚡",
     leaderEmojiChaotic: "🫡",
-    shortTaglineSerious: "Người giữ nhịp kết nối các ban và định hướng hành trình dài hạn của nhóm.",
-    shortTaglineChaotic: "Người chuyên mở kèo, nhắc lịch và thỉnh thoảng bị cả nhóm trêu nhiều nhất.",
+    shortTaglineSerious:
+      "Dân IT mang máu nghệ thuật và phong trào sinh viên UIT — người giữ nhịp kết nối các ban và dẫn dắt hành trình dài hơi của Rắn Band.",
+    shortTaglineChaotic:
+      "Ban ngày làm IT cực nghiêm túc, tối về mở kèo tụ tập, nhắc lịch anh em và bị cả band trêu nhiều nhất.",
     unitDescription:
       "Phụ trách kết nối giữa các ban, giữ lửa tinh thần chung và định hình màu sắc cho từng dự án âm nhạc, khám phá địa phương cũng như các hoạt động cộng đồng của Rắn Band.",
     unitHighlights: [
@@ -152,18 +180,60 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         id: "quang-anh",
         name: "Đậu Đình Quang Anh",
         nickname: "Lead",
-        roleTitle: "Leader — Điều hành chung",
-        shortRole: "Trưởng nhóm",
+        roleTitle: "Leader Rắn Band — Điều hành & Định hướng",
+        shortRole: "Leader",
+        currentJob: "IT (Công nghệ Thông tin)",
+        educationLabel: "Trường Đại học Công nghệ Thông tin – ĐHQG-HCM (UIT)",
         isLeaderOrHead: true,
         avatarEmojiSerious: "⚡",
         avatarEmojiChaotic: "🫡",
         bioSerious:
-          "Người đứng mũi chịu sào cho các ý tưởng lớn của Rắn Band, luôn muốn giữ cho nhóm vừa vui vẻ gần gũi vừa làm mọi sản phẩm thật chỉn chu.",
+          "Hiện đang làm việc trong lĩnh vực IT, trưởng thành từ môi trường phong trào sinh viên, nghệ thuật và công tác xã hội tại Trường Đại học Công nghệ Thông tin – ĐHQG-HCM (UIT). Đứng vai trò Leader Rắn Band với mong muốn xây dựng một tập thể vui vẻ, gắn kết, chơi nhạc tử tế và tạo ra giá trị tích cực cho cộng đồng.",
         bioChaotic:
-          "Suốt ngày hô hào 'tập trung đi mọi người ơi' nhưng gặp kèo ăn ngon Đồng Nai là gật đầu nhanh nhất.",
-        signatureLine: "Làm chơi nhưng phải làm tới nơi tới chốn!",
-        vibeTags: ["Điều hành", "Kết nối", "Ý tưởng"],
-        stats: { energy: 9, comedy: 8 },
+          "Ban ngày gõ code IT nghiêm nghị, cuối tuần hóa thân thành tổng đạo diễn mọi kèo vui ở Đồng Nai — miệng luôn nhắc 'tập trung vào bài nha mấy đứa' nhưng ai rủ ăn ngon là gật đầu đầu tiên.",
+        signatureLine: "Làm chơi nhưng phải làm tới nơi tới chốn — vui hết mình và sống có chất!",
+        vibeTags: ["Leader", "IT", "UIT", "Nghệ thuật", "Cộng đồng"],
+        experiences: [
+          {
+            period: "2022 – 2023",
+            role: "Ban Chủ nhiệm CLB Lớp trưởng UIT",
+            organization: "CLB Lớp trưởng UIT",
+            institution: "Trường Đại học Công nghệ Thông tin – ĐHQG-HCM (UIT)",
+            categoryTag: "Điều hành & Lãnh đạo",
+            accentClass: "bg-[#facc15] text-zinc-900",
+          },
+          {
+            period: "2021 – 2024",
+            role: "Thành viên CLB CSAC (Computer Science Art Club)",
+            organization: "Computer Science Art Club (CSAC)",
+            institution: "Trường Đại học Công nghệ Thông tin – ĐHQG-HCM (UIT)",
+            categoryTag: "Nghệ thuật & Âm nhạc",
+            accentClass: "bg-orange-200 text-orange-950",
+          },
+          {
+            period: "2021 – 2023",
+            role: "Ủy viên Ban Chấp hành Đoàn khoa Hệ thống Thông tin",
+            organization: "Đoàn khoa Hệ thống Thông tin UIT",
+            institution: "Trường Đại học Công nghệ Thông tin – ĐHQG-HCM (UIT)",
+            categoryTag: "Đoàn – Hội & Tổ chức",
+            accentClass: "bg-sky-200 text-sky-950",
+          },
+          {
+            period: "2023 – 2024",
+            role: "Thành viên Đội Công tác Xã hội UIT",
+            organization: "Đội Công tác Xã hội UIT",
+            institution: "Trường Đại học Công nghệ Thông tin – ĐHQG-HCM (UIT)",
+            categoryTag: "Thiện nguyện & Cộng đồng",
+            accentClass: "bg-emerald-200 text-emerald-950",
+          },
+        ],
+        contact: {
+          phoneDisplay: "0976 814 910",
+          phoneHref: "tel:0976814910",
+          email: "ddqa2208@gmail.com",
+          emailHref: "mailto:ddqa2208@gmail.com",
+        },
+        stats: { energy: 10, comedy: 9 },
       },
     ],
   },
