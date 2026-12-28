@@ -261,7 +261,9 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                 </p>
 
                 <blockquote className="rounded-xl border-l-4 border-zinc-900 bg-[#fffdf7] px-4 py-2.5 text-sm font-semibold italic text-zinc-800">
-                  “{selectedMember.signatureLine}”
+                  “{isChaotic && selectedMember.signatureLineChaotic
+                    ? selectedMember.signatureLineChaotic
+                    : selectedMember.signatureLine}”
                 </blockquote>
 
                 <div className="flex flex-wrap gap-1.5 pt-1">

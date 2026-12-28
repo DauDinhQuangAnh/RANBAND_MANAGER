@@ -34,6 +34,7 @@ export interface PublicMemberProfile {
   bioSerious: string;
   bioChaotic: string;
   signatureLine: string;
+  signatureLineChaotic?: string;
   vibeTags: string[];
   experiences?: MemberExperienceItem[];
   contact?: {
@@ -148,9 +149,9 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     badge: "Leader",
     cardTitle: "Trưởng nhóm Rắn Band",
     unitName: "Điều hành & Định hướng",
-    accentBg: "bg-[#facc15]",
+    accentBg: "bg-[#ff7a29]",
     accentText: "text-zinc-900",
-    haloColor: "bg-orange-400/35",
+    haloColor: "bg-amber-200/45",
     leaderName: "Đậu Đình Quang Anh",
     leaderNickname: "Lead",
     leaderRole: "Leader Rắn Band",
@@ -165,10 +166,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     leaderPhotoChaotic: "/images/members/quang-anh.webp",
     leaderEmojiSerious: "⚡",
     leaderEmojiChaotic: "🫡",
-    shortTaglineSerious:
-      "Làm Data Analysis, mang máu nghệ thuật UIT và giữ nhịp chung cho Rắn Band.",
-    shortTaglineChaotic:
-      "Ban ngày soi số liệu Data Analysis, cuối tuần mở kèo và bị cả band trêu nhiều nhất.",
+    shortTaglineSerious: "Music save my life, wanna try ?.",
+    shortTaglineChaotic: "Chủ yếu là nhậu lai rai :).",
     unitDescription:
       "Phụ trách kết nối giữa các ban, giữ lửa tinh thần chung và định hình màu sắc cho từng dự án âm nhạc, khám phá địa phương cũng như các hoạt động cộng đồng của Rắn Band.",
     unitHighlights: [
@@ -194,7 +193,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
           "Hiện đang làm việc trong lĩnh vực IT (Data Analysis), trưởng thành từ môi trường phong trào sinh viên, nghệ thuật và công tác xã hội tại Trường Đại học Công nghệ Thông tin – ĐHQG-HCM (UIT). Đứng vai trò Leader Rắn Band với mong muốn xây dựng một tập thể vui vẻ, gắn kết, chơi nhạc tử tế và tạo ra giá trị tích cực cho cộng đồng.",
         bioChaotic:
           "Ban ngày phân tích dữ liệu (Data Analysis) nghiêm nghị, cuối tuần hóa thân thành tổng đạo diễn mọi kèo vui ở Đồng Nai — miệng luôn nhắc 'tập trung vào bài nha mấy đứa' nhưng ai rủ ăn ngon là gật đầu đầu tiên.",
-        signatureLine: "Làm chơi nhưng phải làm tới nơi tới chốn — vui hết mình và sống có chất!",
+        signatureLine: "Music save my life, wanna try ?.",
+        signatureLineChaotic: "Chủ yếu là nhậu lai rai :).",
         vibeTags: ["Leader", "Data Analysis", "UIT", "Nghệ thuật", "Cộng đồng"],
         experiences: [
           {
@@ -253,9 +253,9 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     badge: "Trưởng Ban",
     cardTitle: "Ban Truyền thông",
     unitName: "Ban Truyền thông",
-    accentBg: "bg-orange-200",
-    accentText: "text-orange-950",
-    haloColor: "bg-[#ff5722]/25",
+    accentBg: "bg-rose-200",
+    accentText: "text-rose-950",
+    haloColor: "bg-rose-400/25",
     leaderName: "Trưởng Ban Truyền thông",
     leaderNickname: "Mẫu tạm",
     leaderRole: "Phụ trách nội dung & hình ảnh",
