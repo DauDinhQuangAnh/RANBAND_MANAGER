@@ -291,6 +291,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Vũ Thiện Tâm",
         roleTitle: "Thành viên Ban Truyền thông • Kiêm Ban Hậu cần",
         shortRole: "Truyền thông • Kiêm Hậu cần",
+        photoSerious: "/images/members/vu-thien-tam.webp",
+        photoChaotic: "/images/members/vu-thien-tam.webp",
         avatarEmojiSerious: "✨",
         avatarEmojiChaotic: "🔥",
         bioSerious:
@@ -521,6 +523,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Vũ Thiện Tâm",
         roleTitle: "Thành viên Ban Hậu cần • Kiêm Ban Truyền thông",
         shortRole: "Hậu cần • Kiêm Truyền thông",
+        photoSerious: "/images/members/vu-thien-tam.webp",
+        photoChaotic: "/images/members/vu-thien-tam.webp",
         avatarEmojiSerious: "✨",
         avatarEmojiChaotic: "🔥",
         bioSerious:

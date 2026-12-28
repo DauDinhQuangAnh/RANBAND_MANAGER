@@ -12,7 +12,7 @@
 | 1 | **Đậu Đình Quang Anh** | `quanganh` | **Leader** / IT (Data Analysis) — Điều hành & Kỹ thuật | Toàn quyền Lead + hỗ trợ các Ban | BCN CLB Lớp trưởng UIT (2022–2023), CSAC (2021–2024), UV BCH Đoàn khoa HTTT UIT (2021–2023), Đội CTXH UIT (2023–2024), Đội hình Chuyến Xe Công nghệ Mùa Hè Xanh UIT (2023) • `0976 814 910` • `ddqa2208@gmail.com` • Đã có ảnh tách nền |
 | 2 | **Đậu Thị Thanh Mai** | `[Chờ cập nhật]` | **Trưởng Ban Truyền thông** | **Ban Truyền thông** | Đã chốt Trưởng Ban Truyền thông |
 | 3 | **Đậu Đình Hải** | `[Chờ cập nhật]` | **Cajon** + Truyền thông & Hậu cần | **Ban Truyền thông** + **Ban Hậu cần** + **Ban Âm nhạc (Cajon)** | Kiêm nhiệm đa năng 3 mảng |
-| 4 | **Vũ Thiện Tâm** | `[Chờ cập nhật]` | Truyền thông & Hậu cần | **Ban Truyền thông** + **Ban Hậu cần** | Kiêm nhiệm 2 Ban |
+| 4 | **Vũ Thiện Tâm** | `[Chờ cập nhật]` | Truyền thông & Hậu cần | **Ban Truyền thông** + **Ban Hậu cần** | Kiêm nhiệm 2 Ban • Đã có ảnh tách nền (`vu-thien-tam.webp`) |
 | 5 | **Phạm Yến Trinh** | `[Chờ cập nhật]` | **Designer** (Ban Truyền thông) | **Ban Truyền thông** | Designer của team • Đã có ảnh tách nền (`pham-yen-trinh.webp`) |
 | 6 | **Phan Lê Thế Sơn** | `[Chờ cập nhật]` | **Trưởng Ban Âm nhạc • Guitar** | **Ban Âm nhạc** + **Ban Hậu cần** | Đã chốt Trưởng Ban Âm nhạc • Kiêm Hậu cần |
 | 7 | **Tuấn Kiệt** *(chờ cập nhật họ đầy đủ)* | `[Chờ cập nhật]` | **Guitar** | **Ban Âm nhạc** + **Ban Hậu cần** | Kiêm nhiệm 2 Ban |
