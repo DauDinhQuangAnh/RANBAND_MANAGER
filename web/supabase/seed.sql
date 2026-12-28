@@ -1,8 +1,10 @@
 -- ============================================================================
--- RANBAND_MANAGER — Sample Teams & Starter Project Seed (Draft / Placeholder)
+-- RANBAND_MANAGER — Sample Teams & Starter Projects Seed (3 Ban mẫu tạm thời)
 -- Chạy sau khi đã chạy 001_init_schema_and_rls.sql.
--- Lưu ý: Đây là các Ban mẫu minh họa (sẽ đổi tên đúng theo cơ cấu Ban thực tế
--- khi Lead Quang Anh cung cấp).
+-- Có sẵn Project cho cả 3 Ban để test phân quyền:
+--   * Thành viên Ban Truyền thông: sửa Project Truyền thông; chỉ xem & comment Project Âm nhạc/Hậu cần.
+--   * Thành viên Ban Âm nhạc: sửa Project Âm nhạc; chỉ xem & comment Project Truyền thông/Hậu cần.
+--   * Lead Quang Anh: toàn quyền trên cả 3 Ban.
 -- ============================================================================
 
 INSERT INTO public.teams (slug, name, description, badge_color)
@@ -27,8 +29,7 @@ VALUES
   )
 ON CONFLICT (slug) DO NOTHING;
 
--- Tạo sẵn Project mẫu minh họa theo đúng ví dụ của Lead Quang Anh:
--- "Project Truyền thông Giới thiệu Band" (thuộc Ban Truyền thông)
+-- 1) Project Ban Truyền thông (đúng ví dụ của Lead Quang Anh)
 WITH media_team AS (
   SELECT id FROM public.teams WHERE slug = 'truyen-thong' LIMIT 1
 ),
@@ -39,7 +40,7 @@ inserted_project AS (
     'Project Truyền thông Giới thiệu Band (ver4)',
     'Chuỗi nội dung ra mắt Rắn Band ver4 (12 thành viên ở Đồng Nai): lập kênh TikTok mới, quay clip TR-01 giới thiệu 12 người và đồng bộ nhận diện Fanpage.',
     'in_progress',
-    now() + interval '10 days'
+    now() + interval '5 days'
   FROM media_team
   WHERE NOT EXISTS (
     SELECT 1 FROM public.projects WHERE title = 'Project Truyền thông Giới thiệu Band (ver4)'
@@ -51,10 +52,10 @@ SELECT id, task_title, due_at, is_done, sort_order
 FROM inserted_project
 CROSS JOIN (
   VALUES
-    ('Chốt logo & bảng màu thương hiệu (cập nhật vào assets/brand/)', now() + interval '3 days', false, 1),
-    ('Lập kênh TikTok mới cho Rắn Band (tách biệt kênh cá nhân Lead)', now() + interval '4 days', false, 2),
-    ('Quay clip TR-01 giới thiệu 12 thành viên ver4 bằng DJI Pocket 4', now() + interval '7 days', false, 3),
-    ('Dựng hậu kỳ + Animation thẻ tên Remotion trên ROG Strix G16', now() + interval '9 days', false, 4)
+    ('Chốt logo & bảng màu thương hiệu (cập nhật vào assets/brand/)', now() + interval '2 days', false, 1),
+    ('Lập kênh TikTok mới cho Rắn Band (tách biệt kênh cá nhân Lead)', now() + interval '3 days', false, 2),
+    ('Quay clip TR-01 giới thiệu 12 thành viên ver4 bằng DJI Pocket 4', now() + interval '4 days', false, 3),
+    ('Dựng hậu kỳ + Animation thẻ tên Remotion trên ROG Strix G16', now() + interval '5 days', false, 4)
 ) AS t(task_title, due_at, is_done, sort_order);
 
 WITH intro_project AS (
@@ -81,3 +82,58 @@ CROSS JOIN (
 WHERE NOT EXISTS (
   SELECT 1 FROM public.project_docs pd WHERE pd.project_id = intro_project.id AND pd.title = d.doc_title
 );
+
+-- 2) Project Ban Âm nhạc
+WITH music_team AS (
+  SELECT id FROM public.teams WHERE slug = 'am-nhac' LIMIT 1
+),
+inserted_music AS (
+  INSERT INTO public.projects (team_id, title, summary, status, deadline)
+  SELECT
+    id,
+    'Live Session #01 — Bản Mashup Ra Mắt ver4',
+    'Chọn bài hát tủ cả 12 thành viên cùng hòa giọng, chốt tông Guitar/Organ/Cajon và test thu âm sạch bằng DJI Mic Mini 3.',
+    'planned',
+    now() + interval '12 days'
+  FROM music_team
+  WHERE NOT EXISTS (
+    SELECT 1 FROM public.projects WHERE title = 'Live Session #01 — Bản Mashup Ra Mắt ver4'
+  )
+  RETURNING id
+)
+INSERT INTO public.project_tasks (project_id, title, due_at, is_done, sort_order)
+SELECT id, task_title, due_at, is_done, sort_order
+FROM inserted_music
+CROSS JOIN (
+  VALUES
+    ('Bình chọn 2 bài hát mộc dễ nghe và chia đoạn cho các vocal', now() + interval '4 days', false, 1),
+    ('Chốt hợp âm Guitar + phần đệm Organ & nhịp Cajon', now() + interval '7 days', false, 2),
+    ('Test thu thử 15 giây với DJI Mic Mini 3 để cân bằng tiếng đàn và giọng', now() + interval '10 days', false, 3)
+) AS t(task_title, due_at, is_done, sort_order);
+
+-- 3) Project Ban Hậu cần & Sự kiện
+WITH ops_team AS (
+  SELECT id FROM public.teams WHERE slug = 'hau-can' LIMIT 1
+),
+inserted_ops AS (
+  INSERT INTO public.projects (team_id, title, summary, status, deadline)
+  SELECT
+    id,
+    'Khảo sát Địa điểm Review Đồng Nai — Tập 1 (RV-01)',
+    'Lên danh sách 3 quán ăn vặt / cà phê sân vườn ở Đồng Nai phù hợp nhóm 12 người, xin phép quay DJI Pocket 4 gọn gàng.',
+    'in_progress',
+    now() + interval '6 days'
+  FROM ops_team
+  WHERE NOT EXISTS (
+    SELECT 1 FROM public.projects WHERE title = 'Khảo sát Địa điểm Review Đồng Nai — Tập 1 (RV-01)'
+  )
+  RETURNING id
+)
+INSERT INTO public.project_tasks (project_id, title, due_at, is_done, sort_order)
+SELECT id, task_title, due_at, is_done, sort_order
+FROM inserted_ops
+CROSS JOIN (
+  VALUES
+    ('Đề xuất 3 địa điểm ăn uống / cà phê chill tại Đồng Nai để cả nhóm vote', now() + interval '3 days', false, 1),
+    ('Kiểm tra checklist pin DJI Pocket 4, thẻ nhớ và bông lọc gió Mic Mini 3', now() + interval '5 days', false, 2)
+) AS t(task_title, due_at, is_done, sort_order);

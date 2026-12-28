@@ -1,48 +1,41 @@
 # Danh sách Thành viên & Cơ cấu Các Ban — Rắn Band (ver4)
 
-> **Trạng thái:** `[Chờ Lead Quang Anh cung cấp chi tiết]`  
-> **Quy mô đã xác nhận:** **12 thành viên** (Lead: **Quang Anh**).  
-> **Lưu ý cho AI Agent:** Không tự bịa tên thành viên hay phân ban. Khi Lead gửi danh sách, cập nhật ngay vào các bảng dưới đây để AI tự động phân vai hợp lý khi viết kịch bản và shot list.
+> **Trạng thái:** **MẪU TẠM THỜI (12 vị trí)** theo yêu cầu Lead Quang Anh ngày `2026-12-28` để triển khai và chạy thử Web + Cổng Nội bộ (`/portal`).  
+> **Lưu ý:** Số lượng, tên thật, biệt danh và cơ cấu các Ban chính thức sẽ được Lead chốt lại và cập nhật đè vào bảng này sau.
 
 ---
 
-## 1. Danh sách 12 thành viên
+## 1. Danh sách 12 thành viên (Mẫu tạm thời ver4)
 
-| STT | Họ tên / Biệt danh | Vai trò chính (Vocal / Nhạc cụ) | Thuộc Ban | Tính cách / Điểm mạnh lên hình | Ghi chú |
+| STT | Tên hiển thị | Username Portal | Vai trò / Nhạc cụ (tạm) | Thuộc Ban (tạm) | Ghi chú |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Quang Anh** | Lead / `[Chờ cập nhật]` | Điều hành / `[Chờ cập nhật]` | Cầm trịch, định hướng, vận hành AI & kỹ thuật | Lead nhóm |
-| 2 | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | |
-| 3 | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | |
-| 4 | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | |
-| 5 | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | |
-| 6 | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | |
-| 7 | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | |
-| 8 | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | |
-| 9 | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | |
-| 10 | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | |
-| 11 | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | |
-| 12 | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | |
+| 1 | **Quang Anh** | `quanganh` | **Lead** / Điều hành & Kỹ thuật AI | Toàn quyền Lead + Ban Truyền thông | Thành viên chính thức |
+| 2 | Thành viên 02 *(Mẫu)* | `tt_bien_tap` | Vocal phụ / Kịch bản & Content Trend | Ban Truyền thông | Sửa Project Truyền thông |
+| 3 | Thành viên 03 *(Mẫu)* | `tt_quay_dung` | Quay DJI Pocket 4 & Thu Mic Mini 3 | Ban Truyền thông | Sửa Project Truyền thông |
+| 4 | Thành viên 04 *(Mẫu)* | `tt_truc_page` | Trực Fanpage Facebook & TikTok | Ban Truyền thông | Sửa Project Truyền thông |
+| 5 | Thành viên 05 *(Mẫu)* | `an_guitar_1` | Guitar chính (Lead/Acoustic) | Ban Âm nhạc | Sửa Project Âm nhạc |
+| 6 | Thành viên 06 *(Mẫu)* | `an_guitar_2` | Guitar đệm / Hát bè | Ban Âm nhạc | Sửa Project Âm nhạc |
+| 7 | Thành viên 07 *(Mẫu)* | `an_cajon` | Cajon / Giữ nhịp | Ban Âm nhạc | Sửa Project Âm nhạc |
+| 8 | Thành viên 08 *(Mẫu)* | `an_organ` | Organ / Hòa âm | Ban Âm nhạc | Sửa Project Âm nhạc |
+| 9 | Thành viên 09 *(Mẫu)* | `an_vocal_1` | Vocal chính | Ban Âm nhạc | Sửa Project Âm nhạc |
+| 10 | Thành viên 10 *(Mẫu)* | `an_vocal_2` | Vocal / Dẫn chuyện Review Đồng Nai | Ban Âm nhạc + Ban Truyền thông | Kiêm nhiệm 2 Ban |
+| 11 | Thành viên 11 *(Mẫu)* | `hc_dia_diem` | Khảo sát địa điểm Review Đồng Nai | Ban Hậu cần & Sự kiện | Sửa Project Hậu cần |
+| 12 | Thành viên 12 *(Mẫu)* | `hc_thiet_bi` | Nhạc cụ, Thiết bị & Tầm nhìn Thiện nguyện | Ban Hậu cần & Sự kiện | Sửa Project Hậu cần |
 
 ---
 
-## 2. Cơ cấu các Ban trong nhóm
+## 2. Cơ cấu 3 Ban mẫu tạm thời
 
-*(Lead Quang Anh đã xác nhận nhóm có chia các ban — bảng dưới đây sẽ được điền chuẩn theo cơ cấu thực tế khi Lead gửi).*
-
-| Tên Ban | Trưởng ban / Phụ trách | Thành viên | Nhiệm vụ chính |
+| Tên Ban | Slug `/portal` | Thành viên (tạm) | Nhiệm vụ chính |
 | :--- | :--- | :--- | :--- |
-| `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` | `[Chờ cập nhật]` |
+| **Ban Truyền thông** | `truyen-thong` | Quang Anh, #02, #03, #04, #10 | Kịch bản, quay DJI Pocket 4, dựng hậu kỳ AI (Remotion/DaVinci), quản lý Fanpage & TikTok |
+| **Ban Âm nhạc** | `am-nhac` | #05, #06, #07, #08, #09, #10 | Chọn bài, tập luyện Guitar / Cajon / Organ / Vocal, chuẩn bị Live Session |
+| **Ban Hậu cần & Sự kiện** | `hau-can` | #11, #12 | Địa điểm review Đồng Nai, quản lý nhạc cụ/thiết bị, chuẩn bị dài hạn cho mảng Thiện nguyện |
 
 ---
 
 ## 3. Phân bổ Nhạc cụ & Vị trí biểu diễn
 
-- **Nhạc cụ đã có đủ:** Guitar, Cajon, Organ.
-- **Vocal (Nam / Nữ):** `[Chờ cập nhật số lượng và chất giọng từng bạn]`
-- **Ekip hỗ trợ quay/hậu cần (khi ghi hình):** `[Chờ cập nhật ai hay cầm DJI Pocket 4, ai cầm mic, ai lo đạo cụ]`
-
----
-
-## 4. Gợi ý thông tin cần điền thêm để AI viết kịch bản "dính" nhất
-
-Khi cập nhật danh sách 12 bạn, nếu có thêm 1 dòng ngắn về **"tính cách hài đặc trưng"** (ví dụ: bạn nào hay nói mặn/chặt chém, bạn nào ngây ngô hay bị trêu, bạn nào biểu cảm khuôn mặt tốt, bạn nào ngại ống kính chỉ thích đứng sau máy) thì AI sẽ chia thoại & tình huống hài cực kỳ tự nhiên, không bị gượng!
+- **Nhạc cụ đã có đủ:** Guitar (#05, #06), Cajon (#07), Organ (#08).
+- **Vocal:** #02, #09, #10 *(sẽ điều chỉnh theo đội hình thật khi Lead chốt)*.
+- **Ekip quay & truyền thông:** Quang Anh (#01), #03 (DJI Pocket 4 + Mic Mini 3), #04 (Trực Page).

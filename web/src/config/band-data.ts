@@ -2,8 +2,10 @@
  * ============================================================================
  * DỮ LIỆU CÔNG KHAI RẮN BAND (ver4) — CHỈ CẦN SỬA FILE NÀY KHI CÓ DỮ LIỆU THẬT!
  * ============================================================================
+ * Hiện đang sử dụng Danh sách mẫu tạm thời 12 thành viên (khớp với context/roster-and-teams.md)
+ * để triển khai chạy thử. Khi Lead chốt danh sách thật & Logo, cập nhật tại đây.
+ *
  * Lưu ý tuân thủ AGENTS.md:
- * - Các mục chưa có thông tin thật đều đánh dấu rõ [Chờ cập nhật] / placeholder.
  * - Tuyệt đối KHÔNG gắn link hay gộp kênh TikTok cá nhân 6k follow (Mark Rober / HTX Studio).
  */
 
@@ -13,15 +15,15 @@ export interface BandMemberCard {
   name: string;
   nickname: string;
   role: string;
-  teamTag: string;
+  teamTag: "Ban Truyền thông" | "Ban Âm nhạc" | "Ban Hậu cần & Sự kiện" | "Điều hành";
   instrumentTag: "Vocal" | "Guitar" | "Cajon" | "Organ" | "Đa năng";
   seriousQuote: string;
   chaoticQuote: string;
   seriousEmoji: string;
   chaoticEmoji: string;
   stats: {
-    comedy: number;     // 1 - 10
-    punctuality: number; // 1 - 10
+    comedy: number;
+    punctuality: number;
   };
   isPlaceholder: boolean;
 }
@@ -56,7 +58,7 @@ export const BAND_META = {
   version: "ver4",
   location: "Đồng Nai",
   memberCount: 12,
-  logoPath: null as string | null, // Đặt "/brand/logo-main.png" khi copy logo vào web/public/brand/
+  logoPath: null as string | null,
   heroSerious: {
     badge: "BAN NHẠC NGHIỆP DƯ • ĐỒNG NAI",
     headline: "12 anh em chơi nhạc thật, sống thật tại Đồng Nai.",
@@ -72,12 +74,12 @@ export const BAND_META = {
   channels: {
     facebook: {
       label: "Fanpage Rắn Band",
-      status: "Mới tạo — Chờ cập nhật link",
+      status: "Mới tạo — Chờ gắn link",
       url: null as string | null,
     },
     tiktok: {
       label: "TikTok Rắn Band",
-      status: "Kênh riêng sắp ra mắt",
+      status: "Kênh mới sắp ra mắt",
       url: null as string | null,
     },
   },
@@ -90,7 +92,7 @@ export const BAND_MEMBERS: BandMemberCard[] = [
     slotNumber: 1,
     name: "Quang Anh",
     nickname: "Lead ver4",
-    role: "Lead / Điều hành & Kỹ thuật AI",
+    role: "Lead • Điều hành & Kỹ thuật AI",
     teamTag: "Điều hành",
     instrumentTag: "Đa năng",
     seriousQuote: "Giữ nhịp cả band, định hướng truyền thông và dựng hậu kỳ cùng AI.",
@@ -103,42 +105,87 @@ export const BAND_MEMBERS: BandMemberCard[] = [
   {
     id: "member-02",
     slotNumber: 2,
-    name: "Thành viên #02",
-    nickname: "[Chờ cập nhật]",
-    role: "Vocal / [Chờ cập nhật Ban]",
-    teamTag: "Chờ phân Ban",
+    name: "Thành viên 02 (Mẫu)",
+    nickname: "Biên tập Trend",
+    role: "Vocal phụ • Kịch bản & Content",
+    teamTag: "Ban Truyền thông",
     instrumentTag: "Vocal",
-    seriousQuote: "Hồ sơ chi tiết đang chờ Lead cập nhật từ danh sách ver4.",
-    chaoticQuote: "Chưa lộ danh tính nhưng chắc chắn nằm trong đội quân phá đảo buổi tập.",
-    seriousEmoji: "🎤",
+    seriousQuote: "Lên ý tưởng bắt trend, chia thoại tự nhiên cho cả 12 anh em.",
+    chaoticQuote: "Chuyên gia nghĩ ra kịch bản lầy rồi bắt cả band diễn trước ống kính.",
+    seriousEmoji: "📝",
     chaoticEmoji: "😜",
-    stats: { comedy: 9, punctuality: 7 },
+    stats: { comedy: 10, punctuality: 7 },
     isPlaceholder: true,
   },
   {
     id: "member-03",
     slotNumber: 3,
-    name: "Thành viên #03",
-    nickname: "[Chờ cập nhật]",
-    role: "Guitar / [Chờ cập nhật Ban]",
-    teamTag: "Chờ phân Ban",
+    name: "Thành viên 03 (Mẫu)",
+    nickname: "Tay máy Pocket 4",
+    role: "Quay DJI Pocket 4 & Thu Mic Mini 3",
+    teamTag: "Ban Truyền thông",
+    instrumentTag: "Đa năng",
+    seriousQuote: "Bắt trọn mọi góc máy đẹp từ buổi tập Live Session đến quán xá Đồng Nai.",
+    chaoticQuote: "Cầm DJI Pocket 4 đi đâu là soi cận mặt lúc đồng đội đang ăn nhiều nhất.",
+    seriousEmoji: "🎥",
+    chaoticEmoji: "🕵️",
+    stats: { comedy: 9, punctuality: 8 },
+    isPlaceholder: true,
+  },
+  {
+    id: "member-04",
+    slotNumber: 4,
+    name: "Thành viên 04 (Mẫu)",
+    nickname: "Admin Trực Page",
+    role: "Quản trị Fanpage & TikTok Rắn Band",
+    teamTag: "Ban Truyền thông",
+    instrumentTag: "Đa năng",
+    seriousQuote: "Giữ tương tác Fanpage ấm áp, trả lời comment và lên lịch đăng bài đều đặn.",
+    chaoticQuote: "Comment dạo mặn hơn cả muối, luôn hú 11 người còn lại vào seeding 30 phút đầu.",
+    seriousEmoji: "📱",
+    chaoticEmoji: "💬",
+    stats: { comedy: 9, punctuality: 9 },
+    isPlaceholder: true,
+  },
+  {
+    id: "member-05",
+    slotNumber: 5,
+    name: "Thành viên 05 (Mẫu)",
+    nickname: "Guitar Chính",
+    role: "Guitar Acoustic / Lead",
+    teamTag: "Ban Âm nhạc",
     instrumentTag: "Guitar",
-    seriousQuote: "Phụ trách giai điệu Guitar mộc mạc cho các số Live Session.",
-    chaoticQuote: "Chỉnh dây đàn mất 20 phút, đánh nhầm hợp âm cười 30 phút.",
+    seriousQuote: "Giữ hồn giai điệu mộc mạc cho những bản Live Session chất lượng.",
+    chaoticQuote: "Chỉnh dây đàn hết 20 phút, đánh nhầm hợp âm cả nhóm cười thêm 30 phút.",
     seriousEmoji: "🎸",
     chaoticEmoji: "🤣",
     stats: { comedy: 8, punctuality: 7 },
     isPlaceholder: true,
   },
   {
-    id: "member-04",
-    slotNumber: 4,
-    name: "Thành viên #04",
-    nickname: "[Chờ cập nhật]",
-    role: "Cajon / [Chờ cập nhật Ban]",
-    teamTag: "Chờ phân Ban",
+    id: "member-06",
+    slotNumber: 6,
+    name: "Thành viên 06 (Mẫu)",
+    nickname: "Guitar Đệm",
+    role: "Guitar Rhythm • Hát bè",
+    teamTag: "Ban Âm nhạc",
+    instrumentTag: "Guitar",
+    seriousQuote: "Tạo nền hợp âm dày dặn và hòa bè ăn ý cho phần điệp khúc.",
+    chaoticQuote: "Hay quên capo ở nhà nên cả band phải tự đổi tông tại chỗ.",
+    seriousEmoji: "🎶",
+    chaoticEmoji: "😅",
+    stats: { comedy: 8, punctuality: 6 },
+    isPlaceholder: true,
+  },
+  {
+    id: "member-07",
+    slotNumber: 7,
+    name: "Thành viên 07 (Mẫu)",
+    nickname: "Trống Cajon",
+    role: "Cajon • Giữ nhịp toàn band",
+    teamTag: "Ban Âm nhạc",
     instrumentTag: "Cajon",
-    seriousQuote: "Giữ nhịp chắc tay cho cả ban nhạc khi lên sóng Live Session.",
+    seriousQuote: "Giữ nhịp chắc tay để cả ban nhạc bùng nổ đúng điểm rơi.",
     chaoticQuote: "Gõ 1 phát 'BÙM' là cả band tự động chuyển từ tấu hài sang diễn sâu.",
     seriousEmoji: "🥁",
     chaoticEmoji: "💥",
@@ -146,39 +193,80 @@ export const BAND_MEMBERS: BandMemberCard[] = [
     isPlaceholder: true,
   },
   {
-    id: "member-05",
-    slotNumber: 5,
-    name: "Thành viên #05",
-    nickname: "[Chờ cập nhật]",
-    role: "Organ / [Chờ cập nhật Ban]",
-    teamTag: "Chờ phân Ban",
+    id: "member-08",
+    slotNumber: 8,
+    name: "Thành viên 08 (Mẫu)",
+    nickname: "Phím Organ",
+    role: "Organ • Hòa âm & Phối khí",
+    teamTag: "Ban Âm nhạc",
     instrumentTag: "Organ",
-    seriousQuote: "Tạo lớp hòa âm mềm mượt và làm nền cảm xúc cho bản phối.",
-    chaoticQuote: "Chuyên gia bẻ nhạc ballad sang nhạc xập xình trêu vocal.",
+    seriousQuote: "Lấp đầy không gian âm thanh mượt mà cho các bản ballad và mashup.",
+    chaoticQuote: "Chuyên gia cố tình bẻ nhạc ballad sang điệu xập xình trêu vocal.",
     seriousEmoji: "🎹",
     chaoticEmoji: "😈",
     stats: { comedy: 9, punctuality: 8 },
     isPlaceholder: true,
   },
-  ...Array.from({ length: 7 }, (_, idx): BandMemberCard => {
-    const num = idx + 6;
-    const padded = String(num).padStart(2, "0");
-    return {
-      id: `member-${padded}`,
-      slotNumber: num,
-      name: `Thành viên #${padded}`,
-      nickname: "[Chờ cập nhật]",
-      role: "[Chờ cập nhật vai trò & Ban]",
-      teamTag: "Chờ phân Ban",
-      instrumentTag: num % 2 === 0 ? "Vocal" : "Đa năng",
-      seriousQuote: "Mảnh ghép chính thức trong đại gia đình 12 người của Rắn Band ver4.",
-      chaoticQuote: "Bí ẩn tới phút chót — đón chờ màn bóc phốt trong clip giới thiệu TR-01!",
-      seriousEmoji: "🎵",
-      chaoticEmoji: "🐍",
-      stats: { comedy: 9, punctuality: 7 },
-      isPlaceholder: true,
-    };
-  }),
+  {
+    id: "member-09",
+    slotNumber: 9,
+    name: "Thành viên 09 (Mẫu)",
+    nickname: "Vocal Chính",
+    role: "Giọng ca chính Live Session",
+    teamTag: "Ban Âm nhạc",
+    instrumentTag: "Vocal",
+    seriousQuote: "Truyền tải cảm xúc chân thật qua từng câu hát mộc của Rắn Band.",
+    chaoticQuote: "Đang hát cực deep nhưng nhìn mặt 11 đứa bên dưới là không nhịn được cười.",
+    seriousEmoji: "🎤",
+    chaoticEmoji: "🤭",
+    stats: { comedy: 8, punctuality: 8 },
+    isPlaceholder: true,
+  },
+  {
+    id: "member-10",
+    slotNumber: 10,
+    name: "Thành viên 10 (Mẫu)",
+    nickname: "Vocal & Host Review",
+    role: "Vocal • Dẫn chuyện Review Đồng Nai",
+    teamTag: "Ban Âm nhạc",
+    instrumentTag: "Vocal",
+    seriousQuote: "Kết nối âm nhạc với khán giả và dẫn dắt series Review địa điểm Đồng Nai.",
+    chaoticQuote: "Đi review quán nào cũng khen ngon trước rồi mới nhớ chưa bật DJI Mic Mini 3.",
+    seriousEmoji: "🎙️",
+    chaoticEmoji: "🧋",
+    stats: { comedy: 10, punctuality: 7 },
+    isPlaceholder: true,
+  },
+  {
+    id: "member-11",
+    slotNumber: 11,
+    name: "Thành viên 11 (Mẫu)",
+    nickname: "Thổ địa Đồng Nai",
+    role: "Khảo sát địa điểm & Lịch đi chơi",
+    teamTag: "Ban Hậu cần & Sự kiện",
+    instrumentTag: "Đa năng",
+    seriousQuote: "Tìm kiếm những quán xá, không gian thú vị tại Đồng Nai phù hợp cho nhóm đông.",
+    chaoticQuote: "Thuộc bản đồ ăn vặt Đồng Nai còn rành hơn thuộc lời bài hát đang tập.",
+    seriousEmoji: "🗺️",
+    chaoticEmoji: "🍜",
+    stats: { comedy: 9, punctuality: 8 },
+    isPlaceholder: true,
+  },
+  {
+    id: "member-12",
+    slotNumber: 12,
+    name: "Thành viên 12 (Mẫu)",
+    nickname: "Hậu cần & Thiện nguyện",
+    role: "Nhạc cụ, Thiết bị & Tầm nhìn Thiện nguyện",
+    teamTag: "Ban Hậu cần & Sự kiện",
+    instrumentTag: "Đa năng",
+    seriousQuote: "Chăm lo dây đàn, pin sạc trước buổi quay và ươm mầm kế hoạch thiện nguyện dài hạn.",
+    chaoticQuote: "Tạp hóa di động của Rắn Band — từ dây jack, capo tới khăn giấy đều có sẵn.",
+    seriousEmoji: "🎒",
+    chaoticEmoji: "🐍",
+    stats: { comedy: 8, punctuality: 10 },
+    isPlaceholder: true,
+  },
 ];
 
 export const LIVE_SESSIONS: LiveSessionItem[] = [
