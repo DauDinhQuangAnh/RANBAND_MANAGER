@@ -1,0 +1,54 @@
+# ==========================================
+# RANBAND_MANAGER - .gitignore
+# Tránh commit file video nặng, cache và môi trường cục bộ
+# ==========================================
+
+# Raw footage, video renders & heavy media files
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.mxf
+*.wav
+*.flac
+*.aiff
+*.drp
+*.dra/
+video-studio/raw/
+video-studio/renders/
+video-studio/cache/
+video-studio/exports/
+
+# Node.js / Remotion
+node_modules/
+.remotion/
+out/
+dist/
+build/
+.cache/
+npm-debug.log*
+
+# Python / Whisper / Local AI models
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pt
+*.bin
+*.onnx
+models/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.tmp
+*.log
+
+# Secrets / Environment variables
+.env
+.env.local
+.env.*.local
