@@ -57,7 +57,7 @@ export async function submitSuggestionAction(
 
     return {
       ok: true,
-      message: "Đã nhận kèo! Cả 12 đứa Rắn Band sẽ đọc trong Cổng nội bộ ngay.",
+      message: "Đã nhận kèo! Cảm ơn bạn đã gửi gợi ý cho Rắn Band nhé.",
     };
   } catch {
     return { ok: false, message: "Có lỗi kết nối tạm thời, bạn thử gửi lại giúp tụi mình nhé." };

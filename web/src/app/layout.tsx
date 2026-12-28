@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Rắn Band (ver4) — Ban nhạc 12 thành viên tại Đồng Nai",
+  title: "Rắn Band — Âm nhạc & Khám phá Đồng Nai",
   description:
-    "Ngôi nhà chung của Rắn Band ver4 tại Đồng Nai: Live Session mộc mạc, Review ăn chơi Đồng Nai, Content vui vẻ hài hước và tầm nhìn Thiện nguyện.",
+    "Trang chính thức của Rắn Band tại Đồng Nai: Live Session mộc mạc, khám phá địa điểm vui chơi và hành trình lan tỏa năng lượng tích cực.",
 };
 
 export default function RootLayout({

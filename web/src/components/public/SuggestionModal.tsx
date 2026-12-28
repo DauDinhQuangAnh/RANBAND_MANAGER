@@ -52,7 +52,7 @@ export function SuggestionModal({
         <div className="flex items-center gap-2">
           <Sparkles className="h-5 w-5" aria-hidden="true" />
           <h2 id="suggestion-modal-title" className="font-display text-lg font-extrabold">
-            Gửi kèo cho Rắn Band ver4
+            Gửi kèo cho Rắn Band
           </h2>
         </div>
         <button
@@ -67,7 +67,7 @@ export function SuggestionModal({
 
       <form ref={formRef} action={formAction} className="space-y-4 p-5">
         <p className="text-sm text-zinc-700">
-          Chỉ tụi mình quán ăn/cà phê chill ở <strong>Đồng Nai</strong> để 12 đứa đi thẩm, hoặc
+          Chỉ tụi mình quán ăn/cà phê chill ở <strong>Đồng Nai</strong> để đi trải nghiệm, hoặc
           yêu cầu bài hát cho số <strong>Live Session</strong> sắp tới nhé!
         </p>
 
