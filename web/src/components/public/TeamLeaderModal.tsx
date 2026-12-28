@@ -11,7 +11,6 @@ import {
   GraduationCap,
   Mail,
   Phone,
-  Sparkles,
   Users,
   X,
 } from "lucide-react";
@@ -117,17 +116,6 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                 <p className="mt-1.5 text-sm leading-relaxed text-zinc-800">
                   {unit.unitDescription}
                 </p>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {unit.unitHighlights.map((item) => (
-                    <li
-                      key={item}
-                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-900/20 bg-[#fffdf7] px-2.5 py-1 text-xs font-semibold text-zinc-800"
-                    >
-                      <Sparkles className="h-3 w-3 text-[#ff5722]" aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
               </div>
 
               <div className="space-y-2.5">

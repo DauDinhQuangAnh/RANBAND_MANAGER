@@ -66,7 +66,6 @@ export interface LeadershipUnit {
   shortTaglineSerious: string;
   shortTaglineChaotic: string;
   unitDescription: string;
-  unitHighlights: string[];
   members: PublicMemberProfile[];
 }
 
@@ -166,11 +165,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     shortTaglineChaotic: "Chủ yếu là nhậu lai rai :).",
     unitDescription:
       "Phụ trách kết nối giữa các ban, giữ lửa tinh thần chung và định hình màu sắc cho từng dự án âm nhạc, khám phá địa phương cũng như các hoạt động cộng đồng của Rắn Band.",
-    unitHighlights: [
-      "Điều phối chung các dự án của nhóm",
-      "Kết nối các ban hoạt động ăn ý",
-      "Gắn kết tinh thần anh em trên hành trình dài",
-    ],
     members: [
       {
         id: "quang-anh",
@@ -262,11 +256,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     shortTaglineChaotic: "Đội quân chuyên bắt trend, lưu giữ khoảnh khắc hậu trường vui nhộn.",
     unitDescription:
       "Ban Truyền thông chịu trách nhiệm lên ý tưởng, kể chuyện qua hình ảnh/video và giữ nhịp giao lưu hàng ngày cùng khán giả yêu mến Rắn Band.",
-    unitHighlights: [
-      "Sáng tạo nội dung giải trí & hậu trường",
-      "Sản xuất hình ảnh cho các số Live Session & Review",
-      "Giao lưu, kết nối cùng cộng đồng khán giả",
-    ],
     members: [
       {
         id: "tt-thanh-mai",
@@ -342,11 +331,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     shortTaglineChaotic: "Lúc tập thì nghiêm túc, lúc nghỉ giải lao thì tấu hài không trượt nhịp.",
     unitDescription:
       "Ban Âm nhạc là trái tim của Rắn Band — nơi chọn bài, chia bè, hòa quyện Guitar, Cajon, Organ và giọng hát để mang đến những số Live Session mộc mạc, gần gũi.",
-    unitHighlights: [
-      "Chọn lọc và làm mới các ca khúc theo phong cách mộc",
-      "Kết hợp Guitar, Cajon, Organ và hòa giọng tập thể",
-      "Chuẩn bị cho các số Live Session đầy cảm xúc",
-    ],
     members: [
       {
         id: "an-the-son",
@@ -461,11 +445,6 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     shortTaglineChaotic: "Lo trọn hậu cần cho mọi kèo vui ở Đồng Nai — cứ lên lịch là có mặt!",
     unitDescription:
       "Ban Hậu cần lo khâu chuẩn bị cho từng buổi ghi hình, tìm kiếm những điểm dừng chân thú vị tại Đồng Nai và cùng cả nhóm ươm mầm các hoạt động thiện nguyện.",
-    unitHighlights: [
-      "Tìm kiếm không gian & địa điểm hay tại Đồng Nai",
-      "Chuẩn bị chu đáo cho mỗi buổi ghi hình & sinh hoạt",
-      "Đồng hành chuẩn bị cho dự án Thiện nguyện cộng đồng",
-    ],
     members: [
       {
         id: "hc-phuoc-loc",
