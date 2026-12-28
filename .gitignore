@@ -30,6 +30,7 @@ build/
 .cache/
 npm-debug.log*
 next-env.d.ts
+*.tsbuildinfo
 
 # Python / Whisper / Local AI models
 .venv/

@@ -1,0 +1,52 @@
+# Lịch sử Thay đổi (Changelog) — `RANBAND_MANAGER`
+
+> Ghi chép các mốc triển khai & nâng cấp của kho quản lý và Website + Cổng nội bộ **Rắn Band (ver4)**.  
+> Trang web live: **https://ranband-manager.vercel.app**
+
+---
+
+## [2026-12-28] — Hoàn thiện Đội hình 14 Thành viên, Ảnh tách nền & Giao diện Poster Indie
+
+### 1. Nhân sự, Cơ cấu 3 Ban & Nhạc cụ (`context/`, `web/src/config/band-data.ts`)
+- Chốt danh sách thật **14 thành viên** (1 Leader + 3 Ban, có thành viên kiêm nhiệm giữa các Ban):
+  - **Leader:** **Đậu Đình Quang Anh** (IT — Data Analysis, 5 dấu mốc hoạt động tại Trường ĐH CNTT – ĐHQG-HCM (UIT), thông tin liên hệ chính thức).
+  - **Ban Truyền thông (4):** **Đậu Thị Thanh Mai** *(Trưởng Ban)*, **Đậu Đình Hải** *(kiêm Hậu cần & Cajon)*, **Vũ Thiện Tâm** *(kiêm Hậu cần)*, **Phạm Yến Trinh** *(Designer)*.
+  - **Ban Âm nhạc (9):** **Phan Lê Thế Sơn** *(Trưởng Ban • Guitar • kiêm Hậu cần)*, **Tuấn Kiệt** *(Guitar • kiêm Hậu cần)*, **Đậu Đình Hải** *(Cajon)*, **Thiên** *(Organ)*, và 5 Vocal: **Hồ Chí Dũng**, **Phong Phúc** *(kiêm Hậu cần)*, **Nguyễn Đông**, **Nguyên**, **Tiêu Tân**.
+  - **Ban Hậu cần (6):** **Lê Phước Lộc** *(Trưởng Ban)* cùng 5 thành viên kiêm nhiệm (`Đậu Đình Hải`, `Tuấn Kiệt`, `Vũ Thiện Tâm`, `Phan Lê Thế Sơn`, `Phong Phúc`).
+- Cập nhật đồng bộ ngữ cảnh tại `AGENTS.md`, `context/roster-and-teams.md`, `context/band-profile.md`, `content/ideas-backlog.md`.
+
+### 2. Ảnh chân dung tách nền (Đã hoàn thành 5/14 thành viên)
+- Xử lý tách nền sắc nét, kiểm tra viền thủ công và tối ưu định dạng WebP trong `web/public/images/members/`:
+  1. `quang-anh.webp` — **Đậu Đình Quang Anh** (Leader).
+  2. `phan-le-the-son.webp` — **Phan Lê Thế Sơn** (Trưởng Ban Âm nhạc — lên thẳng mặt tiền trang chủ & 2 Ban; đã dọn sạch người đứng sau, đầu đàn bass nền và loa sân khấu).
+  3. `pham-yen-trinh.webp` — **Phạm Yến Trinh** (Designer — Ban Truyền thông).
+  4. `vu-thien-tam.webp` — **Vũ Thiện Tâm** (Ban Truyền thông & Ban Hậu cần; đã cắt viền màn hình & dọn người đứng cạnh).
+  5. `phong-phuc.webp` — **Phong Phúc** (Ban Âm nhạc & Ban Hậu cần; đã xử lý tách tường gạch đỏ, vá kín khe tay cầm sách & viền cổ áo).
+
+### 3. Nâng cấp Giao diện Công khai (`/`) & Trải nghiệm Popup
+- **Đồng bộ 4 thẻ Poster trang chủ (bố cục 1 trên – 3 dưới):** Thẻ Leader (`👑 LEADER`) và 3 thẻ Trưởng Ban có kích thước, bố cục tối giản đồng đều (chỉ ảnh chân dung + nhãn góc + tên, không hiện mô tả dài ngoài trang chủ — bấm vào mới xem toàn bộ chi tiết).
+- **Sân khấu hiệu ứng hoạt ảnh theo từng Ban (`MemberStageBackdrop.tsx`):**
+  - Vòng hào quang tỏa sáng, đĩa Vinyl đồng tâm, tia Sunburst & vòng chữ tròn Poster Indie xoay chậm, nốt nhạc lấp lánh (tôn trọng `prefers-reduced-motion`).
+  - Đạo cụ minh họa chéo sau lưng đặc trưng từng Ban: **Guitar Acoustic** (Leader & Ban Âm nhạc), **Dải phim 35mm + Clapperboard + Máy quay cổ điển** (Ban Truyền thông), **Đường hành trình + Ghim Đồng Nai + La bàn** (Ban Hậu cần).
+- **Popup hồ sơ & Ban rộng thoáng (`TeamLeaderModal.tsx`, `SuggestionModal.tsx`, `globals.css`):**
+  - Mở rộng ngang lên `max-w-5xl` (popup Ban / Hồ sơ) và `max-w-2xl` (popup Gửi kèo); lưới thành viên 3 cột; mốc kinh nghiệm CLB dàn 2 cột.
+  - Đồng bộ khung **Hành trình & Kinh nghiệm hoạt động CLB** trên mọi hồ sơ thành viên (hiện `Đang cập nhật` khi chưa có dữ liệu).
+  - Loại bỏ 2 thanh chỉ số vui (`Năng lượng sân khấu` / `Độ hài hước`) và các thẻ gạch đầu dòng thừa trong modal Ban.
+  - Khóa cuộn trang nền phía sau khi popup đang mở (`overflow: hidden` + `overscroll-behavior: contain` + `scrollbar-gutter: stable`).
+- **Nội dung Hoạt động & Cộng đồng:**
+  - Cập nhật **Live Session Tết 2027** (`3 bài hát` • trạng thái **`Đang tiến hành`**) là dự án đang chạy thực tế duy nhất.
+  - Rút gọn tab **Review Đồng Nai** và mục **Dự án Thiện nguyện Rắn Band** thành trạng thái gọn **Coming Soon**.
+
+### 4. Hạ tầng, Hiệu năng & Hệ thống Cổng Nội bộ (`/portal`)
+- Khởi tạo kiến trúc repo AI-ready (`AGENTS.md`, `context/`, `channels/`, `content/`, `video-studio/`, `operations/`, `assets/`).
+- Xây dựng & deploy ứng dụng **Next.js 16 + Tailwind v4 + Supabase PostgreSQL RLS** tại Vercel (`https://ranband-manager.vercel.app`, region `sin1`).
+- Thiết kế Cổng quản lý nội bộ `/portal` phân quyền theo Ban (đọc/comment chéo toàn nhóm, chỉ thành viên trong Ban hoặc Lead được sửa) — kiểm thử thực tế 0 cảnh báo Supabase Security Advisor.
+- Tối ưu tốc độ mở `/portal/login` xuống ~32ms (prerender Static trên Edge CDN, tách khỏi `proxy.ts`, truy vấn song song + `loading.tsx`).
+
+---
+
+## Việc đang chờ cập nhật tiếp
+- [ ] Nhận ảnh chân dung tách nền 9 thành viên còn lại *(ưu tiên 2 Trưởng Ban **Đậu Thị Thanh Mai** & **Lê Phước Lộc** để đủ 4/4 ảnh mặt tiền trang chủ)*.
+- [ ] Thu thập phiếu thông tin thành viên (biệt danh, công việc/ngành học, giới thiệu 2 chế độ Nghệ sĩ/Bất ổn, câu cửa miệng, dấu mốc CLB) để cập nhật hồ sơ chi tiết và cấp tài khoản thật trên `/portal`.
+- [ ] Bổ sung Logo Rắn Band (từ Designer Phạm Yến Trinh), bảng màu chính thức & link Fanpage Facebook / TikTok Rắn Band.
+- [ ] Trước khi mở `/portal` cho cả nhóm: tắt đăng ký tự do trên Supabase Dashboard, đổi mật khẩu mặc định và thêm `SUPABASE_SERVICE_ROLE_KEY` vào Vercel Env Vars.
