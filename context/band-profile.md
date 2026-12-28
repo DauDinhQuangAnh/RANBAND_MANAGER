@@ -11,7 +11,8 @@
 | :--- | :--- |
 | **Tên nhóm** | **Rắn Band** (phiên bản hiện tại: **ver4**) |
 | **Ý nghĩa `ver4`** | Đã trải qua **4 đợt tuyển thành viên** kể từ khi thành lập |
-| **Trưởng nhóm (Lead)** | **Quang Anh** |
+| **Trưởng nhóm (Lead)** | **Đậu Đình Quang Anh** |
+| **Liên hệ chính thức** | SĐT: `0976 814 910` • Email: `ddqa2208@gmail.com` |
 | **Quy mô hiện tại** | **12 thành viên** *(chi tiết từng người & các ban xem tại `context/roster-and-teams.md`)* |
 | **Khu vực hoạt động** | **Đồng Nai** |
 | **Tính chất nhóm** | Ban nhạc nghiệp dư (amateur band) định hướng phát triển truyền thông đa mảng |

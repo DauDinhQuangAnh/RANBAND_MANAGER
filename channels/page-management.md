@@ -19,7 +19,8 @@
 ### Thiết lập nhận diện ban đầu (Cập nhật ngay khi có Logo & Ảnh nhóm)
 - [ ] Đồng bộ **Avatar** (logo rõ nét trên màn hình nhỏ) và **Ảnh bìa** (ảnh cả 12 thành viên ver4 vui vẻ) giữa Fanpage & TikTok.
 - [ ] Viết **Bio / Mô tả ngắn** đúng chất Rắn Band (gợi ý nháp: *"Ban nhạc nghiệp dư 12 đứa chơi thân ở Đồng Nai 🎸 Hát thật, tấu hài thật, review thật • ver4"*).
-- [ ] Gắn nút hành động (Nhắn tin) và sau này gắn link **Web Bio Rắn Band** (`ranband.vercel.app`) ngay trên mô tả cả hai kênh.
+- [ ] Gắn thông tin liên hệ chính thức trên Page: **Đậu Đình Quang Anh** — SĐT `0976 814 910` — Email `ddqa2208@gmail.com`.
+- [ ] Gắn nút hành động (Nhắn tin) và gắn link **Web Rắn Band** (`https://ranband-manager.vercel.app`) ngay trên mô tả cả hai kênh.
 
 ### Phân quyền & Bảo mật bắt buộc
 - **Quyền Admin cao nhất:** Lead **Quang Anh** giữ quyền quản trị chính (nên có thêm 1 Admin dự phòng cực tin cậy trong nhóm để phòng sự cố tài khoản).

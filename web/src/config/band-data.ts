@@ -104,6 +104,14 @@ export const BAND_META = {
       url: null as string | null,
     },
   },
+  contact: {
+    fullName: "Đậu Đình Quang Anh",
+    roleLabel: "Leader Rắn Band",
+    phoneDisplay: "0976 814 910",
+    phoneHref: "tel:0976814910",
+    email: "ddqa2208@gmail.com",
+    emailHref: "mailto:ddqa2208@gmail.com",
+  },
   pillars: ["Live Session", "Khám phá Đồng Nai", "Góc giải trí", "Thiện nguyện"],
 };
 
@@ -123,7 +131,7 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     accentBg: "bg-[#facc15]",
     accentText: "text-zinc-900",
     haloColor: "bg-orange-400/35",
-    leaderName: "Quang Anh",
+    leaderName: "Đậu Đình Quang Anh",
     leaderNickname: "Lead",
     leaderRole: "Leader Rắn Band",
     leaderPhotoSerious: null,
@@ -142,7 +150,7 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
     members: [
       {
         id: "quang-anh",
-        name: "Quang Anh",
+        name: "Đậu Đình Quang Anh",
         nickname: "Lead",
         roleTitle: "Leader — Điều hành chung",
         shortRole: "Trưởng nhóm",

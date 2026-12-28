@@ -9,9 +9,11 @@ import {
   Guitar,
   HeartHandshake,
   Lock,
+  Mail,
   MapPin,
   Mic2,
   Music2,
+  Phone,
   Play,
   Sparkles,
   Users,
@@ -557,25 +559,50 @@ export function PublicBandShowcase() {
         </section>
       </main>
 
-      {/* Footer */}
+      {/* Footer + Thông tin liên hệ */}
       <footer className="mt-10 border-t-2 border-zinc-900 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-6 text-sm sm:flex-row sm:px-6">
-          <div className="text-center sm:text-left">
-            <p className="font-display font-extrabold">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 text-sm md:flex-row md:items-center md:justify-between sm:px-6">
+          <div className="space-y-1 text-center md:text-left">
+            <p className="font-display text-base font-extrabold">
               {BAND_META.name} • {BAND_META.location}
             </p>
             <p className="text-xs text-zinc-600">
               Âm nhạc mộc mạc • Khám phá Đồng Nai • Năng lượng tích cực
             </p>
           </div>
-          <Link
-            href="/portal"
-            prefetch={false}
-            className="inline-flex items-center gap-1.5 rounded-xl border-2 border-zinc-900 bg-zinc-100 px-3.5 py-2 text-xs font-extrabold text-zinc-900 hover:bg-[#facc15]"
-          >
-            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-            Cổng nội bộ
-          </Link>
+
+          <div className="flex flex-col items-center gap-2 md:items-start">
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-zinc-500">
+              Liên hệ — {BAND_META.contact.fullName}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start">
+              <a
+                href={BAND_META.contact.phoneHref}
+                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-zinc-900 bg-[#fffdf7] px-3 py-1.5 text-xs font-extrabold text-zinc-900 hover:bg-[#facc15]"
+              >
+                <Phone className="h-3.5 w-3.5 text-[#ff5722]" aria-hidden="true" />
+                <span>{BAND_META.contact.phoneDisplay}</span>
+              </a>
+              <a
+                href={BAND_META.contact.emailHref}
+                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-zinc-900 bg-[#fffdf7] px-3 py-1.5 text-xs font-extrabold text-zinc-900 hover:bg-[#facc15]"
+              >
+                <Mail className="h-3.5 w-3.5 text-[#ff5722]" aria-hidden="true" />
+                <span>{BAND_META.contact.email}</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="flex justify-center md:justify-end">
+            <Link
+              href="/portal"
+              prefetch={false}
+              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-zinc-900 bg-zinc-100 px-3.5 py-2 text-xs font-extrabold text-zinc-900 hover:bg-[#facc15]"
+            >
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              Cổng nội bộ
+            </Link>
+          </div>
         </div>
       </footer>
 
