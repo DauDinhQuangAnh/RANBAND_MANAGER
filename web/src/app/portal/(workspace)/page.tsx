@@ -2,15 +2,21 @@ import Link from "next/link";
 import { AlertTriangle, CalendarClock, FolderKanban } from "lucide-react";
 import { canEditTeam, getPortalViewer } from "@/lib/portal/auth";
 import { describeDeadline } from "@/lib/portal/format";
-import { listPortalDashboardData } from "@/lib/portal/queries";
+import {
+  assemblePortalDashboardData,
+  fetchPortalRawCollections,
+} from "@/lib/portal/queries";
 import { CreateProjectForm } from "@/components/portal/CreateProjectForm";
 import { ProjectCard } from "@/components/portal/ProjectCard";
 
 export const dynamic = "force-dynamic";
 
 export default async function PortalDashboardPage() {
-  const viewer = await getPortalViewer();
-  const dashboard = await listPortalDashboardData(undefined, viewer?.teams);
+  const [viewer, raw] = await Promise.all([
+    getPortalViewer(),
+    fetchPortalRawCollections(),
+  ]);
+  const dashboard = assemblePortalDashboardData(viewer?.teams ?? [], raw);
 
   const editableTeams = dashboard.teams.filter((t) => canEditTeam(viewer, t.id));
 

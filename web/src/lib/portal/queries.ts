@@ -44,24 +44,13 @@ export async function listTeams(): Promise<TeamRow[]> {
   return (data ?? []) as TeamRow[];
 }
 
-export async function listPortalDashboardData(
-  teamSlug?: string,
-  cachedTeams?: TeamRow[]
-): Promise<{
-  teams: TeamRow[];
-  activeTeam: TeamRow | null;
-  projects: ProjectSummaryView[];
-  upcomingProjects: ProjectSummaryView[];
+export async function fetchPortalRawCollections(): Promise<{
+  projects: ProjectRow[];
+  tasks: Array<{ project_id: string; is_done: boolean }>;
+  comments: Array<{ project_id: string }>;
 }> {
   const supabase = await createClient();
-
-  const [teamsRes, projectsRes, tasksRes, commentsRes] = await Promise.all([
-    cachedTeams
-      ? Promise.resolve({ data: cachedTeams, error: null })
-      : supabase
-          .from("teams")
-          .select("id, slug, name, description, badge_color, created_at")
-          .order("name", { ascending: true }),
+  const [projectsRes, tasksRes, commentsRes] = await Promise.all([
     supabase
       .from("projects")
       .select(
@@ -73,14 +62,33 @@ export async function listPortalDashboardData(
     supabase.from("project_comments").select("project_id"),
   ]);
 
-  if (teamsRes.error) throw new Error(teamsRes.error.message);
   if (projectsRes.error) throw new Error(projectsRes.error.message);
 
-  const teams = (teamsRes.data ?? []) as TeamRow[];
+  return {
+    projects: (projectsRes.data ?? []) as ProjectRow[],
+    tasks: (tasksRes.data ?? []) as Array<{ project_id: string; is_done: boolean }>,
+    comments: (commentsRes.data ?? []) as Array<{ project_id: string }>,
+  };
+}
+
+export function assemblePortalDashboardData(
+  teams: TeamRow[],
+  raw: {
+    projects: ProjectRow[];
+    tasks: Array<{ project_id: string; is_done: boolean }>;
+    comments: Array<{ project_id: string }>;
+  },
+  teamSlug?: string
+): {
+  teams: TeamRow[];
+  activeTeam: TeamRow | null;
+  projects: ProjectSummaryView[];
+  upcomingProjects: ProjectSummaryView[];
+} {
   const teamMap = new Map(teams.map((t) => [t.id, t]));
 
   const taskTotals = new Map<string, { total: number; done: number }>();
-  for (const row of tasksRes.data ?? []) {
+  for (const row of raw.tasks) {
     const current = taskTotals.get(row.project_id) ?? { total: 0, done: 0 };
     current.total += 1;
     if (row.is_done) current.done += 1;
@@ -88,13 +96,13 @@ export async function listPortalDashboardData(
   }
 
   const commentCounts = new Map<string, number>();
-  for (const row of commentsRes.data ?? []) {
+  for (const row of raw.comments) {
     commentCounts.set(row.project_id, (commentCounts.get(row.project_id) ?? 0) + 1);
   }
 
   const activeTeam = teamSlug ? teams.find((t) => t.slug === teamSlug) ?? null : null;
 
-  const allEnriched: ProjectSummaryView[] = ((projectsRes.data ?? []) as ProjectRow[]).map((p) => {
+  const allEnriched: ProjectSummaryView[] = raw.projects.map((p) => {
     const counts = taskTotals.get(p.id) ?? { total: 0, done: 0 };
     return {
       ...p,
@@ -121,6 +129,22 @@ export async function listPortalDashboardData(
     projects: filteredProjects,
     upcomingProjects,
   };
+}
+
+export async function listPortalDashboardData(
+  teamSlug?: string,
+  cachedTeams?: TeamRow[]
+): Promise<{
+  teams: TeamRow[];
+  activeTeam: TeamRow | null;
+  projects: ProjectSummaryView[];
+  upcomingProjects: ProjectSummaryView[];
+}> {
+  const [teams, raw] = await Promise.all([
+    cachedTeams ? Promise.resolve(cachedTeams) : listTeams(),
+    fetchPortalRawCollections(),
+  ]);
+  return assemblePortalDashboardData(teams, raw, teamSlug);
 }
 
 export async function getProjectDetail(projectId: string): Promise<ProjectDetailView | null> {

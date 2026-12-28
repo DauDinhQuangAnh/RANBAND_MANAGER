@@ -1,16 +1,50 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, Lock, LogIn } from "lucide-react";
 import { signInAction } from "@/app/actions/portal";
 
-interface LoginFormProps {
-  nextPath: string;
-}
+export function LoginForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const rawNext = searchParams.get("next") ?? "/portal";
+  const nextPath =
+    rawNext.startsWith("/portal") && !rawNext.startsWith("//") && rawNext !== "/portal/login"
+      ? rawNext
+      : "/portal";
 
-export function LoginForm({ nextPath }: LoginFormProps) {
+  const [redirectingSession, setRedirectingSession] = useState(false);
   const [state, formAction, isPending] = useActionState(signInAction, null);
+
+  useEffect(() => {
+    // Nếu trình duyệt đã có cookie phiên Supabase, tự động chuyển thẳng vào Cổng nội bộ.
+    const hasSessionCookie = document.cookie
+      .split(";")
+      .some((part) => {
+        const name = part.trim().split("=")[0] ?? "";
+        return name.startsWith("sb-") && name.includes("-auth-token");
+      });
+
+    if (hasSessionCookie) {
+      setRedirectingSession(true);
+      router.replace(nextPath);
+    }
+  }, [nextPath, router]);
+
+  if (redirectingSession) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#f8fafc] px-4 text-slate-900">
+        <div className="flex flex-col items-center gap-3">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-900" />
+          <p className="text-xs font-semibold text-slate-600">
+            Đang vào Cổng nội bộ Rắn Band...
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#f8fafc] px-4 py-12 text-slate-900">
@@ -23,7 +57,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
             <h1 className="font-display text-lg font-bold text-slate-900">
               Cổng Nội bộ Rắn Band
             </h1>
-            <p className="text-xs text-slate-500">Dành riêng cho 12 thành viên ver4</p>
+            <p className="text-xs text-slate-500">Dành riêng cho thành viên trong nhóm</p>
           </div>
         </div>
 
@@ -78,7 +112,7 @@ export function LoginForm({ nextPath }: LoginFormProps) {
 
         <div className="mt-5 border-t border-slate-100 pt-4 text-center">
           <p className="text-[11px] text-slate-500">
-            Cổng không mở đăng ký công khai. Quên mật khẩu hãy nhắn Lead Quang Anh cấp lại.
+            Cổng không mở đăng ký công khai. Quên mật khẩu hãy nhắn Lead cấp lại.
           </p>
           <Link
             href="/"

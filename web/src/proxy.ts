@@ -8,9 +8,10 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Áp dụng cho các route /portal (cần quản lý & làm mới phiên đăng nhập).
-     * Bỏ qua file tĩnh, hình ảnh và trang công khai thuần để giữ tốc độ tối đa cho `/`.
+     * Bảo vệ & làm mới phiên cho toàn bộ khu vực nội bộ (/portal, /portal/teams/*, /portal/projects/*, /portal/admin).
+     * Bỏ qua /portal/login để trang đăng nhập được phát trực tiếp dạng tĩnh (Static CDN) không tốn cold start.
      */
-    "/portal/:path*",
+    "/portal",
+    "/portal/((?!login).*)",
   ],
 };

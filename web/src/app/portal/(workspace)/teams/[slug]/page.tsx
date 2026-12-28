@@ -2,7 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Eye, Pencil } from "lucide-react";
 import { canEditTeam, getPortalViewer } from "@/lib/portal/auth";
-import { listPortalDashboardData } from "@/lib/portal/queries";
+import {
+  assemblePortalDashboardData,
+  fetchPortalRawCollections,
+} from "@/lib/portal/queries";
 import { CreateProjectForm } from "@/components/portal/CreateProjectForm";
 import { ProjectCard } from "@/components/portal/ProjectCard";
 
@@ -13,8 +16,12 @@ export default async function TeamProjectsPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const [{ slug }, viewer] = await Promise.all([params, getPortalViewer()]);
-  const dashboard = await listPortalDashboardData(slug, viewer?.teams);
+  const [{ slug }, viewer, raw] = await Promise.all([
+    params,
+    getPortalViewer(),
+    fetchPortalRawCollections(),
+  ]);
+  const dashboard = assemblePortalDashboardData(viewer?.teams ?? [], raw, slug);
 
   if (!dashboard.activeTeam) {
     notFound();

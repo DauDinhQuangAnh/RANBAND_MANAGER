@@ -182,8 +182,7 @@ export function PublicBandShowcase() {
               Gửi kèo
             </button>
             <Link
-              href="/portal"
-              prefetch={false}
+              href="/portal/login"
               className="indie-btn inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 px-3 py-1.5 text-xs font-bold text-white"
             >
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -595,8 +594,7 @@ export function PublicBandShowcase() {
 
           <div className="flex justify-center md:justify-end">
             <Link
-              href="/portal"
-              prefetch={false}
+              href="/portal/login"
               className="inline-flex items-center gap-1.5 rounded-xl border-2 border-zinc-900 bg-zinc-100 px-3.5 py-2 text-xs font-extrabold text-zinc-900 hover:bg-[#facc15]"
             >
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
