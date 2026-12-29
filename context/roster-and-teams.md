@@ -19,7 +19,7 @@
 | 8 | **Thiên** *(chờ cập nhật họ tên đầy đủ)* | `[Chờ cập nhật]` | **Organ** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc • Đã có ảnh tách nền (`thien.webp`) |
 | 9 | **Hồ Chí Dũng** | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
 | 10 | **Phong Phúc** *(chờ cập nhật họ đầy đủ nếu có)* | `[Chờ cập nhật]` | **Trưởng Ban Hậu cần • Vocal** | **Ban Hậu cần** + **Ban Âm nhạc** | Đã chốt Trưởng Ban Hậu cần • Kiêm Vocal • Đã có ảnh tách nền (`phong-phuc.webp`) |
-| 11 | **Nguyễn Đông** *(chờ cập nhật tên đầy đủ nếu có)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
+| 11 | **Nguyễn Đông** *(chờ cập nhật tên đầy đủ nếu có)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc • Đã có ảnh tách nền (`nguyen-dong.webp`) |
 | 12 | **Tiêu Tân** *(chờ cập nhật tên đầy đủ nếu có)* | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
 | 13 | **Lê Phước Lộc** | `[Chờ cập nhật]` | Thành viên Ban Hậu cần | **Ban Hậu cần** | Thành viên Ban Hậu cần |
 

@@ -434,6 +434,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Nguyễn Đông",
         roleTitle: "Vocal • Ban Âm nhạc",
         shortRole: "Vocal",
+        photoSerious: "/images/members/nguyen-dong.webp",
+        photoChaotic: "/images/members/nguyen-dong.webp",
         avatarEmojiSerious: "🎤",
         avatarEmojiChaotic: "😁",
         bioSerious:

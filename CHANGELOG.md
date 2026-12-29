@@ -7,7 +7,8 @@
 
 ## [2026-12-29] — Triển khai Portal trên điện thoại & Cập nhật ảnh tách nền thành viên
 
-- Tách nền và gắn đồng bộ ảnh **Đậu Đình Hải** (`dau-dinh-hai.webp` — Cajon / Truyền thông / Hậu cần) cho cả 3 Ban — hoàn thiện **4/4** ảnh Ban Truyền thông và nâng tổng lên **8/13** thành viên.
+- Tách nền ảnh **Nguyễn Đông** (`nguyen-dong.webp` — Vocal, Ban Âm nhạc; loại bỏ cánh tay người đứng cạnh, bóng tối & ngôi sao nền đỏ, giữ trọn mũ tai cún bông) — nâng tổng lên **9/13** thành viên.
+- Tách nền và gắn đồng bộ ảnh **Đậu Đình Hải** (`dau-dinh-hai.webp` — Cajon / Truyền thông / Hậu cần) cho cả 3 Ban — hoàn thiện **4/4** ảnh Ban Truyền thông.
 - Phục hồi độ nét HD và tách nền ảnh **Thiên** (`thien.webp` — Organ, Ban Âm nhạc; giữ nguyên 100% nét mặt, kính, biểu cảm và áo, loại bỏ bóng bay/ruy băng nền).
 - Đã triển khai giao diện mobile và migration 002 trên production. Portal hỗ trợ lịch hoạt động, giao việc, hoàn tác, lịch sử tài liệu và thông báo trong nhóm.
 - Đã tắt đăng ký tự do và cấu hình khóa quản trị ở phía máy chủ trên Vercel Production.
@@ -57,7 +58,7 @@
 ---
 
 ## Việc đang chờ cập nhật tiếp
-- [ ] Nhận ảnh chân dung tách nền 5 thành viên còn lại *(mặt tiền trang chủ đã đủ **4/4** và Ban Truyền thông đã đủ **4/4** ảnh thật!)*.
+- [ ] Nhận ảnh chân dung tách nền 4 thành viên còn lại (`Tuấn Kiệt`, `Hồ Chí Dũng`, `Tiêu Tân`, `Lê Phước Lộc`).
 - [ ] Thu thập phiếu thông tin thành viên (biệt danh, công việc/ngành học, giới thiệu 2 chế độ Nghệ sĩ/Bất ổn, câu cửa miệng, dấu mốc CLB) để cập nhật hồ sơ chi tiết và cấp tài khoản thật trên `/portal`.
 - [ ] Bổ sung Logo Rắn Band (từ Designer Phạm Yến Trinh), bảng màu chính thức & link Fanpage Facebook / TikTok Rắn Band.
 - [ ] Trước khi mở `/portal` cho cả nhóm, rà soát tài khoản và phân Ban theo danh sách đã chốt. Đổi mật khẩu mặc định nếu còn sử dụng.
