@@ -5,8 +5,9 @@
 
 ---
 
-## [2026-12-29] — Triển khai Portal trên điện thoại
+## [2026-12-29] — Triển khai Portal trên điện thoại & Ảnh tách nền Thiên (Organ)
 
+- Phục hồi độ nét HD và tách nền ảnh **Thiên** (`thien.webp` — Organ, Ban Âm nhạc; giữ nguyên 100% nét mặt, kính, biểu cảm và áo, loại bỏ bóng bay/ruy băng nền) — nâng tổng số ảnh tách nền lên **7/13** thành viên.
 - Đã triển khai giao diện mobile và migration 002 trên production. Portal hỗ trợ lịch hoạt động, giao việc, hoàn tác, lịch sử tài liệu và thông báo trong nhóm.
 - Đã tắt đăng ký tự do và cấu hình khóa quản trị ở phía máy chủ trên Vercel Production.
 - Đã thử cấp tài khoản, phân Ban và đổi mật khẩu qua trang Lead bằng tài khoản tạm. Đăng nhập thành công với mật khẩu mới và xác nhận mật khẩu cũ bị từ chối. Đã dọn dữ liệu thử.
@@ -55,7 +56,7 @@
 ---
 
 ## Việc đang chờ cập nhật tiếp
-- [ ] Nhận ảnh chân dung tách nền 7 thành viên còn lại *(mặt tiền trang chủ đã đủ **4/4** ảnh thật: Quang Anh, Thanh Mai, Thế Sơn, Phong Phúc!)*.
+- [ ] Nhận ảnh chân dung tách nền 6 thành viên còn lại *(mặt tiền trang chủ đã đủ **4/4** ảnh thật: Quang Anh, Thanh Mai, Thế Sơn, Phong Phúc!)*.
 - [ ] Thu thập phiếu thông tin thành viên (biệt danh, công việc/ngành học, giới thiệu 2 chế độ Nghệ sĩ/Bất ổn, câu cửa miệng, dấu mốc CLB) để cập nhật hồ sơ chi tiết và cấp tài khoản thật trên `/portal`.
 - [ ] Bổ sung Logo Rắn Band (từ Designer Phạm Yến Trinh), bảng màu chính thức & link Fanpage Facebook / TikTok Rắn Band.
 - [ ] Trước khi mở `/portal` cho cả nhóm, rà soát tài khoản và phân Ban theo danh sách đã chốt. Đổi mật khẩu mặc định nếu còn sử dụng.

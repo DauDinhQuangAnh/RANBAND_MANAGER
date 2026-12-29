@@ -387,6 +387,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Thiên",
         roleTitle: "Organ • Ban Âm nhạc",
         shortRole: "Organ",
+        photoSerious: "/images/members/thien.webp",
+        photoChaotic: "/images/members/thien.webp",
         avatarEmojiSerious: "🎹",
         avatarEmojiChaotic: "😎",
         bioSerious:
