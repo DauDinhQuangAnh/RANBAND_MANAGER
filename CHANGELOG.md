@@ -7,7 +7,7 @@
 
 ## [2026-12-29] — Điều hướng, tìm nhanh, đồng bộ Portal & Hoàn thiện 13/13 ảnh thành viên
 
-- Tách nền ảnh **Lê Phước Lộc** (`le-phuoc-loc.webp`, `580×603`, ~45 KB — Ban Hậu cần; ghép mask BiRefNet dọn sạch nền ghế xanh, khe khuỷu tay phải, ly trà đá, muỗng và viền đĩa lót, giữ sắc nét tóc, kính, áo đen, đũa và chén bắp) — hoàn thiện **6/6** Ban Hậu cần và đủ **13/13** thành viên toàn nhóm (100%).
+- Tách nền ảnh **Lê Phước Lộc** (`le-phuoc-loc.webp`, `580×512`, ~41 KB — Ban Hậu cần; ghép mask BiRefNet, cắt phẳng gọn ngay trên mép chén & ly trà đá giúp thân áo đứng kín sát đáy khung không bị hụt lơ lửng, khử sạch vệt mờ phản chiếu ly trà đá ở mép áo dưới bên phải và khe khuỷu tay) — hoàn thiện **6/6** Ban Hậu cần và đủ **13/13** thành viên toàn nhóm (100%).
 
 - Chuyển bốn góc nhìn Dashboard và ba tab dự án ngay trên trình duyệt. Giảm truy vấn lặp, thêm bộ nhớ đệm ngắn và tải trước dự án khi rê chuột hoặc dùng bàn phím.
 - Thêm thanh tiến trình cam, hiệu ứng chuyển trang và khung chờ riêng từng màn hình. Khung chờ và bảng Kanban dùng cùng chiều rộng tối đa 1480 px.
