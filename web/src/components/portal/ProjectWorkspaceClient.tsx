@@ -252,7 +252,7 @@ export function ProjectWorkspaceClient({
         <h1>{p.title}</h1>
         {p.summary && (
           <>
-            <p className="rb-desktop whitespace-pre-wrap text-slate-600">{p.summary}</p>
+            <p className="rb-desktop whitespace-pre-wrap text-zinc-600">{p.summary}</p>
             <details className="rb-mobile">
               <summary className="rb-link">Mục tiêu dự án</summary>
               <p className="whitespace-pre-wrap">{p.summary}</p>
@@ -261,7 +261,7 @@ export function ProjectWorkspaceClient({
         )}
         <div className="rb-row">
           <span>{p.deadline ? "Hạn dự án · " + formatDateTimeVN(p.deadline) : "Chưa đặt hạn"}</span>
-          <strong className="text-teal-800">
+          <strong className="font-display font-extrabold text-[#ff5722]">
             {tasks.length - open}/{tasks.length} việc hoàn tất
           </strong>
         </div>
@@ -328,7 +328,7 @@ export function ProjectWorkspaceClient({
                       <small>
                         {TASK_KIND[t.kind]} · {t.assignee?.display_name ?? "Chưa giao"}
                       </small>
-                      <p className={t.is_done ? "line-through text-slate-500" : "font-semibold"}>
+                      <p className={t.is_done ? "line-through text-zinc-500" : "font-bold text-zinc-900"}>
                         {t.title}
                       </p>
                       {t.invalid && (
@@ -367,7 +367,7 @@ export function ProjectWorkspaceClient({
               {docs.map((doc) => (
                 <article
                   key={doc.id}
-                  className="space-y-3 border-t border-slate-200 py-5"
+                  className="space-y-3 border-t border-zinc-900/15 py-5"
                   id={"doc-" + doc.id}
                 >
                   <div className="rb-row">
@@ -402,7 +402,7 @@ export function ProjectWorkspaceClient({
                     </Link>
                   )}
                   {historyId === doc.id && (
-                    <div className="space-y-3 rounded-xl bg-slate-50 p-3">
+                    <div className="space-y-3 rounded-xl border-2 border-zinc-900/20 bg-[#fffdf7] p-3">
                       {!revisions.length && <small>Chưa có phiên bản cũ.</small>}
                       {revisions.slice(0, 10).map((r) => (
                         <details key={r.id}>
@@ -449,7 +449,7 @@ export function ProjectWorkspaceClient({
             const parent = comments.find((o) => o.id === c.reply_to);
             return (
               <article
-                className="border-t border-slate-200 pt-3 space-y-2"
+                className="border-t border-zinc-900/15 pt-3 space-y-2"
                 key={c.id}
                 id={"comment-" + c.id}
               >
@@ -462,7 +462,7 @@ export function ProjectWorkspaceClient({
                 </small>
                 {parent && (
                   <a
-                    className="block border-l-2 border-teal-600 pl-2 text-xs text-slate-500"
+                    className="block border-l-[3px] border-[#ff5722] pl-2.5 text-xs text-zinc-600"
                     href={"#comment-" + parent.id}
                   >
                     {parent.author?.display_name} · {parent.body.slice(0, 100)}
@@ -511,7 +511,7 @@ export function ProjectWorkspaceClient({
             </label>
             {workflows && (
               <details>
-                <summary className="text-xs text-slate-500 cursor-pointer">
+                <summary className="text-xs font-semibold text-zinc-600 cursor-pointer">
                   Mã số thành viên của nhóm
                 </summary>
                 {participants.map((m) => (

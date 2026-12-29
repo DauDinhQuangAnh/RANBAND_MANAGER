@@ -113,7 +113,7 @@ export default async function Dashboard({
       (filter !== "active" || p.status !== "done") &&
       matching([p.title, p.summary, p.work_code, p.team?.name].join(" ")),
   );
-  const empty = <p className="py-5 text-sm text-slate-500">Không có mục phù hợp.</p>;
+  const empty = <p className="py-5 text-sm text-zinc-600">Không có mục phù hợp.</p>;
   const projectRows =
     view === "calendar" && !filter
       ? scheduled
@@ -210,7 +210,7 @@ export default async function Dashboard({
           ).map(([label, n, v, f]) => (
             <Link key={label} href={route(v, f) + (label === "Dự án đang mở" ? "#projects" : "")}>
               <span>{label}</span>
-              <strong className={n && f === "late" ? "text-red-700" : "text-teal-900"}>{n}</strong>
+              <strong className={n && f === "late" ? "text-rose-600" : "text-zinc-900"}>{n}</strong>
             </Link>
           ))}
         </div>
@@ -362,7 +362,7 @@ export default async function Dashboard({
           {visibleDocs.map((d) => (
             <Link
               key={d.id}
-              className="rb-line hover:text-teal-700"
+              className="rb-line hover:text-[#ff5722]"
               href={projectPath(d.project_id) + "?tab=docs#doc-" + d.id}
             >
               <div className="flex-1">

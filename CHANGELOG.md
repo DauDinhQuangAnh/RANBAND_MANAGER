@@ -7,6 +7,7 @@
 
 ## [2026-12-29] — Triển khai Portal trên điện thoại & Cập nhật ảnh tách nền thành viên
 
+- Đồng bộ toàn bộ giao diện **Cổng nội bộ (`/portal`)** sang đúng ngôn ngữ thiết kế **Poster Indie / Zine** của Landing Page (`theme-tokens.css`, `portal.css`, `LoginForm`, `ChangePasswordForm`, `PortalShell`, `ProjectCard`, `AdminPanelClient`, `ProjectWorkspaceClient`, trang Tổng quan, Các Ban & màn hình tải): nền giấy kem chấm bi `#fffdf7`, màu chủ đạo Cam cháy `#ff5722`, tab/điểm nhấn Vàng sticker `#facc15`, viền mực đen `2px` + bóng cứng gọn gàng, đồng bộ logo `Rắn Band` và đồng bộ mã màu 3 Ban trên database (`#fb7185` Hồng Truyền thông • `#38bdf8` Xanh trời Âm nhạc • `#34d399` Xanh bạc hà Hậu cần) trong khi vẫn giữ nguyên trải nghiệm đọc tài liệu thoải mái và tối ưu mobile.
 - Xây dựng hệ thống **Mã số thành viên (MSTV: `RB0001`–`RB0013`)** & **cơ chế đổi mật khẩu bắt buộc lần đầu** (migration `20261229100000_member_codes_and_passwords.sql`, `/portal/change-password`, `LoginForm`, `PortalShell`, `AdminPanelClient`):
   - Gộp `RB0001` với tài khoản Lead `quanganh` (đăng nhập được bằng cả `RB0001` lẫn `quanganh`, giữ nguyên mật khẩu Lead).
   - Dọn sạch 11 tài khoản mẫu cũ trên Production Supabase và tái cấu trúc đủ **12 tài khoản thành viên thật (`RB0002`–`RB0013`)** xếp theo thứ tự A→Z theo Tên, phân đúng 3 Ban + 3 Trưởng Ban + kiêm nhiệm, kèm mật khẩu tạm ngẫu nhiên riêng từng người.

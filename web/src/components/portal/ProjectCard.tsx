@@ -17,22 +17,22 @@ export function ProjectCard({ project, canEdit }: ProjectCardProps) {
   return (
     <Link
       href={`/portal/projects/${project.id}`}
-      className="rb-card group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition hover:border-slate-400 hover:shadow-sm"
+      className="rb-card group flex flex-col justify-between rounded-2xl border-2 border-zinc-900 bg-white p-5 shadow-[3px_3px_0px_#18181b] transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#18181b]"
     >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             {project.team ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-900 bg-[#fffdf7] px-2.5 py-0.5 text-xs font-bold text-zinc-900">
                 <span
-                  className="h-2 w-2 rounded-full"
+                  className="h-2.5 w-2.5 rounded-full border border-zinc-900"
                   style={{ backgroundColor: project.team.badge_color }}
                 />
                 {project.team.name}
               </span>
             ) : null}
             <span
-              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${statusMeta.badgeClass}`}
+              className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold ${statusMeta.badgeClass}`}
             >
               <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.dotClass}`} />
               {statusMeta.label}
@@ -40,8 +40,8 @@ export function ProjectCard({ project, canEdit }: ProjectCardProps) {
           </div>
 
           <span
-            className={`rb-desktop inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium ${
-              canEdit ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"
+            className={`rb-desktop inline-flex items-center gap-1 rounded-lg border border-zinc-900/75 px-2 py-0.5 text-[11px] font-bold ${
+              canEdit ? "bg-emerald-100 text-zinc-900" : "bg-[#fffdf7] text-zinc-700"
             }`}
           >
             {canEdit ? (
@@ -58,33 +58,39 @@ export function ProjectCard({ project, canEdit }: ProjectCardProps) {
           </span>
         </div>
 
-        <h3 className="mt-3 text-base font-bold text-slate-900 group-hover:text-blue-700">
-          {project.work_code && <span className="mr-2 text-teal-700">{project.work_code}</span>}
+        <h3 className="mt-3 font-display text-base font-extrabold leading-snug text-zinc-900 group-hover:text-[#ff5722]">
+          {project.work_code ? (
+            <span className="mr-2 inline-block rounded-md border border-zinc-900 bg-zinc-900 px-1.5 py-0.5 font-mono text-[11px] font-extrabold text-[#facc15]">
+              {project.work_code}
+            </span>
+          ) : null}
           {project.title}
         </h3>
 
         {project.summary ? (
-          <p className="rb-desktop mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600">
+          <p className="rb-desktop mt-1.5 line-clamp-2 text-sm leading-relaxed text-zinc-600">
             {project.summary}
           </p>
         ) : null}
       </div>
 
-      <div className="mt-3 space-y-3">
+      <div className="mt-4 space-y-3">
         {project.taskTotal > 0 ? (
-          <div className="space-y-1">
-            <div className="flex items-center justify-between text-xs text-slate-500">
-              <span className="inline-flex items-center gap-1">
-                <CheckSquare className="h-3.5 w-3.5" aria-hidden="true" />
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-xs text-zinc-600">
+              <span className="inline-flex items-center gap-1 font-semibold">
+                <CheckSquare className="h-3.5 w-3.5 text-zinc-900" aria-hidden="true" />
                 Tiến độ đầu việc
               </span>
-              <span className="font-semibold text-slate-700">
+              <span className="font-extrabold text-zinc-900">
                 {project.taskDone}/{project.taskTotal} ({progressPct}%)
               </span>
             </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
+            <div className="h-2.5 overflow-hidden rounded-full border border-zinc-900 bg-[#fffdf7]">
               <div
-                className="h-full rounded-full bg-teal-700 transition-all"
+                className={`h-full rounded-full transition-all ${
+                  progressPct === 100 ? "bg-emerald-500" : "bg-[#ff5722]"
+                }`}
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -93,12 +99,12 @@ export function ProjectCard({ project, canEdit }: ProjectCardProps) {
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span
-            className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 ${deadlineInfo.className}`}
+            className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 font-semibold ${deadlineInfo.className}`}
           >
             <Calendar className="h-3 w-3" aria-hidden="true" />
             {project.deadline ? formatDateTimeVN(project.deadline) : deadlineInfo.label}
           </span>
-          <span className="inline-flex items-center gap-1 text-slate-500">
+          <span className="inline-flex items-center gap-1 font-semibold text-zinc-600">
             <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
             {project.commentCount} bình luận
           </span>

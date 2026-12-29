@@ -15,6 +15,7 @@ import {
   FolderKanban,
   ChevronRight,
   KeyRound,
+  Music2,
 } from "lucide-react";
 import { signOutAction } from "@/app/actions/portal";
 import type { ProfileRow, TeamRow } from "@/types/database";
@@ -62,24 +63,30 @@ export function PortalShell({
   const account = (
     <div className="rb-account">
       <div className="min-w-0">
-        <p className="font-semibold">{profile.display_name}</p>
-        <small>
-          <span className="font-mono font-bold text-teal-800">{profile.member_code}</span> ·{" "}
-          {profile.system_role === "lead" ? "Lead" : "Thành viên"}
+        <p className="truncate font-display text-sm font-extrabold text-zinc-900">
+          {profile.display_name}
+        </p>
+        <small className="mt-0.5 flex items-center gap-1.5">
+          <span className="rounded-md border border-zinc-900 bg-zinc-900 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-[#facc15]">
+            {profile.member_code}
+          </span>
+          <span className="font-semibold text-zinc-700">
+            {profile.system_role === "lead" ? "Lead" : "Thành viên"}
+          </span>
         </small>
       </div>
       <div className="flex items-center gap-1.5">
         <Link
           href="/portal/change-password"
-          className="rb-light"
+          className="rb-light !p-2"
           aria-label="Đổi mật khẩu"
           title="Đổi mật khẩu"
         >
-          <KeyRound size={16} />
+          <KeyRound size={15} />
         </Link>
         <form action={signOutAction}>
-          <button className="rb-light" aria-label="Đăng xuất" title="Đăng xuất">
-            <LogOut size={17} />
+          <button className="rb-light !p-2" aria-label="Đăng xuất" title="Đăng xuất">
+            <LogOut size={15} />
           </button>
         </form>
       </div>
@@ -91,9 +98,16 @@ export function PortalShell({
       aria-current={pathname === "/portal/teams/" + t.slug ? "page" : undefined}
       href={"/portal/teams/" + t.slug}
     >
-      <i className="size-2 shrink-0 rounded-full" style={{ backgroundColor: t.badge_color }} />
-      {t.name}
-      {userTeamIds.includes(t.id) && <span className="ml-auto text-xs text-teal-700">Ban tôi</span>}
+      <i
+        className="size-2.5 shrink-0 rounded-full border border-zinc-900"
+        style={{ backgroundColor: t.badge_color }}
+      />
+      <span className="truncate">{t.name}</span>
+      {userTeamIds.includes(t.id) && (
+        <span className="ml-auto shrink-0 rounded-md border border-zinc-900 bg-[#facc15] px-1.5 py-0.5 text-[10px] font-extrabold text-zinc-900">
+          Ban tôi
+        </span>
+      )}
     </Link>
   ));
   const admin = profile.system_role === "lead" && (
@@ -106,10 +120,18 @@ export function PortalShell({
     <div className="rb-shell">
       <aside>
         <div className="flex items-center justify-between gap-2">
-          <Link href="/portal" className="flex items-center gap-2.5 font-bold tracking-tight">
-            <span className="rounded-xl bg-teal-800 p-2 text-sm text-white">RB</span> Rắn Band
+          <Link href="/portal" className="flex items-center gap-2.5 leading-tight">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-zinc-900 bg-[#ff5722] text-white shadow-[2px_2px_0px_#18181b]">
+              <Music2 size={18} aria-hidden="true" />
+            </span>
+            <span>
+              <strong className="block font-display text-base font-extrabold tracking-tight text-zinc-900">
+                Rắn Band
+              </strong>
+              <span className="block text-[10.5px] font-semibold text-zinc-500">Cổng nội bộ</span>
+            </span>
           </Link>
-          <Link className="rb-light" href="/">
+          <Link className="rb-light !px-2.5 !py-1.5" href="/">
             Web <ArrowUpRight size={14} />
           </Link>
         </div>

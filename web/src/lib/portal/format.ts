@@ -6,23 +6,23 @@ export const PROJECT_STATUS_META: Record<
 > = {
   planned: {
     label: "Dự kiến",
-    badgeClass: "bg-slate-100 text-slate-700 border-slate-200",
-    dotClass: "bg-slate-400",
+    badgeClass: "bg-[#fffdf7] text-zinc-800 border-zinc-900/75",
+    dotClass: "bg-zinc-500",
   },
   in_progress: {
     label: "Đang làm",
-    badgeClass: "bg-blue-50 text-blue-700 border-blue-200",
-    dotClass: "bg-blue-500",
+    badgeClass: "bg-sky-100 text-zinc-900 border-zinc-900/80",
+    dotClass: "bg-sky-500",
   },
   review: {
     label: "Chờ duyệt",
-    badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
-    dotClass: "bg-amber-500",
+    badgeClass: "bg-[#fef08a] text-zinc-900 border-zinc-900/80",
+    dotClass: "bg-[#ff5722]",
   },
   done: {
     label: "Hoàn thành",
-    badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    dotClass: "bg-emerald-500",
+    badgeClass: "bg-emerald-100 text-zinc-900 border-zinc-900/80",
+    dotClass: "bg-emerald-600",
   },
 };
 
@@ -103,14 +103,14 @@ export function describeDeadline(
     return {
       urgency: "done",
       label: "Đã hoàn thành",
-      className: "text-emerald-700 bg-emerald-50 border-emerald-200",
+      className: "text-emerald-900 bg-emerald-100 border-zinc-900/75",
     };
   }
   if (!iso) {
     return {
       urgency: "none",
       label: "Chưa đặt deadline",
-      className: "text-slate-600 bg-slate-100 border-slate-200",
+      className: "text-zinc-700 bg-[#fffdf7] border-zinc-900/45",
     };
   }
 
@@ -129,7 +129,7 @@ export function describeDeadline(
     return {
       urgency: "overdue",
       label: `Quá hạn ${late}`,
-      className: "text-rose-700 bg-rose-50 border-rose-200 font-semibold",
+      className: "text-rose-900 bg-rose-100 border-rose-700 font-bold",
     };
   }
 
@@ -142,7 +142,7 @@ export function describeDeadline(
           : hours < 2
             ? "Còn " + minutes + " phút"
             : "Còn " + Math.floor(hours) + " giờ",
-      className: "text-amber-800 bg-amber-50 border-amber-300 font-semibold",
+      className: "text-zinc-900 bg-[#fef08a] border-zinc-900 font-bold",
     };
   }
 
@@ -150,14 +150,14 @@ export function describeDeadline(
     return {
       urgency: "soon",
       label: `Còn ${diffDays} ngày`,
-      className: "text-blue-700 bg-blue-50 border-blue-200",
+      className: "text-zinc-900 bg-sky-100 border-zinc-900/75",
     };
   }
 
   return {
     urgency: "normal",
     label: `Hạn ${formatDateVN(iso)}`,
-    className: "text-slate-700 bg-slate-100 border-slate-200",
+    className: "text-zinc-800 bg-[#fffdf7] border-zinc-900/60",
   };
 }
 

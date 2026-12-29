@@ -32,16 +32,16 @@ export default async function TeamProjectsPage({ params }: { params: Promise<{ s
         <div className="space-y-1.5">
           <div className="flex items-center gap-2.5">
             <span
-              className="h-3.5 w-3.5 rounded-full"
+              className="h-4 w-4 rounded-full border-2 border-zinc-900"
               style={{ backgroundColor: team.badge_color }}
             />
-            <h1 className="font-display text-2xl font-bold text-slate-900">{team.name}</h1>
+            <h1 className="font-display text-2xl font-extrabold text-zinc-900">{team.name}</h1>
           </div>
           <details>
             <summary className="rb-link cursor-pointer flex items-center">
               Xem thành viên và giới thiệu
             </summary>
-            <div className="rb-actions">
+            <div className="rb-actions mt-2">
               {raw.memberships
                 .filter((m) => m.team_id === team.id)
                 .map((m) => {
@@ -49,8 +49,9 @@ export default async function TeamProjectsPage({ params }: { params: Promise<{ s
                   return person?.is_active ? (
                     <span
                       key={person.id}
-                      className="rb-chip border-teal-100 bg-teal-50 text-teal-900"
+                      className="rb-chip border-zinc-900/75 bg-[#fffdf7] text-zinc-900"
                     >
+                      {person.member_code ? `${person.member_code} · ` : ""}
                       {person.display_name}
                       {m.team_role === "head" ? " · Trưởng Ban" : ""}
                     </span>
@@ -58,13 +59,13 @@ export default async function TeamProjectsPage({ params }: { params: Promise<{ s
                 })}
             </div>
             {team.description ? (
-              <p className="max-w-2xl text-sm text-slate-600">{team.description}</p>
+              <p className="mt-2 max-w-2xl text-sm text-zinc-600">{team.description}</p>
             ) : null}
           </details>
           <div className="pt-1">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium ${
-                canEdit ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"
+              className={`inline-flex items-center gap-1.5 rounded-lg border border-zinc-900/80 px-2.5 py-1 text-xs font-bold ${
+                canEdit ? "bg-emerald-100 text-zinc-900" : "bg-[#fffdf7] text-zinc-700"
               }`}
             >
               {canEdit ? "Có quyền chỉnh sửa" : "Xem và góp ý"}
@@ -76,7 +77,7 @@ export default async function TeamProjectsPage({ params }: { params: Promise<{ s
       </div>
 
       {dashboard.projects.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+        <div className="rounded-2xl border-2 border-dashed border-zinc-900/30 bg-white p-8 text-center text-sm font-medium text-zinc-600">
           {team.name} chưa có dự án nào.
         </div>
       ) : (

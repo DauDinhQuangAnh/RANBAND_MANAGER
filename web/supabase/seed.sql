@@ -13,19 +13,19 @@ VALUES
     'truyen-thong',
     'Ban Truyền thông',
     'Lên kịch bản, quay dựng (DJI Pocket 4 + Remotion), quản lý Fanpage & TikTok Rắn Band.',
-    '#EA580C'
+    '#fb7185'
   ),
   (
     'am-nhac',
     'Ban Âm nhạc',
     'Chọn bài, phối khí Guitar / Cajon / Organ, chia giọng Vocal và tập luyện Live Session.',
-    '#2563EB'
+    '#38bdf8'
   ),
   (
     'hau-can',
     'Ban Hậu cần & Sự kiện',
     'Chuẩn bị lịch họp, khảo sát địa điểm review Đồng Nai, quản lý thiết bị & định hướng Thiện nguyện.',
-    '#059669'
+    '#34d399'
   )
 ON CONFLICT (slug) DO NOTHING;
 

@@ -77,7 +77,7 @@ function TeamEditor({ team }: { team?: TeamRow }) {
           </label>
           <label>
             Màu đại diện
-            <input name="badge_color" type="color" defaultValue={team?.badge_color ?? "#11695e"} />
+            <input name="badge_color" type="color" defaultValue={team?.badge_color ?? "#ff5722"} />
           </label>
         </Form>
       )}
@@ -303,8 +303,8 @@ export function AdminPanelClient(data: Props) {
           profiles.map((p) => (
             <article className="rb-line" key={p.id}>
               <div className="flex-1">
-                <p className="font-bold flex flex-wrap items-center gap-2">
-                  <span className="rb-chip bg-teal-50 border-teal-200 font-mono text-teal-900">
+                <p className="font-display font-extrabold text-zinc-900 flex flex-wrap items-center gap-2">
+                  <span className="rb-chip bg-zinc-900 border-zinc-900 font-mono text-[#facc15]">
                     {p.member_code}
                   </span>
                   <span>
@@ -312,11 +312,11 @@ export function AdminPanelClient(data: Props) {
                     {p.system_role === "lead" ? " · Lead" : ""}
                   </span>
                   {p.must_change_password && (
-                    <span className="rb-chip bg-amber-50 border-amber-200 text-amber-800">
+                    <span className="rb-chip bg-[#fef08a] border-zinc-900 text-zinc-900">
                       Chờ đổi MK lần đầu
                     </span>
                   )}
-                  {!p.is_active && <span className="text-red-700"> · Đã khóa</span>}
+                  {!p.is_active && <span className="text-rose-700"> · Đã khóa</span>}
                 </p>
                 <small>
                   {p.username !== p.member_code.toLowerCase() ? `@${p.username} · ` : ""}
@@ -325,12 +325,24 @@ export function AdminPanelClient(data: Props) {
                 <div className="rb-actions mt-2">
                   {memberships
                     .filter((m) => m.user_id === p.id)
-                    .map((m) => (
-                      <span className="rb-chip bg-slate-50 border-slate-200" key={m.team_id}>
-                        {m.team_role === "head" ? "Trưởng " : ""}
-                        {teams.find((t) => t.id === m.team_id)?.name}
-                      </span>
-                    ))}
+                    .map((m) => {
+                      const team = teams.find((t) => t.id === m.team_id);
+                      return (
+                        <span
+                          className="rb-chip inline-flex items-center gap-1.5 bg-[#fffdf7] border-zinc-900/75 text-zinc-900"
+                          key={m.team_id}
+                        >
+                          {team ? (
+                            <i
+                              className="size-2 rounded-full border border-zinc-900"
+                              style={{ backgroundColor: team.badge_color }}
+                            />
+                          ) : null}
+                          {m.team_role === "head" ? "Trưởng " : ""}
+                          {team?.name}
+                        </span>
+                      );
+                    })}
                 </div>
               </div>
               {(data.workflows || data.canProvision || p.id !== currentLeadId) && (

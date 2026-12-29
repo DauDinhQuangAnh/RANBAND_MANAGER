@@ -1,32 +1,41 @@
 /* ============================================================================
  * RANBAND DESIGN TOKENS
+ * Hệ màu thống nhất giữa Trang Công khai (/) và Cổng Nội bộ (/portal).
  * Khi Lead Quang Anh cung cấp Logo & Bảng màu chính thức, chỉ cần cập nhật
- * nhóm biến --brand-* bên dưới là toàn bộ Trang Công khai (/) tự đồng bộ màu!
+ * nhóm biến --brand-* bên dưới là toàn bộ hệ thống tự đồng bộ màu!
  * ============================================================================ */
 
 :root {
-  /* --- Trang Công khai (/): Phong cách Poster Indie / Zine vui nhộn --- */
+  /* --- Bảng màu thương hiệu Rắn Band: Poster Indie / Zine --- */
   --brand-paper: #fffdf7;
   --brand-surface: #ffffff;
   --brand-ink: #18181b;
   --brand-muted: #52525b;
 
-  /* Màu thương hiệu tạm (thay theo Logo Rắn Band khi có) */
+  /* Màu thương hiệu chủ đạo */
   --brand-primary: #ff5722;       /* Cam cháy năng lượng */
+  --brand-primary-hover: #ea580c; /* Cam đậm khi hover */
   --brand-primary-ink: #ffffff;
   --brand-secondary: #16a34a;     /* Xanh lá "Rắn" trẻ trung */
   --brand-accent: #facc15;        /* Vàng sticker nổi bật */
+  --brand-accent-soft: #fef9c3;   /* Kem vàng nhạt cho hover dịu mắt */
   --brand-chaotic: #7c3aed;       /* Tím nhấn khi bật "Chế độ Bất ổn" */
 
   --indie-border: 2px solid var(--brand-ink);
   --indie-shadow: 4px 4px 0px var(--brand-ink);
   --indie-shadow-sm: 2px 2px 0px var(--brand-ink);
 
-  /* --- Cổng Nội bộ (/portal): Workspace tối giản kiểu Notion / Linear --- */
-  --portal-bg: #f8fafc;
-  --portal-surface: #ffffff;
-  --portal-border: #e2e8f0;
-  --portal-ink: #0f172a;
-  --portal-muted: #64748b;
-  --portal-accent: #0f172a;
+  /* --- Cổng Nội bộ (/portal): Đồng bộ Poster Indie gọn gàng cho công việc hằng ngày --- */
+  --portal-bg: var(--brand-paper);
+  --portal-surface: var(--brand-surface);
+  --portal-border: var(--brand-ink);
+  --portal-divider: rgba(24, 24, 27, 0.13);
+  --portal-ink: var(--brand-ink);
+  --portal-muted: var(--brand-muted);
+  --portal-accent: var(--brand-primary);
+  --portal-accent-hover: var(--brand-primary-hover);
+  --portal-highlight: var(--brand-accent);
+  --portal-highlight-soft: var(--brand-accent-soft);
+  --portal-shadow: 3px 3px 0px var(--brand-ink);
+  --portal-shadow-sm: 2px 2px 0px var(--brand-ink);
 }
