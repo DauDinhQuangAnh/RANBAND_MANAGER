@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -28,6 +28,35 @@ import { MemberStageBackdrop } from "./MemberStageBackdrop";
 import { SuggestionModal } from "./SuggestionModal";
 import { TeamLeaderModal } from "./TeamLeaderModal";
 
+const preloadedImageUrls = new Set<string>();
+
+function preloadImageUrls(urls: Array<string | null | undefined>) {
+  if (typeof window === "undefined") return;
+  for (const url of urls) {
+    if (!url || preloadedImageUrls.has(url)) continue;
+    preloadedImageUrls.add(url);
+    const img = new window.Image();
+    img.decoding = "async";
+    img.src = url;
+    if (typeof img.decode === "function") {
+      img.decode().catch(() => {
+        // Bỏ qua lỗi decode ngầm (ảnh vẫn nằm trong cache HTTP)
+      });
+    }
+  }
+}
+
+function collectUnitMemberPhotos(unit: LeadershipUnit): string[] {
+  const urls: string[] = [];
+  for (const member of unit.members) {
+    if (member.photoSerious) urls.push(member.photoSerious);
+    if (member.photoChaotic && member.photoChaotic !== member.photoSerious) {
+      urls.push(member.photoChaotic);
+    }
+  }
+  return urls;
+}
+
 export function PublicBandShowcase() {
   const [isChaotic, setIsChaotic] = useState(false);
   const [activeMediaTab, setActiveMediaTab] = useState<"live" | "review">("live");
@@ -36,6 +65,30 @@ export function PublicBandShowcase() {
   const [modalCategory, setModalCategory] = useState<"review_place" | "song_request">(
     "review_place"
   );
+
+  // Âm thầm nạp trước bộ ảnh thành viên trong các Ban khi trình duyệt rảnh
+  // để bấm vào Ban Âm nhạc / Truyền thông / Hậu cần hiện ảnh tức thì (kể cả trên mobile).
+  useEffect(() => {
+    const allMemberUrls = LEADERSHIP_UNITS.flatMap(collectUnitMemberPhotos);
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof win.requestIdleCallback === "function") {
+      const idleId = win.requestIdleCallback(() => preloadImageUrls(allMemberUrls), {
+        timeout: 1500,
+      });
+      return () => {
+        if (typeof win.cancelIdleCallback === "function") {
+          win.cancelIdleCallback(idleId);
+        }
+      };
+    }
+
+    const timerId = window.setTimeout(() => preloadImageUrls(allMemberUrls), 600);
+    return () => window.clearTimeout(timerId);
+  }, []);
 
   const heroCopy = isChaotic ? BAND_META.heroChaotic : BAND_META.heroSerious;
   const leaderUnit = LEADERSHIP_UNITS.find((u) => u.id === "leader");
@@ -59,6 +112,8 @@ export function PublicBandShowcase() {
         key={unit.id}
         type="button"
         onClick={() => setSelectedUnit(unit)}
+        onPointerEnter={() => preloadImageUrls(collectUnitMemberPhotos(unit))}
+        onFocus={() => preloadImageUrls(collectUnitMemberPhotos(unit))}
         aria-label={`${unit.leaderName} — ${cornerLabel}`}
         className={`indie-btn group flex w-full flex-col overflow-hidden rounded-3xl text-center transition-colors ${
           isChaotic ? "bg-violet-50/90" : "bg-white"
@@ -66,7 +121,7 @@ export function PublicBandShowcase() {
       >
         {/* Khung chân dung Poster đồng đều cho cả Leader & 3 Trưởng Ban */}
         <div
-          className={`relative flex h-80 w-full flex-col justify-between overflow-hidden border-b-2 border-zinc-900 sm:h-[340px] ${unit.accentBg}`}
+          className={`homepage-stage-bg relative flex h-80 w-full flex-col justify-between overflow-hidden border-b-2 border-zinc-900 sm:h-[340px] ${unit.accentBg}`}
         >
           <MemberStageBackdrop theme={unit.id} isChaotic={isChaotic} />
 
@@ -90,6 +145,8 @@ export function PublicBandShowcase() {
               <img
                 src={cutoutSrc}
                 alt={unit.leaderName}
+                decoding="async"
+                fetchPriority="high"
                 className="max-h-[275px] max-w-full w-auto object-contain object-bottom drop-shadow-[0_14px_18px_rgba(24,24,27,0.34)] transition-transform duration-300 group-hover:scale-[1.04] sm:max-h-[295px]"
               />
             ) : (

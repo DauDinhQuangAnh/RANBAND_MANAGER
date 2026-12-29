@@ -82,6 +82,17 @@ body:has(dialog.indie-dialog[open]) {
   overflow: hidden;
 }
 
+/* Tạm dừng hiệu ứng xoay trên 4 thẻ nền trang chủ khi popup đang mở để giảm tải GPU/CPU */
+html:has(dialog.indie-dialog[open]) .homepage-stage-bg .leader-spin-slow,
+html:has(dialog.indie-dialog[open]) .homepage-stage-bg .leader-spin-reverse,
+html:has(dialog.indie-dialog[open]) .homepage-stage-bg .leader-halo-pulse,
+html:has(dialog.indie-dialog[open]) .homepage-stage-bg .leader-guitar-sway,
+html:has(dialog.indie-dialog[open]) .homepage-stage-bg .leader-float,
+html:has(dialog.indie-dialog[open]) .homepage-stage-bg .leader-float-delayed,
+html:has(dialog.indie-dialog[open]) .homepage-stage-bg .leader-float-slow {
+  animation-play-state: paused;
+}
+
 /* Hiệu ứng sân khấu phía sau thẻ Leader */
 @keyframes leader-spin-slow {
   from {

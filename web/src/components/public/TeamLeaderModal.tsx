@@ -177,6 +177,8 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                               <img
                                 src={memberPhoto}
                                 alt={member.name}
+                                loading="eager"
+                                decoding="async"
                                 className="relative z-10 h-full w-full object-contain object-bottom"
                               />
                             ) : (
@@ -244,6 +246,9 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                       <img
                         src={activePhoto}
                         alt={selectedMember.name}
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
                         className="max-h-[250px] max-w-full w-auto object-contain object-bottom drop-shadow-[0_14px_18px_rgba(24,24,27,0.34)] transition-transform duration-300 group-hover:scale-[1.04] sm:max-h-[285px]"
                       />
                     ) : (
