@@ -280,6 +280,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Đậu Đình Hải",
         roleTitle: "Ban Truyền thông • Cajon • Kiêm Ban Hậu cần",
         shortRole: "Truyền thông • Cajon • Hậu cần",
+        photoSerious: "/images/members/dau-dinh-hai.webp",
+        photoChaotic: "/images/members/dau-dinh-hai.webp",
         avatarEmojiSerious: "🥁",
         avatarEmojiChaotic: "😎",
         bioSerious:
@@ -374,6 +376,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Đậu Đình Hải",
         roleTitle: "Cajon • Kiêm Ban Truyền thông & Ban Hậu cần",
         shortRole: "Cajon • Truyền thông & Hậu cần",
+        photoSerious: "/images/members/dau-dinh-hai.webp",
+        photoChaotic: "/images/members/dau-dinh-hai.webp",
         avatarEmojiSerious: "🥁",
         avatarEmojiChaotic: "💥",
         bioSerious:
@@ -507,6 +511,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Đậu Đình Hải",
         roleTitle: "Ban Hậu cần • Cajon • Kiêm Ban Truyền thông",
         shortRole: "Hậu cần • Cajon • Truyền thông",
+        photoSerious: "/images/members/dau-dinh-hai.webp",
+        photoChaotic: "/images/members/dau-dinh-hai.webp",
         avatarEmojiSerious: "🥁",
         avatarEmojiChaotic: "😎",
         bioSerious:
