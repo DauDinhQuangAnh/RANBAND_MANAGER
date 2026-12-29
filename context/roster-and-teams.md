@@ -15,7 +15,7 @@
 | 4 | **Vũ Thiện Tâm** | `[Chờ cập nhật]` | Truyền thông & Hậu cần | **Ban Truyền thông** + **Ban Hậu cần** | Kiêm nhiệm 2 Ban • Đã có ảnh tách nền (`vu-thien-tam.webp`) |
 | 5 | **Phạm Yến Trinh** | `[Chờ cập nhật]` | **Designer** (Ban Truyền thông) | **Ban Truyền thông** | Designer của team • Đã có ảnh tách nền (`pham-yen-trinh.webp`) |
 | 6 | **Phan Lê Thế Sơn** | `[Chờ cập nhật]` | **Trưởng Ban Âm nhạc • Guitar** | **Ban Âm nhạc** + **Ban Hậu cần** | Đã chốt Trưởng Ban Âm nhạc • Kiêm Hậu cần • Đã có ảnh tách nền (`phan-le-the-son.webp`) |
-| 7 | **Tuấn Kiệt** *(chờ cập nhật họ đầy đủ)* | `[Chờ cập nhật]` | **Guitar** | **Ban Âm nhạc** + **Ban Hậu cần** | Kiêm nhiệm 2 Ban |
+| 7 | **Tuấn Kiệt** *(chờ cập nhật họ đầy đủ)* | `[Chờ cập nhật]` | **Guitar** | **Ban Âm nhạc** + **Ban Hậu cần** | Kiêm nhiệm 2 Ban • Đã có ảnh tách nền (`tuan-kiet.webp`) |
 | 8 | **Thiên** *(chờ cập nhật họ tên đầy đủ)* | `[Chờ cập nhật]` | **Organ** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc • Đã có ảnh tách nền (`thien.webp`) |
 | 9 | **Hồ Chí Dũng** | `[Chờ cập nhật]` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
 | 10 | **Phong Phúc** *(chờ cập nhật họ đầy đủ nếu có)* | `[Chờ cập nhật]` | **Trưởng Ban Hậu cần • Vocal** | **Ban Hậu cần** + **Ban Âm nhạc** | Đã chốt Trưởng Ban Hậu cần • Kiêm Vocal • Đã có ảnh tách nền (`phong-phuc.webp`) |

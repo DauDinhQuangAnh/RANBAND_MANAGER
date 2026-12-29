@@ -363,6 +363,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Tuấn Kiệt",
         roleTitle: "Guitar • Ban Âm nhạc • Kiêm Ban Hậu cần",
         shortRole: "Guitar • Kiêm Hậu cần",
+        photoSerious: "/images/members/tuan-kiet.webp",
+        photoChaotic: "/images/members/tuan-kiet.webp",
         avatarEmojiSerious: "🎸",
         avatarEmojiChaotic: "⚡",
         bioSerious:
@@ -528,6 +530,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Tuấn Kiệt",
         roleTitle: "Ban Hậu cần • Guitar (Ban Âm nhạc)",
         shortRole: "Hậu cần • Guitar",
+        photoSerious: "/images/members/tuan-kiet.webp",
+        photoChaotic: "/images/members/tuan-kiet.webp",
         avatarEmojiSerious: "🎸",
         avatarEmojiChaotic: "⚡",
         bioSerious:
