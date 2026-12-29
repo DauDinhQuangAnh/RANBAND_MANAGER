@@ -5,6 +5,11 @@
 
 ---
 
+## [2026-12-30] — Gắn Video Intro Ver.04 (16:9 Full HD) lên đầu Trang Công khai
+
+- Nén tối ưu video `RanBand-V4-16x9.mp4` (`1920×1080`, 1 phút 38 giây, `yuv420p`, `+faststart`, giảm 74% từ `100.3 MB` xuống `26.2 MB`) và đưa lên Supabase Storage bucket công khai `public-media` (không commit file `.mp4` nặng lên Git), kèm poster WebP `34 KB` ([ranband-v4-poster.webp](web/public/images/ranband-v4-poster.webp)).
+- Xây dựng component [HeroIntroVideo.tsx](web/src/components/public/HeroIntroVideo.tsx) và gắn ngay đầu Trang Công khai ([PublicBandShowcase.tsx](web/src/components/public/PublicBandShowcase.tsx)): cố định tỷ lệ `16:9` (`CLS = 0`), giữ nguyên chữ `RẮN BAND` trên poster không bị che, bấm phát mở thẳng video Full HD có âm thanh trên cả Desktop và Mobile.
+
 ## [2026-12-30] — Khắc phục toàn bộ 11 điểm nghẽn kiểm toán vận hành 6 tháng & Migration 005
 
 - **Migration 005 (`20261230000000_portal_scale_and_notifications.sql`):** Thêm chỉ mục `GIN` (`idx_portal_activity_recipients`) chống rớt thông báo cá nhân, cột `profiles.activity_read_at`, RPC `public.mark_activity_read()` (giữ nguyên RLS `profiles_update_lead_only`), và mở rộng `private.record_activity()` báo cho thành viên cùng Ban khi thêm/sửa `project_docs`. Nâng `verify_portal.sql` & `tests/postgres.ps1` lên **9/9 kiểm tra**; mã Next.js tương thích ngược staged rollout.

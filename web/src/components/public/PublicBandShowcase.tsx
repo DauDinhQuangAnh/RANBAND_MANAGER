@@ -24,6 +24,7 @@ import {
   LIVE_SESSIONS,
   type LeadershipUnit,
 } from "@/config/band-data";
+import { HeroIntroVideo } from "./HeroIntroVideo";
 import { MemberStageBackdrop } from "./MemberStageBackdrop";
 import { SuggestionModal } from "./SuggestionModal";
 import { TeamLeaderModal } from "./TeamLeaderModal";
@@ -190,6 +191,9 @@ export function PublicBandShowcase() {
             aria-label="Điều hướng chính"
             className="hidden items-center gap-5 text-sm font-bold md:flex"
           >
+            <a href="#intro-video" className="hover:text-[#ff5722]">
+              Intro Ver.04
+            </a>
             <a href="#doi-ngu" className="hover:text-[#ff5722]">
               Các Ban
             </a>
@@ -221,7 +225,10 @@ export function PublicBandShowcase() {
         </div>
       </header>
 
-      <main id="top" className="mx-auto max-w-6xl space-y-16 px-4 py-10 sm:px-6 sm:py-14">
+      <main id="top" className="mx-auto max-w-6xl space-y-12 px-4 py-6 sm:space-y-14 sm:px-6 sm:py-8">
+        {/* 0. VIDEO INTRO CHÍNH THỨC VER.04 NGAY ĐẦU TRANG */}
+        <HeroIntroVideo isChaotic={isChaotic} />
+
         {/* 1. HERO + CÔNG TẮC 2 NHÂN CÁCH */}
         <section className="indie-card relative overflow-hidden rounded-3xl p-6 sm:p-10">
           <div

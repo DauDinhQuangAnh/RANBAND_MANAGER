@@ -98,6 +98,17 @@ export const BAND_META = {
   name: "Rắn Band",
   location: "Đồng Nai",
   logoPath: null as string | null,
+  heroVideo: {
+    title: "Intro chính thức Rắn Band Ver.04",
+    subtitle: "13 thành viên • 3 Ban • Đồng Nai",
+    durationLabel: "01:38",
+    badgeSerious: "INTRO VER.04 • FULL HD",
+    badgeChaotic: "ĐỘI HÌNH VER.04 • LÊN NHẠC!",
+    src: "https://blmpjgifnbecspphoccq.supabase.co/storage/v1/object/public/public-media/ranband-v4-16x9.mp4",
+    poster: "/images/ranband-v4-poster.webp",
+    width: 1920,
+    height: 1080,
+  },
   heroSerious: {
     badge: "ĐỒNG NAI • ÂM NHẠC & TRẢI NGHIỆM",
     headlineLines: ["Chơi nhạc hết mình,", "rong chơi đất Đồng Nai."] as [string, string],
