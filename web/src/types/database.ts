@@ -16,11 +16,13 @@ export interface TeamRow {
 export interface ProfileRow {
   id: string;
   username: string;
+  member_code: string;
   display_name: string;
   nickname: string;
   instrument_role: string;
   system_role: SystemRole;
   is_active: boolean;
+  must_change_password: boolean;
   created_at: string;
   updated_at: string;
 }

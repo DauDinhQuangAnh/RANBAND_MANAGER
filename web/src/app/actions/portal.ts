@@ -19,6 +19,10 @@ const VALID_STATUSES: ReadonlySet<string> = new Set(["planned", "in_progress", "
 
 const VALID_DOC_TYPES: ReadonlySet<string> = new Set(["note", "link", "script"]);
 
+const MIN_PASSWORD_LENGTH = 8;
+const MAX_PASSWORD_LENGTH = 128;
+const MEMBER_CODE_PATTERN = /^RB[0-9]{4}$/;
+
 export async function signInAction(
   _prev: ActionState | null,
   formData: FormData,
@@ -30,18 +34,39 @@ export async function signInAction(
     };
   }
 
-  const rawUsername = String(formData.get("username") ?? "")
-    .trim()
-    .toLowerCase();
+  const rawInput = String(formData.get("username") ?? "").trim();
+  const normalized = rawInput.toLowerCase();
+  const upperCode = rawInput.toUpperCase();
   const password = String(formData.get("password") ?? "");
   const nextPath = String(formData.get("next") ?? "/portal");
 
-  if (!/^[a-z0-9_]{3,32}$/.test(rawUsername) || !password) {
-    return { ok: false, message: "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu." };
+  if (!/^[a-z0-9_]{3,32}$/.test(normalized) || !password) {
+    return { ok: false, message: "Vui lòng nhập đầy đủ mã số thành viên (MSTV) và mật khẩu." };
+  }
+
+  let resolvedUsername = normalized;
+  if (process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()) {
+    const admin = createAdminClient();
+    const lookup = MEMBER_CODE_PATTERN.test(upperCode)
+      ? await admin
+          .from("profiles")
+          .select("username")
+          .eq("member_code", upperCode)
+          .maybeSingle()
+      : await admin
+          .from("profiles")
+          .select("username")
+          .eq("username", normalized)
+          .maybeSingle();
+    if (lookup.data?.username) {
+      resolvedUsername = lookup.data.username;
+    }
+  } else if (upperCode === "RB0001") {
+    resolvedUsername = "quanganh";
   }
 
   const supabase = await createClient();
-  const email = usernameToInternalEmail(rawUsername);
+  const email = usernameToInternalEmail(resolvedUsername);
 
   const { data, error } = await supabase.auth.signInWithPassword({
     email,
@@ -55,14 +80,14 @@ export async function signInAction(
       return { ok: false, message: "Chưa kết nối được dịch vụ đăng nhập. Vui lòng thử lại sau." };
     return {
       ok: false,
-      message: "Sai tên đăng nhập hoặc mật khẩu. Nhắn Lead Quang Anh nếu bạn quên mật khẩu nhé!",
+      message: "Sai mã số thành viên hoặc mật khẩu. Nhắn Lead Quang Anh nếu bạn quên mật khẩu nhé!",
     };
   }
 
-  // Đảm bảo tài khoản có hồ sơ active trong bảng profiles
+  // Đảm bảo tài khoản có hồ sơ active trong bảng profiles và kiểm tra cờ đổi mật khẩu lần đầu
   const { data: profile, error: profileError } = await supabase
     .from("profiles")
-    .select("is_active")
+    .select("is_active, must_change_password")
     .eq("id", data.user.id)
     .maybeSingle();
 
@@ -76,11 +101,85 @@ export async function signInAction(
     };
   }
 
+  if (profile.must_change_password) {
+    redirect("/portal/change-password");
+  }
+
   const safeRedirect =
-    /^\/portal(?:\/|\?|$)/.test(nextPath) && !nextPath.startsWith("/portal/login")
+    /^\/portal(?:\/|\?|$)/.test(nextPath) &&
+    !nextPath.startsWith("/portal/login") &&
+    !nextPath.startsWith("/portal/change-password")
       ? nextPath
       : "/portal";
   redirect(safeRedirect);
+}
+
+export async function changeOwnPasswordAction(
+  _prev: ActionState | null,
+  formData: FormData,
+): Promise<ActionState> {
+  if (!isSupabaseConfigured()) {
+    return fail("Chưa cấu hình biến môi trường Supabase.");
+  }
+
+  const viewer = await getPortalViewer();
+  if (!viewer) {
+    return fail("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.");
+  }
+
+  const isForced = viewer.profile.must_change_password;
+  const currentPassword = String(formData.get("current_password") ?? "");
+  const newPassword = String(formData.get("new_password") ?? "");
+  const confirmPassword = String(formData.get("confirm_password") ?? "");
+
+  if (newPassword.length < MIN_PASSWORD_LENGTH || newPassword.length > MAX_PASSWORD_LENGTH) {
+    return fail(`Mật khẩu mới cần từ ${MIN_PASSWORD_LENGTH} đến ${MAX_PASSWORD_LENGTH} ký tự.`);
+  }
+  if (newPassword !== confirmPassword) {
+    return fail("Hai lần nhập mật khẩu mới không khớp nhau.");
+  }
+  if (isForced && !process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()) {
+    return fail("Chưa cấu hình quyền xác nhận đổi mật khẩu trên máy chủ.");
+  }
+
+  const supabase = await createClient();
+
+  if (!isForced) {
+    if (!currentPassword) {
+      return fail("Vui lòng nhập mật khẩu hiện tại.");
+    }
+    if (newPassword === currentPassword) {
+      return fail("Mật khẩu mới phải khác mật khẩu hiện tại.");
+    }
+    const { error: verifyError } = await supabase.auth.signInWithPassword({
+      email: usernameToInternalEmail(viewer.profile.username),
+      password: currentPassword,
+    });
+    if (verifyError) {
+      return fail("Mật khẩu hiện tại không đúng.");
+    }
+  }
+
+  const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
+  if (updateError) {
+    if (/same|different/i.test(updateError.message)) {
+      return fail("Mật khẩu mới phải khác mật khẩu tạm trước đó.");
+    }
+    return fail("Không cập nhật được mật khẩu. Vui lòng thử mật khẩu khác mạnh hơn.");
+  }
+
+  if (isForced) {
+    const { error: flagError } = await createAdminClient()
+      .from("profiles")
+      .update({ must_change_password: false })
+      .eq("id", viewer.profile.id);
+    if (flagError) {
+      return fail("Đã đổi mật khẩu nhưng chưa cập nhật trạng thái tài khoản. Hãy thử lại.");
+    }
+  }
+
+  revalidatePath("/portal", "layout");
+  redirect("/portal");
 }
 
 export async function signOutAction(): Promise<void> {
@@ -106,6 +205,7 @@ function writeError(e: { message: string; code?: string } | null) {
     project_closed: "Mở lại dự án trước khi thêm hoặc mở lại công việc.",
     schedule_required: "Chọn ngày giờ cho lịch hoạt động.",
     invalid_teams: "Trưởng Ban phải là thành viên của Ban đó.",
+    invalid_member_code: "Mã số thành viên cần đúng định dạng RB0001–RB9999.",
   };
   if (!e) return fail("Dữ liệu đã thay đổi hoặc bạn không còn quyền sửa. Hãy tải lại.");
   if (e.code === "23505") return fail("Dữ liệu đã tồn tại. Kiểm tra lại thông tin.");
@@ -114,7 +214,7 @@ function writeError(e: { message: string; code?: string } | null) {
 
 async function context(data: FormData, edit = true) {
   const viewer = await getPortalViewer();
-  if (!viewer) return null;
+  if (!viewer || viewer.profile.must_change_password) return null;
   const db = await createClient();
   const projectId = field(data, "project_id");
   const { data: p, error } = await db
@@ -297,7 +397,9 @@ export async function removeItem(data: FormData) {
 }
 
 export async function saveTeam(data: FormData) {
-  if (!(await getPortalViewer())?.isLead) return fail("Chỉ Lead có quyền quản lý Ban.");
+  const viewer = await getPortalViewer();
+  if (!viewer?.isLead || viewer.profile.must_change_password)
+    return fail("Chỉ Lead có quyền quản lý Ban.");
   const id = field(data, "id"),
     name = field(data, "name"),
     slug = field(data, "slug"),
@@ -315,14 +417,18 @@ export async function saveTeam(data: FormData) {
 
 export async function saveMember(data: FormData) {
   const viewer = await getPortalViewer();
-  if (!viewer?.isLead) return fail("Chỉ Lead có quyền quản lý tài khoản.");
+  if (!viewer?.isLead || viewer.profile.must_change_password)
+    return fail("Chỉ Lead có quyền quản lý tài khoản.");
   if (!viewer.workflows) return fail("Cần nâng cấp dữ liệu để phân Ban.");
   const db = await createClient();
-  const full_name = field(data, "display_name"),
-    username = field(data, "username").toLowerCase();
+  const full_name = field(data, "display_name");
+  const rawMemberCode = field(data, "member_code").toUpperCase();
+  const rawUsername = field(data, "username").toLowerCase();
   const teams = Array.from(new Set(data.getAll("team_ids").map(String)));
   const heads = Array.from(new Set(data.getAll("head_ids").map(String)));
   if (full_name.length < 2 || full_name.length > 80) return fail("Tên cần từ 2 đến 80 ký tự.");
+  if (rawMemberCode && !MEMBER_CODE_PATTERN.test(rawMemberCode))
+    return fail("Mã số thành viên cần đúng định dạng RB0001–RB9999.");
   if (heads.some((id) => !teams.includes(id)))
     return fail("Hãy chọn Ban tương ứng cho Trưởng Ban.");
   const params = {
@@ -331,6 +437,7 @@ export async function saveMember(data: FormData) {
     instrument: field(data, "instrument_role"),
     team_ids: teams,
     head_ids: heads,
+    ...(rawMemberCode ? { new_member_code: rawMemberCode } : {}),
   };
   const member_id = field(data, "user_id");
   if (member_id) {
@@ -338,8 +445,16 @@ export async function saveMember(data: FormData) {
     return r.error ? writeError(r.error) : saved("Đã lưu thông tin và phân Ban.");
   }
   const password = String(data.get("password") ?? "");
-  if (!/^[a-z0-9_]{3,32}$/.test(username) || password.length < 12)
-    return fail("Kiểm tra tên đăng nhập và mật khẩu (ít nhất 12 ký tự).");
+  const username = rawUsername || rawMemberCode.toLowerCase();
+  if (
+    !MEMBER_CODE_PATTERN.test(rawMemberCode) ||
+    !/^[a-z0-9_]{3,32}$/.test(username) ||
+    password.length < MIN_PASSWORD_LENGTH ||
+    password.length > MAX_PASSWORD_LENGTH
+  )
+    return fail(
+      `Kiểm tra MSTV (VD: RB0014) và mật khẩu tạm (${MIN_PASSWORD_LENGTH}–${MAX_PASSWORD_LENGTH} ký tự).`,
+    );
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY?.trim())
     return fail("Chưa cấu hình quyền cấp tài khoản.");
   const admin = createAdminClient();
@@ -349,11 +464,13 @@ export async function saveMember(data: FormData) {
     email_confirm: true,
   });
   if (error || !created.user)
-    return fail("Không cấp được tài khoản. Kiểm tra username và cấu hình Auth.");
+    return fail("Không cấp được tài khoản. Kiểm tra MSTV có bị trùng không.");
   const result = await db.rpc("save_portal_member", {
     ...params,
     member_id: created.user.id,
     new_username: username,
+    new_member_code: rawMemberCode,
+    require_password_change: true,
   });
   if (result.error) {
     // A lost response can mean the transaction was committed. Check before rollback.
@@ -367,27 +484,40 @@ export async function saveMember(data: FormData) {
         : writeError(result.error);
     }
   }
-  return saved("Đã cấp tài khoản và phân Ban.");
+  return saved(`Đã cấp tài khoản ${rawMemberCode} và phân Ban.`);
 }
 
 export async function changePassword(data: FormData) {
-  if (!(await getPortalViewer())?.isLead) return fail("Chỉ Lead được đặt lại mật khẩu.");
+  const viewer = await getPortalViewer();
+  if (!viewer?.isLead || viewer.profile.must_change_password)
+    return fail("Chỉ Lead được đặt lại mật khẩu.");
   const password = String(data.get("password") ?? "");
-  if (password.length < 12) return fail("Mật khẩu cần ít nhất 12 ký tự.");
+  if (password.length < MIN_PASSWORD_LENGTH || password.length > MAX_PASSWORD_LENGTH)
+    return fail(`Mật khẩu cần từ ${MIN_PASSWORD_LENGTH} đến ${MAX_PASSWORD_LENGTH} ký tự.`);
   const id = field(data, "user_id");
   const db = await createClient();
   const check = await db.from("profiles").select("id").eq("id", id).maybeSingle();
   if (!check.data || check.error) return fail("Không tìm thấy thành viên.");
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY?.trim())
     return fail("Chưa cấu hình quyền đổi mật khẩu.");
-  const { error } = await createAdminClient().auth.admin.updateUserById(id, { password });
-  return error ? fail("Không đổi được mật khẩu.") : saved("Đã đổi mật khẩu.");
+  const admin = createAdminClient();
+  const { error } = await admin.auth.admin.updateUserById(id, { password });
+  if (error) return fail("Không đổi được mật khẩu.");
+  // Nếu Lead cấp lại mật khẩu cho thành viên khác -> yêu cầu thành viên tự đổi khi đăng nhập lại
+  if (id !== viewer.profile.id) {
+    await admin.from("profiles").update({ must_change_password: true }).eq("id", id);
+  }
+  return saved(
+    id !== viewer.profile.id
+      ? "Đã đặt lại mật khẩu tạm. Thành viên sẽ tự đổi mật khẩu riêng ở lần đăng nhập kế tiếp."
+      : "Đã đổi mật khẩu.",
+  );
 }
 
 export async function toggleActive(data: FormData) {
   const viewer = await getPortalViewer();
   const id = field(data, "user_id");
-  if (!viewer?.isLead || id === viewer.profile.id)
+  if (!viewer?.isLead || viewer.profile.must_change_password || id === viewer.profile.id)
     return fail("Không thể thay đổi trạng thái này.");
   const db = await createClient();
   const next = field(data, "next") === "true";
@@ -404,7 +534,9 @@ export async function toggleActive(data: FormData) {
 }
 
 export async function markReviewed(data: FormData) {
-  if (!(await getPortalViewer())?.isLead) return fail("Chỉ Lead được duyệt thư.");
+  const viewer = await getPortalViewer();
+  if (!viewer?.isLead || viewer.profile.must_change_password)
+    return fail("Chỉ Lead được duyệt thư.");
   const db = await createClient();
   const r = await db
     .from("public_suggestions")

@@ -9,7 +9,10 @@ import { getPortalViewer } from "@/lib/portal/auth";
 export const dynamic = "force-dynamic";
 
 export default async function PortalLoginPage() {
-  if (await getPortalViewer()) redirect("/portal");
+  const viewer = await getPortalViewer();
+  if (viewer) {
+    redirect(viewer.profile.must_change_password ? "/portal/change-password" : "/portal");
+  }
   if (!isSupabaseConfigured()) {
     return <SetupRequiredCard />;
   }

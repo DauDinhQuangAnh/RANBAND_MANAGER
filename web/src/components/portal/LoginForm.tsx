@@ -38,7 +38,7 @@ export function LoginForm() {
               htmlFor="login-username"
               className="mb-1 block text-xs font-semibold text-slate-700"
             >
-              Tên đăng nhập
+              Mã số thành viên (MSTV)
             </label>
             <input
               id="login-username"
@@ -46,10 +46,10 @@ export function LoginForm() {
               type="text"
               required
               autoComplete="username"
-              autoCapitalize="none"
+              autoCapitalize="characters"
               spellCheck={false}
-              placeholder="VD: quanganh"
-              className="w-full rounded-lg border border-slate-300 px-3 py-3 text-base focus:border-teal-700 focus:outline-none"
+              placeholder="VD: RB0001"
+              className="w-full rounded-lg border border-slate-300 px-3 py-3 text-base uppercase placeholder:normal-case focus:border-teal-700 focus:outline-none"
             />
           </div>
 
@@ -99,7 +99,8 @@ export function LoginForm() {
 
         <div className="mt-5 border-t border-slate-100 pt-4 text-center">
           <p className="text-xs text-slate-500">
-            Cổng không mở đăng ký công khai. Quên mật khẩu hãy nhắn Lead cấp lại.
+            Đăng nhập lần đầu sẽ tự chuyển sang bước đặt mật khẩu riêng. Quên mật khẩu hãy nhắn Lead
+            cấp lại.
           </p>
           <Link
             href="/"

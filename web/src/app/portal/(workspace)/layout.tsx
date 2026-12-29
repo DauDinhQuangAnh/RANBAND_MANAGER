@@ -16,6 +16,9 @@ export default async function PortalWorkspaceLayout({ children }: { children: Re
   if (!viewer) {
     redirect("/portal/login?reason=session");
   }
+  if (viewer.profile.must_change_password) {
+    redirect("/portal/change-password");
+  }
 
   return (
     <PortalShell

@@ -56,7 +56,8 @@ export function TaskEditor({ detail, task }: { detail: ProjectDetailView; task?:
               <option value="">Chưa giao</option>
               {detail.members.map((m) => (
                 <option value={m.id} key={m.id}>
-                  {m.display_name} · @{m.username}
+                  {m.member_code ? `${m.member_code} · ` : ""}
+                  {m.display_name}
                 </option>
               ))}
             </select>
@@ -505,17 +506,17 @@ export function ProjectWorkspaceClient({
                 rows={3}
                 required
                 maxLength={2000}
-                placeholder={workflows ? "Dùng @username để nhắc thành viên" : "Nhập góp ý"}
+                placeholder={workflows ? "Dùng @RB0001 để nhắc thành viên" : "Nhập góp ý"}
               />
             </label>
             {workflows && (
               <details>
                 <summary className="text-xs text-slate-500 cursor-pointer">
-                  Tên đăng nhập của nhóm
+                  Mã số thành viên của nhóm
                 </summary>
                 {participants.map((m) => (
                   <small className="block" key={m.id}>
-                    {m.display_name} · @{m.username}
+                    {m.display_name} · @{m.member_code ?? m.username}
                   </small>
                 ))}
               </details>

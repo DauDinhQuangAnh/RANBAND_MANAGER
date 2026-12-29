@@ -21,8 +21,8 @@ async function main() {
     console.log("Đã có Lead hoặc hồ sơ quanganh. Giữ nguyên tài khoản và quyền hiện tại.");
     return;
   }
-  if (!password || password.length < 12)
-    throw new Error("Cần LEAD_INIT_PASSWORD ít nhất 12 ký tự.");
+  if (!password || password.length < 8)
+    throw new Error("Cần LEAD_INIT_PASSWORD ít nhất 8 ký tự.");
   const { data: created, error: createError } = await db.auth.admin.createUser({
     email: "quanganh@" + domain,
     password,
@@ -32,8 +32,10 @@ async function main() {
   const result = await db.from("profiles").insert({
     id: created.user.id,
     username: "quanganh",
+    member_code: "RB0001",
     display_name: "Đậu Đình Quang Anh",
     system_role: "lead",
+    must_change_password: false,
   });
   if (result.error) {
     // A dropped response may hide a successful insert.

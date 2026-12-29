@@ -42,14 +42,17 @@ async function all<T>(db: Client, table: string, columns = "*", projectId?: stri
 }
 async function directory(db: Client) {
   const [people, memberships] = await Promise.all([
-    all<Person>(db, "profiles", "id,display_name,username,is_active,system_role,nickname"),
+    all<Person>(db, "profiles", "id,member_code,display_name,username,is_active,system_role,nickname"),
     db
       .from("team_members")
       .select("team_id,user_id,team_role")
       .then((r) => checked(r) as Membership[]),
   ]);
   return {
-    people: people.sort((a, b) => a.display_name.localeCompare(b.display_name, "vi")),
+    people: people.sort((a, b) =>
+      (a.member_code ?? "").localeCompare(b.member_code ?? "") ||
+      a.display_name.localeCompare(b.display_name, "vi"),
+    ),
     memberships,
   };
 }
@@ -155,7 +158,7 @@ export async function getAdminOverviewData() {
     teams: teams.sort((a, b) => a.name.localeCompare(b.name, "vi")),
     profiles: profiles.sort(
       (a, b) =>
-        a.system_role.localeCompare(b.system_role) ||
+        a.member_code.localeCompare(b.member_code) ||
         a.display_name.localeCompare(b.display_name, "vi"),
     ),
     memberships,

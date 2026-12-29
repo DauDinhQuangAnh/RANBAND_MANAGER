@@ -1,7 +1,7 @@
 "use client";
 import { MoreActions } from "./Controls";
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, RefreshCw } from "lucide-react";
 import {
   saveMember,
   saveTeam,
@@ -12,6 +12,29 @@ import {
 import { formatDateTimeVN } from "@/lib/portal/format";
 import type { ProfileRow, TeamMemberRow, TeamRow, PublicSuggestionRow } from "@/types/database";
 import { Dialog, Form } from "./Controls";
+
+function computeNextMemberCode(profiles: ProfileRow[]): string {
+  let maxSeq = 0;
+  for (const p of profiles) {
+    const m = /^RB(\d{4})$/.exec(p.member_code ?? "");
+    if (m) {
+      const n = Number(m[1]);
+      if (n > maxSeq) maxSeq = n;
+    }
+  }
+  return `RB${String(maxSeq + 1).padStart(4, "0")}`;
+}
+
+function generateTempPassword(length = 10): string {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+  const bytes = new Uint8Array(length);
+  crypto.getRandomValues(bytes);
+  let out = "Rb";
+  for (let i = 0; i < length - 2; i++) {
+    out += alphabet[bytes[i] % alphabet.length];
+  }
+  return out;
+}
 
 interface Props {
   teams: TeamRow[];
@@ -63,7 +86,9 @@ function TeamEditor({ team }: { team?: TeamRow }) {
 }
 
 function MemberEditor({ data, p }: { data: Props; p?: ProfileRow }) {
+  const [tempPassword, setTempPassword] = useState("");
   if (!data.workflows || (!p && !data.canProvision)) return null;
+  const suggestedCode = p?.member_code ?? computeNextMemberCode(data.profiles);
   return (
     <Dialog
       label={
@@ -76,7 +101,7 @@ function MemberEditor({ data, p }: { data: Props; p?: ProfileRow }) {
           </>
         )
       }
-      title={p ? "Hồ sơ và phân Ban" : "Cấp tài khoản"}
+      title={p ? `Hồ sơ & phân Ban · ${p.member_code}` : "Cấp tài khoản mới"}
       primary={!p}
     >
       {(close) => (
@@ -86,25 +111,44 @@ function MemberEditor({ data, p }: { data: Props; p?: ProfileRow }) {
           ) : (
             <>
               <label>
-                Tên đăng nhập
+                Mã số thành viên (MSTV)
                 <input
-                  name="username"
+                  name="member_code"
                   autoComplete="off"
                   required
-                  pattern="[a-z0-9_]{3,32}"
-                  placeholder="3–32 chữ thường không dấu, số, dấu gạch dưới"
+                  defaultValue={suggestedCode}
+                  pattern="RB[0-9]{4}"
+                  placeholder="VD: RB0014"
                 />
               </label>
               <label>
-                Mật khẩu riêng (ít nhất 12 ký tự)
-                <input
-                  name="password"
-                  type="password"
-                  autoComplete="new-password"
-                  minLength={12}
-                  required
-                />
+                Mật khẩu tạm ban đầu (ít nhất 8 ký tự)
+                <div className="flex gap-2">
+                  <input
+                    name="password"
+                    type="text"
+                    autoComplete="new-password"
+                    minLength={8}
+                    maxLength={128}
+                    value={tempPassword}
+                    onChange={(e) => setTempPassword(e.target.value)}
+                    placeholder="Bấm Tạo ngẫu nhiên hoặc tự nhập"
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="rb-light shrink-0"
+                    onClick={() => setTempPassword(generateTempPassword(10))}
+                  >
+                    <RefreshCw size={14} />
+                    Tạo
+                  </button>
+                </div>
               </label>
+              <small>
+                Thành viên sẽ dùng MSTV + mật khẩu tạm để đăng nhập lần đầu và tự đổi mật khẩu riêng
+                ngay lập tức.
+              </small>
             </>
           )}
           <label>
@@ -157,6 +201,65 @@ function MemberEditor({ data, p }: { data: Props; p?: ProfileRow }) {
     </Dialog>
   );
 }
+function ResetPasswordDialog({
+  p,
+  isSelf,
+}: {
+  p: ProfileRow;
+  isSelf: boolean;
+}) {
+  const [nextPassword, setNextPassword] = useState("");
+  return (
+    <Dialog
+      label="Đặt lại mật khẩu"
+      title={`Đặt lại mật khẩu · ${p.member_code} (${p.display_name})`}
+    >
+      {(close) => (
+        <Form
+          action={changePassword}
+          done={() => {
+            setNextPassword("");
+            close();
+          }}
+          submit="Xác nhận đặt lại"
+        >
+          <input type="hidden" name="user_id" value={p.id} />
+          <label>
+            Mật khẩu tạm mới (ít nhất 8 ký tự)
+            <div className="flex gap-2">
+              <input
+                type="text"
+                name="password"
+                required
+                minLength={8}
+                maxLength={128}
+                value={nextPassword}
+                onChange={(e) => setNextPassword(e.target.value)}
+                placeholder="Bấm Tạo hoặc tự nhập"
+                autoComplete="new-password"
+              />
+              <button
+                type="button"
+                className="rb-light shrink-0"
+                onClick={() => setNextPassword(generateTempPassword(10))}
+              >
+                <RefreshCw size={14} />
+                Tạo
+              </button>
+            </div>
+          </label>
+          {!isSelf && (
+            <small>
+              Hãy copy mật khẩu tạm gửi riêng cho thành viên. Khi đăng nhập lại, hệ thống sẽ yêu cầu
+              tự đổi mật khẩu mới.
+            </small>
+          )}
+        </Form>
+      )}
+    </Dialog>
+  );
+}
+
 export function AdminPanelClient(data: Props) {
   const { teams, profiles, memberships, suggestions, currentLeadId } = data;
   const [tab, setTab] = useState("people");
@@ -200,12 +303,24 @@ export function AdminPanelClient(data: Props) {
           profiles.map((p) => (
             <article className="rb-line" key={p.id}>
               <div className="flex-1">
-                <p className="font-bold">
-                  {p.display_name} {p.system_role === "lead" && " · Lead"}{" "}
+                <p className="font-bold flex flex-wrap items-center gap-2">
+                  <span className="rb-chip bg-teal-50 border-teal-200 font-mono text-teal-900">
+                    {p.member_code}
+                  </span>
+                  <span>
+                    {p.display_name}
+                    {p.system_role === "lead" ? " · Lead" : ""}
+                  </span>
+                  {p.must_change_password && (
+                    <span className="rb-chip bg-amber-50 border-amber-200 text-amber-800">
+                      Chờ đổi MK lần đầu
+                    </span>
+                  )}
                   {!p.is_active && <span className="text-red-700"> · Đã khóa</span>}
                 </p>
                 <small>
-                  @{p.username} · {p.instrument_role || "Chưa ghi vai trò"}
+                  {p.username !== p.member_code.toLowerCase() ? `@${p.username} · ` : ""}
+                  {p.instrument_role || "Chưa ghi vai trò"}
                 </small>
                 <div className="rb-actions mt-2">
                   {memberships
@@ -219,26 +334,10 @@ export function AdminPanelClient(data: Props) {
                 </div>
               </div>
               {(data.workflows || data.canProvision || p.id !== currentLeadId) && (
-                <MoreActions title={p.display_name}>
+                <MoreActions title={`${p.member_code} · ${p.display_name}`}>
                   <MemberEditor data={data} p={p} />
                   {data.canProvision && (
-                    <Dialog label="Đổi mật khẩu" title={"Đổi mật khẩu · " + p.display_name}>
-                      {(close) => (
-                        <Form action={changePassword} done={close} submit="Xác nhận đổi mật khẩu">
-                          <input type="hidden" name="user_id" value={p.id} />
-                          <label>
-                            Mật khẩu mới
-                            <input
-                              type="password"
-                              name="password"
-                              required
-                              minLength={12}
-                              autoComplete="new-password"
-                            />
-                          </label>
-                        </Form>
-                      )}
-                    </Dialog>
+                    <ResetPasswordDialog p={p} isSelf={p.id === currentLeadId} />
                   )}
                   {p.id !== currentLeadId && (
                     <Form

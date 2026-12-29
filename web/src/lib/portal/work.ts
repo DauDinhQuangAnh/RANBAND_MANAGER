@@ -10,7 +10,7 @@ import { isWithinWeek } from "./format";
 export type Person = Pick<
   ProfileRow,
   "id" | "display_name" | "username" | "is_active" | "system_role" | "nickname"
->;
+> & { member_code?: string };
 export type Membership = Pick<TeamMemberRow, "team_id" | "user_id" | "team_role">;
 
 export function canAssign(person: Person | undefined, teamId: string, memberships: Membership[]) {

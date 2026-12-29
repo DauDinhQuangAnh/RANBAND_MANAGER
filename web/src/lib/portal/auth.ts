@@ -44,7 +44,7 @@ export const getPortalViewer = cache(async (): Promise<PortalViewer | null> => {
     supabase
       .from("profiles")
       .select(
-        "id, username, display_name, nickname, instrument_role, system_role, is_active, created_at, updated_at",
+        "id, username, member_code, display_name, nickname, instrument_role, system_role, is_active, must_change_password, created_at, updated_at",
       )
       .eq("id", userId)
       .maybeSingle(),
@@ -83,6 +83,6 @@ export const getPortalViewer = cache(async (): Promise<PortalViewer | null> => {
 });
 
 export function canEditTeam(viewer: PortalViewer | null, teamId: string): boolean {
-  if (!viewer) return false;
+  if (!viewer || viewer.profile.must_change_password) return false;
   return viewer.isLead || viewer.teamIds.has(teamId);
 }

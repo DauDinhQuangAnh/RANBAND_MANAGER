@@ -14,6 +14,7 @@ import {
   Ellipsis,
   FolderKanban,
   ChevronRight,
+  KeyRound,
 } from "lucide-react";
 import { signOutAction } from "@/app/actions/portal";
 import type { ProfileRow, TeamRow } from "@/types/database";
@@ -63,14 +64,25 @@ export function PortalShell({
       <div className="min-w-0">
         <p className="font-semibold">{profile.display_name}</p>
         <small>
-          @{profile.username} · {profile.system_role === "lead" ? "Lead" : "Thành viên"}
+          <span className="font-mono font-bold text-teal-800">{profile.member_code}</span> ·{" "}
+          {profile.system_role === "lead" ? "Lead" : "Thành viên"}
         </small>
       </div>
-      <form action={signOutAction}>
-        <button className="rb-light" aria-label="Đăng xuất" title="Đăng xuất">
-          <LogOut size={17} />
-        </button>
-      </form>
+      <div className="flex items-center gap-1.5">
+        <Link
+          href="/portal/change-password"
+          className="rb-light"
+          aria-label="Đổi mật khẩu"
+          title="Đổi mật khẩu"
+        >
+          <KeyRound size={16} />
+        </Link>
+        <form action={signOutAction}>
+          <button className="rb-light" aria-label="Đăng xuất" title="Đăng xuất">
+            <LogOut size={17} />
+          </button>
+        </form>
+      </div>
     </div>
   );
   const teamLinks = teams.map((t) => (
