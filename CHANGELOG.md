@@ -5,8 +5,9 @@
 
 ---
 
-## [2026-12-29] — Bảng Kanban kéo thả trong Portal (Trello-style)
+## [2026-12-29] — Bảng Kanban kéo thả trong Portal (Trello-style) & Ảnh thành viên 12/13
 
+- Tách nền ảnh **Tiêu Tân** (`tieu-tan.webp`, `450×640`, ~29 KB — Vocal, Ban Âm nhạc; cắt tỉ lệ từ thắt lưng lên, xử lý sạch viền bóng tay áo và vùng tóc đỉnh đầu, kiểm tra kín nền checkerboard) — hoàn thiện **8/8** Ban Âm nhạc và nâng tổng lên **12/13** thành viên (chỉ còn `Lê Phước Lộc`).
 - Thêm bảng Kanban kéo thả 4 cột (`Cần làm`, `Đang làm`, `Chờ duyệt`, `Hoàn thành`), tạo thẻ nhanh ngay trong cột, lọc nhanh (tìm kiếm / Việc của tôi / người phụ trách / loại việc) và chuyển đổi qua lại sang chế độ Danh sách. Tách `Tài liệu` và `Thảo luận` thành tab riêng để bảng Kanban rộng thoáng; Dashboard hiển thị chip tiến độ từng việc.
 - Áp dụng Migration 004 (`task_kanban_columns`) lên Production Supabase (xác nhận 8/8 checks `verify_portal.sql` + Security Advisors sạch): chuyển dữ liệu cũ, đồng bộ 2 chiều `status <-> is_done`, và lưu thứ tự thẻ nguyên tử qua RPC `move_project_task` theo quyền Ban. Cập nhật unit test (16/16), kiểm thử SQL và tài liệu.
 

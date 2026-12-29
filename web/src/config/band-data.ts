@@ -453,6 +453,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Tiêu Tân",
         roleTitle: "Vocal • Ban Âm nhạc",
         shortRole: "Vocal",
+        photoSerious: "/images/members/tieu-tan.webp",
+        photoChaotic: "/images/members/tieu-tan.webp",
         avatarEmojiSerious: "🎤",
         avatarEmojiChaotic: "🔥",
         bioSerious:

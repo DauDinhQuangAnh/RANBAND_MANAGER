@@ -62,11 +62,11 @@ RANBAND_MANAGER/
 | Mục ngữ cảnh | File | Trạng thái | Ghi chú |
 | :--- | :--- | :---: | :--- |
 | Bản sắc, lịch sử ver4, địa bàn, định hướng | `context/band-profile.md` | **Đã có đầy đủ nền tảng** | Chờ bổ sung link Fanpage & kênh TikTok mới sau khi lập |
-| Danh sách 13 thành viên & 3 Ban | `context/roster-and-teams.md` | **Đã chốt 13 thành viên, 3 Ban & 13 MSTV (`RB0001`–`RB0013`)** | Đã hoàn thiện **11/13 ảnh tách nền** (chỉ còn thiếu 2 ảnh: `Tiêu Tân`, `Lê Phước Lộc`) & chờ tiểu sử chi tiết |
+| Danh sách 13 thành viên & 3 Ban | `context/roster-and-teams.md` | **Đã chốt 13 thành viên, 3 Ban & 13 MSTV (`RB0001`–`RB0013`)** | Đã hoàn thiện **12/13 ảnh tách nền** (đủ 8/8 Ban Âm nhạc, chỉ còn thiếu 1 ảnh: `Lê Phước Lộc`) & chờ tiểu sử chi tiết |
 | Bộ nhận diện (Logo, màu, font, slogan) | `context/brand-assets.md` | **Chờ chốt bộ chính thức** | Web/Portal đang dùng bảng màu Poster Indie tạm (`theme-tokens.css`); đặt file logo chính thức vào `assets/brand/` khi có |
 | Lộ trình phát triển & Tầm nhìn Thiện nguyện | `context/roadmap-and-charity.md` | **Đã ghi chi tiết** | Sẽ tinh chỉnh thêm khi nhóm vào guồng |
 | Thiết bị, máy tính & Quy trình Edit AI | `context/tech-and-workflow.md` | **Đã ghi chi tiết** | Đã ghi rõ mô hình 2 máy (máy công ty + laptop ROG Strix G16) & pipeline Edit AI |
-| Website & Cổng nội bộ (`/portal`) | `context/web-design-plan.md` | **Đã triển khai live (001–003)** | Live tại `https://ranband-manager.vercel.app`, đồng bộ giao diện Poster Indie & MSTV `RB0001`–`RB0013` |
+| Website & Cổng nội bộ (`/portal`) | `context/web-design-plan.md` | **Đã triển khai live (001–004)** | Live tại `https://ranband-manager.vercel.app`, đồng bộ giao diện Poster Indie, MSTV `RB0001`–`RB0013` & Bảng Kanban 4 cột |
 | Quản lý Fanpage & Kênh TikTok | `channels/page-management.md` | **Đã dựng SOP & chốt Ban phụ trách** | Trưởng Ban Truyền thông: **Đậu Thị Thanh Mai**; chờ cập nhật link Fanpage & lập kênh TikTok mới |
 
 ---

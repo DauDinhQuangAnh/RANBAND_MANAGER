@@ -21,7 +21,7 @@
 | **RB0008** | **Phong Phúc** *(chờ cập nhật họ đầy đủ nếu có)* | `RB0008` | **Trưởng Ban Hậu cần • Vocal** | **Ban Hậu cần** + **Ban Âm nhạc** | Đã chốt Trưởng Ban Hậu cần • Kiêm Vocal • Đã có ảnh tách nền (`phong-phuc.webp`) |
 | **RB0009** | **Phan Lê Thế Sơn** | `RB0009` | **Trưởng Ban Âm nhạc • Guitar** | **Ban Âm nhạc** + **Ban Hậu cần** | Đã chốt Trưởng Ban Âm nhạc • Kiêm Hậu cần • Đã có ảnh tách nền (`phan-le-the-son.webp`) |
 | **RB0010** | **Vũ Thiện Tâm** | `RB0010` | Truyền thông & Hậu cần | **Ban Truyền thông** + **Ban Hậu cần** | Kiêm nhiệm 2 Ban • Đã có ảnh tách nền (`vu-thien-tam.webp`) |
-| **RB0011** | **Tiêu Tân** *(chờ cập nhật tên đầy đủ nếu có)* | `RB0011` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc |
+| **RB0011** | **Tiêu Tân** *(chờ cập nhật tên đầy đủ nếu có)* | `RB0011` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc • Đã có ảnh tách nền (`tieu-tan.webp`) |
 | **RB0012** | **Thiên** *(chờ cập nhật họ tên đầy đủ)* | `RB0012` | **Organ** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc • Đã có ảnh tách nền (`thien.webp`) |
 | **RB0013** | **Phạm Yến Trinh** | `RB0013` | **Designer** (Ban Truyền thông) | **Ban Truyền thông** | Designer của team • Đã có ảnh tách nền (`pham-yen-trinh.webp`) |
 
