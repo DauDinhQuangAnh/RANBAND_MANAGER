@@ -1,6 +1,6 @@
 # Quản lý Fanpage & Kênh Truyền thông — Rắn Band (ver4)
 
-> **Trạng thái:** Kế hoạch sơ bộ ban đầu — sẽ tinh chỉnh khi cập nhật Ban Truyền thông và link các kênh chính thức.
+> **Trạng thái:** Đã chốt Ban Truyền thông phụ trách (**Trưởng Ban: Đậu Thị Thanh Mai**); chờ cập nhật link Fanpage chính thức và lập kênh TikTok mới cho Rắn Band.
 
 ---
 
@@ -8,8 +8,8 @@
 
 | Kênh | Tên hiển thị | Handle / Link | Trạng thái | Phụ trách trực Page |
 | :--- | :--- | :--- | :---: | :--- |
-| **Facebook Fanpage** | `Rắn Band` *(chờ xác nhận tên chính xác)* | `[Chờ cập nhật link]` | **Mới tạo** | Quang Anh / `[Ban Truyền thông - chờ cập nhật]` |
-| **TikTok Rắn Band** | `Rắn Band` *(đồng bộ Fanpage)* | `[Chờ lập kênh mới]` | **Chưa tạo** | Quang Anh / `[Ban Truyền thông - chờ cập nhật]` |
+| **Facebook Fanpage** | `Rắn Band` *(chờ xác nhận tên chính xác)* | `[Chờ cập nhật link]` | **Mới tạo** | Quang Anh & Ban Truyền thông *(Trưởng Ban: Đậu Thị Thanh Mai; Đậu Đình Hải, Vũ Thiện Tâm, Phạm Yến Trinh)* |
+| **TikTok Rắn Band** | `Rắn Band` *(đồng bộ Fanpage)* | `[Chờ lập kênh mới]` | **Chưa tạo** | Quang Anh & Ban Truyền thông *(Trưởng Ban: Đậu Thị Thanh Mai; Đậu Đình Hải, Vũ Thiện Tâm, Phạm Yến Trinh)* |
 | **TikTok cá nhân Quang Anh (~6k follow)** | *(Kênh dịch AI Mark Rober / HTX Studio)* | *(Kênh cá nhân riêng)* | Đang hoạt động | **TÁCH BIỆT HOÀN TOÀN — KHÔNG ĐĂNG BÀI RẮN BAND** |
 
 ---

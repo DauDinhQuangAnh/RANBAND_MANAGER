@@ -9,7 +9,13 @@ import { once } from "node:events";
 test("bootstrap creates only the Lead and does not rewrite an existing account", async () => {
   const id = randomUUID();
   let users = 0;
-  const profiles: { username: string; system_role: string; id: string }[] = [];
+  const profiles: {
+    username: string;
+    member_code?: string;
+    system_role: string;
+    must_change_password?: boolean;
+    id: string;
+  }[] = [];
   const requests: string[] = [];
   const server = createServer(async (req, res) => {
     const endpoint = new URL(req.url ?? "/", "http://localhost").pathname;
@@ -59,7 +65,9 @@ test("bootstrap creates only the Lead and does not rewrite an existing account",
     assert.equal(users, 1);
     assert.equal(profiles.length, 1);
     assert.equal(profiles[0].username, "quanganh");
+    assert.equal(profiles[0].member_code, "RB0001");
     assert.equal(profiles[0].system_role, "lead");
+    assert.equal(profiles[0].must_change_password, false);
     assert.deepEqual(requests, [
       "GET /rest/v1/profiles",
       "POST /auth/v1/admin/users",

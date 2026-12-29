@@ -10,6 +10,7 @@ Thư mục `context/` là **nguồn sự thật duy nhất (Single Source of Tru
 RANBAND_MANAGER/
 ├── AGENTS.md                        # Quy tắc & hướng dẫn nạp ngữ cảnh tự động cho AI Agent
 ├── README.md                        # Giới thiệu tổng quan repository
+├── CHANGELOG.md                     # Lịch sử các mốc cập nhật & triển khai hệ thống
 ├── .gitignore                       # Chặn commit footage raw, file render nặng, node_modules, .venv
 │
 ├── context/                         # [MỤC NGỮ CẢNH] Toàn bộ bối cảnh về Rắn Band ver4
@@ -23,8 +24,8 @@ RANBAND_MANAGER/
 │   └── web-design-plan.md           # Bản thiết kế chi tiết Web & Portal đã được Lead duyệt (MVP v1)
 │
 ├── web/                             # [WEBSITE & PORTAL] Next.js 16 + Tailwind + Supabase (Deploy Vercel Free)
-│   ├── README.md                    # Hướng dẫn chạy cục bộ, nối Supabase và deploy Vercel
-│   ├── supabase/migrations/         # SQL schema 3NF + PostgreSQL RLS bảo vệ quyền sửa theo Ban
+│   ├── README.md                    # Hướng dẫn chạy cục bộ, nâng cấp migration 001–003 và deploy Vercel
+│   ├── supabase/migrations/         # SQL schema 3NF, RLS theo Ban, workflow, MSTV & cờ đổi mật khẩu (001–003)
 │   └── src/                         # Trang công khai (/) + Cổng nội bộ (/portal) + cấu hình band-data.ts
 │
 ├── channels/                        # [QUẢN LÝ PAGE & KÊNH] Vận hành Fanpage FB & TikTok
@@ -61,12 +62,12 @@ RANBAND_MANAGER/
 | Mục ngữ cảnh | File | Trạng thái | Ghi chú |
 | :--- | :--- | :---: | :--- |
 | Bản sắc, lịch sử ver4, địa bàn, định hướng | `context/band-profile.md` | **Đã có đầy đủ nền tảng** | Chờ bổ sung link Fanpage & kênh TikTok mới sau khi lập |
-| Danh sách 13 thành viên & 3 Ban | `context/roster-and-teams.md` | **Đã chốt 13 thành viên & 3 Ban** | Đang chờ bổ sung tiểu sử chi tiết, username Portal & 7 ảnh tách nền còn lại |
-| Bộ nhận diện (Logo, màu, font, slogan) | `context/brand-assets.md` | **Chờ Lead cung cấp** | Đặt file logo vào `assets/brand/` khi có |
+| Danh sách 13 thành viên & 3 Ban | `context/roster-and-teams.md` | **Đã chốt 13 thành viên, 3 Ban & 13 MSTV (`RB0001`–`RB0013`)** | Đã hoàn thiện **11/13 ảnh tách nền** (chỉ còn thiếu 2 ảnh: `Tiêu Tân`, `Lê Phước Lộc`) & chờ tiểu sử chi tiết |
+| Bộ nhận diện (Logo, màu, font, slogan) | `context/brand-assets.md` | **Chờ chốt bộ chính thức** | Web/Portal đang dùng bảng màu Poster Indie tạm (`theme-tokens.css`); đặt file logo chính thức vào `assets/brand/` khi có |
 | Lộ trình phát triển & Tầm nhìn Thiện nguyện | `context/roadmap-and-charity.md` | **Đã ghi chi tiết** | Sẽ tinh chỉnh thêm khi nhóm vào guồng |
 | Thiết bị, máy tính & Quy trình Edit AI | `context/tech-and-workflow.md` | **Đã ghi chi tiết** | Đã ghi rõ mô hình 2 máy (máy công ty + laptop ROG Strix G16) & pipeline Edit AI |
-| Ý tưởng sơ bộ Web & Cổng nội bộ (`/portal`) | `context/web-and-portal-vision.md` | **Đã nâng lên Design Spec** | Xem bản thiết kế đã duyệt tại `context/web-design-plan.md` và mã nguồn tại `web/` |
-| Quản lý Fanpage & Kênh TikTok | `channels/page-management.md` | **Đã dựng SOP sơ bộ** | Chờ cập nhật link Page & Ban Truyền thông phụ trách |
+| Website & Cổng nội bộ (`/portal`) | `context/web-design-plan.md` | **Đã triển khai live (001–003)** | Live tại `https://ranband-manager.vercel.app`, đồng bộ giao diện Poster Indie & MSTV `RB0001`–`RB0013` |
+| Quản lý Fanpage & Kênh TikTok | `channels/page-management.md` | **Đã dựng SOP & chốt Ban phụ trách** | Trưởng Ban Truyền thông: **Đậu Thị Thanh Mai**; chờ cập nhật link Fanpage & lập kênh TikTok mới |
 
 ---
 

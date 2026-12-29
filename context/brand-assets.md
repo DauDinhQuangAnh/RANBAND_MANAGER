@@ -1,8 +1,8 @@
 # Nhận diện Thương hiệu & Tài nguyên Đồ họa — Rắn Band (ver4)
 
-> **Trạng thái:** `[Chờ Lead Quang Anh cung cấp]`  
+> **Trạng thái:** **Bộ nhận diện chính thức `[Chờ chốt với Designer Phạm Yến Trinh & Lead Quang Anh]`** — trong thời gian chờ Logo chính thức, Website & Cổng nội bộ (`web/`) đang sử dụng tạm bảng màu & font **Poster Indie** cấu hình tập trung tại `web/src/styles/theme-tokens.css` (dễ thay 1 lần khi chốt bộ chính thức).  
 > **Thư mục lưu file gốc:** `assets/brand/`  
-> **Mục đích:** Khi có đầy đủ thông tin ở file này, AI Agent sẽ tự động đồng bộ **logo, mã màu, font chữ và phong cách hình ảnh** vào toàn bộ template Animation trong **Remotion** (intro, outro, phụ đề TikTok, thẻ điểm Review, lyrics Live Session) và thumbnail.
+> **Mục đích:** Khi có đầy đủ thông tin chính thức ở file này, AI Agent sẽ tự động đồng bộ **logo, mã màu, font chữ và phong cách hình ảnh** vào cả Website/Portal lẫn toàn bộ template Animation trong **Remotion** (intro, outro, phụ đề TikTok, thẻ điểm Review, lyrics Live Session) và thumbnail.
 
 ---
 
@@ -20,14 +20,14 @@
 
 ## 2. Bảng màu thương hiệu (Color Palette)
 
-*(Cập nhật mã HEX ngay khi Lead chốt logo để Remotion lấy làm biến màu chuẩn).*
+*(Bảng màu thương hiệu **chính thức** vẫn đang `[Chờ cập nhật]` khi chốt Logo. Dưới đây ghi nhận rõ bảng màu **tạm thời đang dùng trên Website & Cổng nội bộ** tại `web/src/styles/theme-tokens.css` để dễ tham chiếu và thay đồng loạt sau này).*
 
-| Vai trò màu | Mã HEX | Ứng dụng trong Video & Animation |
-| :--- | :---: | :--- |
-| **Màu chủ đạo (Primary)** | `[Chờ cập nhật]` | Điểm nhấn phụ đề, nút nhấn, thanh tiến trình, viền thẻ Review |
-| **Màu phụ (Secondary)** | `[Chờ cập nhật]` | Nền phụ, hiệu ứng chuyển cảnh, tag tên thành viên |
-| **Màu nhấn hài hước (Accent)** | `[Chờ cập nhật]` | Highlight từ khóa gây cười, chấm điểm review, sticker pop-up |
-| **Màu chữ sáng / tối** | `#FFFFFF` / `#111111` | Chữ phụ đề rõ nét kèm viền/đổ bóng trên nền video thực tế |
+| Vai trò màu | Mã HEX chính thức | Mã HEX tạm trên Web/Portal | Ứng dụng trong Web, Video & Animation |
+| :--- | :---: | :---: | :--- |
+| **Màu chủ đạo (Primary)** | `[Chờ cập nhật]` | `#FF5722` *(Cam cháy)* | CTA chính, điểm nhấn phụ đề, thanh tiến trình, viền nhấn |
+| **Màu nhấn (Accent)** | `[Chờ cập nhật]` | `#FACC15` *(Vàng sticker)* | Tab đang chọn, badge nổi bật, highlight từ khóa gây cười |
+| **Màu nền giấy & mực chữ** | `[Chờ cập nhật]` | `#FFFDF7` / `#18181B` | Nền giấy kem Poster Indie, viền `2px` & chữ sắc nét |
+| **Màu phụ theo 3 Ban** | `[Chờ cập nhật]` | Hồng `#FB7185` (Truyền thông) • Xanh trời `#38BDF8` (Âm nhạc) • Xanh bạc hà `#34D399` (Hậu cần) | Đồng bộ thẻ Ban trên Trang Công khai, Vương miện Leader & chip Ban trong Portal |
 
 ---
 
@@ -35,7 +35,8 @@
 
 > **Lưu ý bắt buộc cho tiếng Việt:** Mọi font chọn cho Rắn Band phải hỗ trợ đầy đủ **dấu tiếng Việt chuẩn** (không bị lỗi dấu nhảy dòng trong Remotion/DaVinci).
 
-- **Font tiêu đề / Chữ nhấn (Trend & Review):** `[Chờ cập nhật — gợi ý có thể dùng: Montserrat ExtraBold, Be Vietnam Pro Black, SVN/iCiel Việt hóa]`
+- **Font đang dùng tạm trên Web/Portal:** `Bricolage Grotesque` (tiêu đề) + `Be Vietnam Pro` (nội dung tiếng Việt).
+- **Font chính thức cho Video/Animation (Trend & Review):** `[Chờ cập nhật — gợi ý có thể dùng: Montserrat ExtraBold, Be Vietnam Pro Black, SVN/iCiel Việt hóa]`
 - **Font phụ đề (Sub Vlog):** `[Chờ cập nhật — yêu cầu dễ đọc trên màn hình điện thoại dọc 9:16]`
 - **Font Live Session (Lyrics):** `[Chờ cập nhật — nhẹ nhàng, có cảm xúc hơn font hài]`
 

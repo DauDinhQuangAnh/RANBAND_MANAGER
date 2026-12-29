@@ -1,6 +1,6 @@
 # Ý tưởng Sơ bộ: Website Công khai & Cổng Quản lý Nội bộ (Web + Portal)
 
-> **Trạng thái:** **Kế hoạch sơ bộ ban đầu (Draft Vision)** — lưu lại ý tưởng đã thống nhất để AI nắm bối cảnh lâu dài. **Chưa cần code gấp**; ưu tiên hiện tại vẫn là hoàn thiện nhân sự/logo và bắt đầu sản xuất nội dung truyền thông.
+> **Trạng thái:** **Tài liệu ý tưởng gốc (Draft Vision — Lưu lịch sử)** — Website & Cổng nội bộ đã được thiết kế chi tiết tại [`context/web-design-plan.md`](web-design-plan.md), triển khai mã nguồn tại [`web/`](../web/README.md) và chạy live tại **https://ranband-manager.vercel.app**. Tài liệu này được giữ lại để bảo tồn bối cảnh quyết định kiến trúc ban đầu.
 
 ---
 
@@ -52,7 +52,7 @@ Mục tiêu: Nơi để các thành viên truy cập theo **Ban**, theo dõi **D
 
 ---
 
-## 3. Điều kiện cần trước khi bắt đầu code Web/Portal
-- [x] Chốt danh sách **13 thành viên & tên các Ban chính thức** (`context/roster-and-teams.md`).
-- [ ] Có **Logo & bảng màu thương hiệu** (`context/brand-assets.md` + `assets/brand/`).
-- [ ] Chốt giao diện ưu tiên (Sáng kiểu Indie vui nhộn hay Dark mode kiểu sân khấu Acoustic) và chọn cấu trúc dự án (đặt trong thư mục `web/` của repo này hoặc tách repo riêng nối với Vercel).
+## 3. Trạng thái hiện thực hóa từ bản ý tưởng ban đầu
+- [x] Chốt danh sách **13 thành viên & tên các Ban chính thức** (`context/roster-and-teams.md`) và cấp đủ 13 tài khoản MSTV (`RB0001`–`RB0013`) trên Supabase.
+- [x] Chốt giao diện **Poster Indie / Zine** đồng bộ cho cả `/` và `/portal` trong `web/`, deploy live trên Vercel Free.
+- [ ] Chốt **Logo & bảng màu thương hiệu chính thức** (`context/brand-assets.md` + `assets/brand/`) để thay thế bảng màu tạm hiện tại.

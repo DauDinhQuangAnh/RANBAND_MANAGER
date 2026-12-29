@@ -12,6 +12,12 @@ set client_min_messages to warning;
 insert into auth.users select ('00000000-0000-0000-0000-00000000000'||i)::uuid from generate_series(1,5) i;
 insert into profiles(id,username,display_name,system_role,is_active)
 select id,'test'||right(id::text,1),'Member '||right(id::text,1),case when right(id::text,1)='1' then 'lead' else 'member' end,right(id::text,1)<>'5' from auth.users;
+-- Apply migration 003 onto an existing database with pre-populated profiles to verify backfill + constraints.
+\ir ../supabase/migrations/20261229100000_member_codes_and_passwords.sql
+do $$ begin
+  assert (select member_code from public.profiles where username='test1')='RB0001';
+  assert (select count(*) from public.profiles where member_code ~ '^RB[0-9]{4}$' and must_change_password=false)=5;
+end $$;
 set role authenticated;
 set app.testuser='00000000-0000-0000-0000-000000000001';
 select id as media from teams where slug='truyen-thong' \gset
@@ -22,7 +28,7 @@ select save_portal_member(id,display_name,'','',array[:'music'::uuid],'{}') from
 select save_portal_member(id,display_name,'','',array[:'media'::uuid,:'music'::uuid],'{}') from profiles where username='test4';
 set app.testuser='00000000-0000-0000-0000-000000000002';
 do $$
-declare p uuid; c int; t uuid;
+declare p uuid; c int; t uuid; code3 text;
 begin
  select id into p from projects where team_id=(select id from teams where slug='truyen-thong');
  assert (select count(*) from projects)=3;
@@ -53,7 +59,9 @@ begin
  exception when check_violation then null;end;
  update project_docs set content_md='revision' where project_id=p;
  assert (select count(*) from doc_revisions)=2;
- insert into project_comments(project_id,author_id,body) values(p,auth.uid(),'@test3 review');
+ -- Mention by MSTV (@RB000x) should notify target member just like @username
+ select member_code into strict code3 from profiles where username='test3';
+ insert into project_comments(project_id,author_id,body) values(p,auth.uid(),'@' || code3 || ' review');
  assert exists (select from portal_activity where recipients @> array[(select id from profiles where username='test3')]);
 end $$;
 set app.testuser='00000000-0000-0000-0000-000000000003';
@@ -87,12 +95,35 @@ set app.testuser='00000000-0000-0000-0000-000000000001';
 reset role;
 insert into auth.users(id) values('00000000-0000-0000-0000-000000000006');
 set role authenticated;
+-- Reject malformed member code
+do $$ begin
+  perform save_portal_member('00000000-0000-0000-0000-000000000006'::uuid,'Bad Code','','','{}','{}','bad_code','BAD1',true);
+  raise exception 'accepted invalid member code';
+exception when raise_exception then if sqlerrm<>'invalid_member_code' then raise; end if; end $$;
+-- Auto-assign next MSTV (RB0006) and default must_change_password = true
 select save_portal_member('00000000-0000-0000-0000-000000000006'::uuid,'New User','','',array[:'media'::uuid],array[:'media'::uuid],'new_user');
 do $$ begin
- assert (select count(*) from profiles where username='new_user' and system_role='member')=1;
+ assert (select count(*) from profiles where username='new_user' and system_role='member' and member_code='RB0006' and must_change_password=true)=1;
  assert (select count(*) from team_members where team_role='head')=1;
  assert (select team_role from team_members join profiles on user_id=id where username='test2')='member';
 end $$;
+-- While must_change_password = true, even team head is blocked from mutating projects by RLS
+set app.testuser='00000000-0000-0000-0000-000000000006';
+do $$ declare c int; begin
+ update projects set summary='Blocked Before Password Change';
+ get diagnostics c=row_count;
+ assert c=0;
+end $$;
+-- Once password is changed (must_change_password = false), team head can edit normally
+reset role;
+update public.profiles set must_change_password=false where id='00000000-0000-0000-0000-000000000006';
+set role authenticated;
+do $$ declare c int; begin
+ update projects set summary='Allowed After Password Change';
+ get diagnostics c=row_count;
+ assert c=1;
+end $$;
+set app.testuser='00000000-0000-0000-0000-000000000001';
 delete from projects where id=:'pid';
 do $$ begin
  assert (select count(*) from projects)=2;

@@ -1,7 +1,7 @@
 # Hồ sơ Rắn Band (ver4)
 
-> **Cập nhật gần nhất:** 2026-12-28  
-> **Trạng thái:** **Kế hoạch sơ bộ ban đầu** — band mới kiện toàn đội hình ver4, đang khởi động hệ thống truyền thông và quản lý.
+> **Cập nhật gần nhất:** 2026-12-29  
+> **Trạng thái:** **Kế hoạch sơ bộ ban đầu** — band mới kiện toàn đội hình ver4, đã triển khai Website & Cổng nội bộ MSTV live tại `https://ranband-manager.vercel.app`, đang hoàn thiện tư liệu truyền thông đầu tiên.
 
 ---
 
@@ -61,7 +61,7 @@
 ## 6. Những thông tin đang chờ Lead bổ sung
 
 - [ ] Link & tên chính xác của Facebook Fanpage mới tạo.
-- [ ] Link kênh TikTok Rắn Band (sau khi lập).
-- [ ] Hồ sơ chi tiết, ảnh tách nền & tiểu sử cho 13 thành viên (`context/roster-and-teams.md`).
-- [ ] Logo, màu sắc chủ đạo, font chữ, slogan (`context/brand-assets.md` + `assets/brand/`).
+- [ ] Link kênh TikTok Rắn Band (sau khi lập kênh mới).
+- [ ] 2 ảnh tách nền còn lại (`Tiêu Tân`, `Lê Phước Lộc` — hiện đã xong **11/13**) cùng họ tên đầy đủ & tiểu sử chi tiết thành viên (`context/roster-and-teams.md`).
+- [ ] Logo, màu sắc chủ đạo, font chữ, slogan chính thức (`context/brand-assets.md` + `assets/brand/`).
 - [ ] Khu vực cụ thể nhóm hay tụ tập tại Đồng Nai (ví dụ: Biên Hòa, Long Khánh, Trảng Bom, Long Thành...) và lịch sinh hoạt/tập nhạc định kỳ.

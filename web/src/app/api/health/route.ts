@@ -14,7 +14,7 @@ export async function GET() {
       });
       const body = await res.json();
       if (path.startsWith("/auth/")) return res.ok && typeof body.disable_signup === "boolean";
-      // Both portal migrations revoke anonymous SELECT. Never request member rows.
+      // All portal migrations (001–003) revoke anonymous SELECT. Never request member rows.
       return (res.status === 401 || res.status === 403) && body.code === "42501";
     } catch {
       return false;
@@ -26,7 +26,7 @@ export async function GET() {
     check("/rest/v1/portal_activity?select=id&limit=0"),
   ]);
   return Response.json(
-    // A rollout on 001 still serves the base workspace. Check 002 separately.
+    // Check base Auth/DB connectivity plus workflow tables; run supabase/verify_portal.sql for full 001–003 checks.
     { auth, database, workflows },
     {
       status: auth && database ? 200 : 503,
