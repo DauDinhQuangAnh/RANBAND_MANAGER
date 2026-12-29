@@ -110,7 +110,7 @@ export const BAND_META = {
   },
   heroSerious: {
     badge: "ĐỒNG NAI • ÂM NHẠC & TRẢI NGHIỆM",
-    headlineLines: ["Chơi nhạc hết mình,", "rong chơi đất Đồng Nai."] as [string, string],
+    headlineLines: ["Âm nhạc, truyền thông", "và lan tỏa."] as [string, string],
     subtext:
       "Hát mộc qua các số Live Session, khám phá góc vui Đồng Nai và lan tỏa năng lượng tích cực.",
   },
