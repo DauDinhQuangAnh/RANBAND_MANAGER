@@ -191,9 +191,6 @@ export function PublicBandShowcase() {
             aria-label="Điều hướng chính"
             className="hidden items-center gap-5 text-sm font-bold md:flex"
           >
-            <a href="#intro-video" className="hover:text-[#ff5722]">
-              Intro Ver.04
-            </a>
             <a href="#doi-ngu" className="hover:text-[#ff5722]">
               Các Ban
             </a>
@@ -225,11 +222,8 @@ export function PublicBandShowcase() {
         </div>
       </header>
 
-      <main id="top" className="mx-auto max-w-6xl space-y-12 px-4 py-6 sm:space-y-14 sm:px-6 sm:py-8">
-        {/* 0. VIDEO INTRO CHÍNH THỨC VER.04 NGAY ĐẦU TRANG */}
-        <HeroIntroVideo isChaotic={isChaotic} />
-
-        {/* 1. HERO + CÔNG TẮC 2 NHÂN CÁCH */}
+      <main id="top" className="mx-auto max-w-6xl space-y-16 px-4 py-10 sm:px-6 sm:py-14">
+        {/* 1. HERO + CÔNG TẮC 2 NHÂN CÁCH + VIDEO INTRO VER.04 */}
         <section className="indie-card relative overflow-hidden rounded-3xl p-6 sm:p-10">
           <div
             className={`absolute inset-x-0 top-0 h-2.5 transition-colors ${
@@ -238,7 +232,7 @@ export function PublicBandShowcase() {
           />
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="space-y-5 lg:col-span-7">
+            <div className="space-y-5 lg:col-span-6">
               <div className="flex flex-wrap items-center gap-2">
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full border-2 border-zinc-900 px-3 py-1 text-xs font-extrabold uppercase tracking-wide ${
@@ -331,29 +325,16 @@ export function PublicBandShowcase() {
               </div>
             </div>
 
-            {/* Clean Indie Poster Card */}
-            <div className="lg:col-span-5">
+            {/* Hero Indie Poster Video Card */}
+            <div className="lg:col-span-6">
               <div
-                className={`relative rounded-3xl border-2 border-zinc-900 p-6 shadow-[5px_5px_0px_#18181b] transition-colors ${
+                className={`relative rounded-3xl border-2 border-zinc-900 p-3.5 shadow-[5px_5px_0px_#18181b] transition-colors sm:p-4 ${
                   isChaotic ? "bg-violet-100" : "bg-orange-100"
                 }`}
               >
-                <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-zinc-900 bg-[#fffdf7] px-5 py-10 text-center">
-                  <div className="mb-3 text-5xl" aria-hidden="true">
-                    {isChaotic ? "🐍🤪🎶" : "🎸🥁🎹"}
-                  </div>
-                  <p className="font-display text-2xl font-extrabold tracking-tight">RẮN BAND</p>
-                  <p className="mt-1 text-xs font-bold uppercase tracking-widest text-zinc-500">
-                    Đồng Nai
-                  </p>
-                  <p className="mt-3 max-w-xs text-xs leading-relaxed text-zinc-600">
-                    {isChaotic
-                      ? "Tấu hài tự nhiên, hát mộc hết mình — năng lượng tích cực mỗi cuối tuần."
-                      : "Âm nhạc mộc mạc, hành trình khám phá Đồng Nai và những hoạt động ý nghĩa."}
-                  </p>
-                </div>
+                <HeroIntroVideo isChaotic={isChaotic} />
 
-                <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+                <div className="mt-3.5 flex flex-wrap justify-center gap-1.5">
                   {BAND_META.pillars.map((pillar) => (
                     <span
                       key={pillar}

@@ -8,7 +8,7 @@
 ## [2026-12-30] — Gắn Video Intro Ver.04 (16:9 Full HD) lên đầu Trang Công khai
 
 - Nén tối ưu video `RanBand-V4-16x9.mp4` (`1920×1080`, 1 phút 38 giây, `yuv420p`, `+faststart`, giảm 74% từ `100.3 MB` xuống `26.2 MB`) và đưa lên Supabase Storage bucket công khai `public-media` (không commit file `.mp4` nặng lên Git), kèm poster WebP `34 KB` ([ranband-v4-poster.webp](web/public/images/ranband-v4-poster.webp)).
-- Xây dựng component [HeroIntroVideo.tsx](web/src/components/public/HeroIntroVideo.tsx) và gắn ngay đầu Trang Công khai ([PublicBandShowcase.tsx](web/src/components/public/PublicBandShowcase.tsx)): cố định tỷ lệ `16:9` (`CLS = 0`), giữ nguyên chữ `RẮN BAND` trên poster không bị che, bấm phát mở thẳng video Full HD có âm thanh trên cả Desktop và Mobile.
+- Xây dựng component [HeroIntroVideo.tsx](web/src/components/public/HeroIntroVideo.tsx) và thay thế khung thẻ chờ trong phần Hero của [PublicBandShowcase.tsx](web/src/components/public/PublicBandShowcase.tsx) (cùng 4 thẻ trụ cột ngay bên dưới video): cố định tỷ lệ `16:9` (`CLS = 0`), giữ nguyên chữ `RẮN BAND` trên poster không bị che, bấm phát mở thẳng video Full HD có âm thanh trên cả Desktop và Mobile.
 
 ## [2026-12-30] — Khắc phục toàn bộ 11 điểm nghẽn kiểm toán vận hành 6 tháng & Migration 005
 
