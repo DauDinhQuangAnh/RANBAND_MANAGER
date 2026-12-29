@@ -24,17 +24,18 @@
 
 ## 2. Lược đồ Database (Supabase PostgreSQL — 3NF)
 
-Cấu trúc dữ liệu và phân quyền nằm trong 3 migration chạy theo thứ tự:
+Cấu trúc dữ liệu và phân quyền nằm trong 4 migration chạy theo thứ tự:
 - [Migration 001](../web/supabase/migrations/20261228045821_init_schema_and_rls.sql) — Lược đồ lõi & RLS.
 - [Migration 002](../web/supabase/migrations/20261228163343_portal_workflows.sql) — Workflow lịch, lịch sử tài liệu, thông báo & RPC phân Ban.
 - [Migration 003](../web/supabase/migrations/20261229100000_member_codes_and_passwords.sql) — MSTV (`RB0001`–`RB9999`), `must_change_password`, chặn RLS khi chưa đổi mật khẩu, nhắc tên `@RB000x` & RPC 9 tham số.
+- [Migration 004](../web/supabase/migrations/20261229150000_task_kanban_columns.sql) — Cột tiến độ, mô tả, thứ tự thẻ và RPC di chuyển trong một giao dịch (`move_project_task`).
 
 10 bảng chính trong schema `public`:
 1. `teams` — Danh sách các Ban (`id`, `slug`, `name`, `description`, `badge_color`).
 2. `profiles` — Hồ sơ 13 thành viên gắn 1-1 với `auth.users` (`id`, `username`, `member_code`, `display_name`, `nickname`, `instrument_role`, `system_role`, `is_active`, `must_change_password`).
 3. `team_members` — Bảng N-N cho phép 1 thành viên tham gia 1 hoặc nhiều Ban (`team_id`, `user_id`, `team_role`).
 4. `projects` — Dự án theo Ban (`id`, `team_id`, `title`, `summary`, `status`, `deadline`, `created_by`, `version`, `work_code`, `updated_at`).
-5. `project_tasks` — Checklist đầu việc & lịch hoạt động (`kind`: việc, họp, tập nhạc, quay, đăng bài).
+5. `project_tasks` — Thẻ Kanban (`status`, `description`, `sort_order`, `is_done`) và lịch hoạt động (`kind`: việc, họp, tập nhạc, quay, đăng bài).
 6. `project_docs` — Tài liệu dạng Markdown hoặc đường link ngoài (Drive, Canva, kịch bản repo).
 7. `project_comments` — Luồng bình luận góp ý mở cho cả 13 thành viên (hỗ trợ trả lời `reply_to`).
 8. `public_suggestions` — Hộp thư khán giả từ `/` gửi yêu cầu bài hát / đề xuất địa điểm review ở Đồng Nai.
@@ -56,6 +57,13 @@ Ngày 29/12/2026, [Portal trên Vercel](https://ranband-manager.vercel.app/porta
 - **Tài liệu và thảo luận.** Hỗ trợ Markdown, bảng, liên kết, phiên bản cũ khi chỉnh sửa, trả lời và nhắc tên bằng `@RB0001`..`@RB0013` hoặc `@username`. Thông báo nằm trong Portal, cập nhật khi tải lại.
 - **Quản trị & Mật khẩu.** Lead cấp tài khoản MSTV mới (tự gợi ý mã tiếp theo + tạo mật khẩu tạm ngẫu nhiên), theo dõi nhãn `Chờ đổi MK lần đầu`, phân nhiều Ban, bổ nhiệm Trưởng Ban, đặt lại mật khẩu, khóa tài khoản và duyệt thư. Hướng dẫn nâng cấp và kiểm thử chi tiết tại [web/README.md](../web/README.md).
 
-## 5. Ưu tiên sử dụng trên điện thoại
+## 5. Bảng Kanban trong mã nguồn (migration 004)
+
+- Trang `/portal/projects/[id]` có ba tab **Bảng công việc**, **Tài liệu** và **Thảo luận**, mỗi tab kèm số lượng. Bảng dùng toàn bộ vùng chính, rộng tối đa 1480 px. Chuyển giữa `?layout=board` (mặc định) và `?layout=list` vẫn giữ bộ lọc.
+- **Cần làm** (`todo`) → **Đang làm** (`in_progress`) → **Chờ duyệt** (`review`) → **Hoàn thành** (`done`). Thẻ có mô tả, người phụ trách, loại việc và hạn theo giờ Việt Nam. Nút thêm nhanh đặt ở chân từng cột. Trên điện thoại có thể vuốt ngang hoặc đổi cột ngay trong chi tiết thẻ.
+- Khi kéo, giao diện cập nhật trước và khôi phục nếu có lỗi. RPC `move_project_task` kiểm tra quyền, khóa dự án rồi tính vị trí trong cột đích. Khi hết khoảng trống giữa hai thẻ, RPC đánh lại thứ tự trong cột. Việc chỉ đổi thứ tự không tạo thông báo. Khi đang lọc, kéo sang cột khác sẽ đưa thẻ xuống cuối, sau cả những thẻ bị ẩn.
+- Dashboard hiển thị tiến độ của thẻ chưa xong. Nút hoàn thành vẫn ghi `is_done`. Trigger đồng bộ sang `done` khi đánh dấu xong và `in_progress` khi mở lại. Dự án đã đóng khóa thao tác trên bảng. Thành viên Ban khác vẫn xem và góp ý được.
+
+## 6. Ưu tiên sử dụng trên điện thoại
 
 Portal giữ nguyên trải nghiệm tối giản, dễ thao tác một tay trên điện thoại: đưa công việc và hạn lên đầu, thanh điều hướng 5 tab cố định dưới đáy, bottom-sheet có nút lưu dính đáy, vùng chạm tối thiểu 44px, tách nút xóa khỏi nút hoàn thành kèm thanh hoàn tác nhanh và kiểm tra hiển thị ổn định từ màn hình hẹp 320px–390px.

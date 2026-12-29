@@ -8,6 +8,14 @@
   - Bắt buộc tự đổi mật khẩu riêng (**tối thiểu 8 ký tự**) tại `/portal/change-password` ngay khi đăng nhập lần đầu hoặc sau khi Lead đặt lại mật khẩu; mọi thành viên có thể tự đổi mật khẩu bất kỳ lúc nào.
   - Mọi thành viên xem được Deadline, Tài liệu và Comment góp ý chéo (hỗ trợ nhắc tên `@RB0001` hoặc `@username`); **chỉ thành viên đúng Ban phụ trách và Lead** mới có quyền chỉnh sửa (bảo vệ 2 lớp UI + PostgreSQL RLS).
 
+### Bảng công việc của dự án
+
+Trang `/portal/projects/[id]` mở **Bảng Kanban** theo mặc định. Bốn cột **Cần làm → Đang làm → Chờ duyệt → Hoàn thành** dùng chung dữ liệu với **Danh sách** (`?layout=list`). Bấm vào thẻ để xem chi tiết, đổi cột, sửa mô tả (tối đa 2.000 ký tự), giao việc hoặc đặt lịch theo giờ Việt Nam. Hai tab **Tài liệu** (`?tab=docs`) và **Thảo luận** (`?tab=discussion`) có đường dẫn riêng.
+
+- Kéo bằng tay nắm trên thẻ, hoặc dùng phím cách và các phím mũi tên. Vị trí mới hiển thị ngay và tự khôi phục nếu lưu thất bại. Trên điện thoại, vuốt ngang giữa các cột hoặc chạm vào thẻ rồi chọn cột mới.
+- Nhấn **Thêm thẻ** ở chân cột, nhập tiêu đề rồi nhấn Enter để thêm liên tiếp. Escape đóng ô nhập. Bộ lọc theo tiêu đề, người phụ trách, loại việc và **Việc của tôi** được giữ khi đổi chế độ xem. Khi lọc, thẻ chuyển sang cột khác sẽ nằm cuối cột đó, kể cả sau các thẻ đang ẩn.
+- Thành viên Ban khác có thể xem thẻ và góp ý trong Thảo luận. Muốn chỉnh sửa công việc của dự án đã đóng, hãy mở lại dự án trước.
+
 ## 1. Chạy cục bộ (Local Development)
 
 ```powershell
@@ -24,15 +32,16 @@ Mở `http://localhost:3000`:
 
 Dùng Node.js 22.14+ và chạy lệnh trong `web/`. Tắt đăng ký công khai ở phần Auth của Supabase và cấu hình môi trường theo `.env.example`. Chỉ đặt `SUPABASE_SERVICE_ROLE_KEY` ở máy chủ (Vercel Environment Variables hoặc `.env.local` cục bộ, tuyệt đối không commit lên Git). Khi thử cục bộ, dùng project Supabase thử nghiệm riêng.
 
-### Migration và lịch sử triển khai (BẮT BUỘC đủ 001 → 002 → 003)
+### Migration và lịch sử triển khai (BẮT BUỘC đủ 001 → 002 → 003 → 004)
 
-> **Quan trọng:** Mã nguồn hiện tại truy vấn trực tiếp `profiles.member_code` và `profiles.must_change_password` nên **database bắt buộc phải chạy đủ cả 3 migration 001, 002 và 003**.
+> **Chạy đủ 001–004 trước khi phát hành bản Kanban.** Portal cần cột MSTV và cờ đổi mật khẩu của 003. Bản mới có thể đọc việc cũ dựa trên `is_done`, nhưng việc lưu thẻ và kéo thả cần các cột và RPC của 004.
 
 1. **Migration 001:** `supabase/migrations/20261228045821_init_schema_and_rls.sql` — Lược đồ lõi 3NF, index & RLS phân quyền theo Ban.
 2. **Migration 002:** `supabase/migrations/20261228163343_portal_workflows.sql` — Mã đợt `work_code`, phân loại lịch `kind`, lịch sử tài liệu `doc_revisions`, nhật ký thông báo `portal_activity`, trả lời bình luận và RPC phân Ban.
 3. **Migration 003:** `supabase/migrations/20261229100000_member_codes_and_passwords.sql` — Cột `profiles.member_code` (`RB0001`–`RB9999`, `UNIQUE NOT NULL`), cột `profiles.must_change_password`, hàm `private.next_member_code()`, chặn RLS khi chưa đổi mật khẩu lần đầu, hỗ trợ nhắc tên `@RB0001` và nâng cấp RPC `save_portal_member` (9 tham số).
+4. **Migration 004** — [20261229150000_task_kanban_columns.sql](supabase/migrations/20261229150000_task_kanban_columns.sql) bổ sung `status`, `description`, chuyển `sort_order` sang `integer`, đồng bộ hai chiều với `is_done` và thêm RPC `move_project_task` chạy theo quyền người gọi.
 
-Production Rắn Band đã áp dụng đầy đủ cả 3 migration trên Supabase. Giữ nguyên mã phiên bản trên Git để CLI nhận diện chính xác lịch sử.
+Mốc production được ghi nhận trong repo là 001–003. Kiểm tra lịch sử Supabase trước khi áp dụng 004. Giữ nguyên mã phiên bản trên Git để CLI nhận diện chính xác lịch sử.
 
 Từ thư mục `web/`, dùng Supabase CLI 3.8.0 để kiểm tra project trước khi nâng cấp. Đặt `SUPABASE_PROJECT_REF` trong môi trường PowerShell với mã project đích:
 
@@ -43,28 +52,31 @@ npx.cmd --yes supabase@3.8.0 db push --remote=$env:SUPABASE_PROJECT_REF --skip-v
 npx.cmd --yes supabase@3.8.0 db query --remote=$env:SUPABASE_PROJECT_REF --read-only --file supabase/verify_portal.sql
 ```
 
-### Database đã có sẵn 001 hoặc 002
+### Database đã có 001, 002 hoặc 003
 
-1. Kiểm tra sao lưu và xác nhận đúng project đích. Chạy `db push --dry-run` để xem các migration chưa chạy (`002` và/hoặc `003`), sau đó chạy lại bỏ `--dry-run`. Không chạy lại `001` hay nạp `seed.sql` lên production.
+1. Kiểm tra sao lưu và xác nhận đúng project đích. Chạy `db push --dry-run` để xem các migration chưa chạy (nếu đã có 001–003 thì chỉ còn `004`), sau đó chạy lại bỏ `--dry-run`. Không chạy lại `001` hay nạp `seed.sql` lên production.
 2. Migration `003` sẽ tự động backfill `member_code` cho dữ liệu sẵn có (Lead nhận `RB0001`, các thành viên khác nhận nối tiếp `RB0002`, `RB0003`...) và đặt `must_change_password = false` cho các tài khoản cũ để không gián đoạn phiên làm việc hiện tại.
-3. Sau khi nâng cấp, kiểm tra `verify_portal.sql` (đủ 7 chỉ số `true`), sau đó đăng nhập `/portal/login` bằng `RB0001` (hoặc `quanganh`) để xác nhận trang Quản trị hiển thị đủ MSTV và chức năng cấp/đặt lại mật khẩu hoạt động bình thường.
+3. Chọn lúc ít người thao tác vì 004 khóa bảng `project_tasks` trong giao dịch. Việc đã xong vào `done`, các việc còn lại vào `todo`. Mỗi cột được đánh số cách nhau 1024 theo thứ tự cũ, hạn rồi ID. Chạy lại 004 giữ nguyên tiến độ và thứ tự đã chỉnh.
+4. Sau khi nâng cấp, kiểm tra `verify_portal.sql` (đủ 8 chỉ số `true`), sau đó đăng nhập `/portal/login` bằng `RB0001` (hoặc `quanganh`) để xác nhận trang Quản trị hiển thị đủ MSTV và chức năng cấp/đặt lại mật khẩu hoạt động bình thường.
 
 ### Database mới
 
-1. Chạy lần lượt 3 migration trong `supabase/migrations/`:
+1. Chạy lần lượt 4 migration trong `supabase/migrations/`:
    - `20261228045821_init_schema_and_rls.sql`
    - `20261228163343_portal_workflows.sql`
    - `20261229100000_member_codes_and_passwords.sql`
+   - `20261229150000_task_kanban_columns.sql`
+
    *(Chỉ chạy `supabase/seed.sql` ở môi trường thử nghiệm nếu cần dữ liệu ví dụ).*
 2. Tạo `.env.local` từ `.env.example`. Đặt `LEAD_INIT_PASSWORD` (tối thiểu 8 ký tự) trong môi trường tiến trình hoặc file cục bộ bị Git bỏ qua, chạy `npm run seed:members` để khởi tạo duy nhất tài khoản Lead (`RB0001` / `quanganh`), rồi gỡ `LEAD_INIT_PASSWORD`.
 3. Đăng nhập `/portal/login` bằng `RB0001`. Trong mục **Quản trị (`/portal/admin`)**, tạo 3 Ban (`truyen-thong`, `am-nhac`, `hau-can`) nếu chưa có, rồi cấp tài khoản MSTV (`RB0002`–`RB0013`) kèm mật khẩu tạm ngẫu nhiên riêng cho từng thành viên (hệ thống sẽ tự yêu cầu họ đổi mật khẩu mới ở lần đăng nhập đầu tiên).
 
 ### Kiểm thử
 
-- Chạy [verify_portal.sql](supabase/verify_portal.sql) sau khi nâng cấp. Truy vấn chỉ đọc, trả về **7 giá trị đúng/sai**: `protected_tables`, `workflow_columns` (5 cột của 002+003), `workflow_triggers` (7 trigger), `member_rpc_ready` (chữ ký 9 tham số), `member_codes_ready` (`private.next_member_code()` + toàn bộ MSTV hợp lệ), `teams_ready` (3 Ban) và `active_lead` (Lead `RB0001` đang hoạt động).
-- Sau khi deploy, mở `/api/health`: `auth` và `database` kiểm tra kết nối cơ bản; `workflows` kiểm tra API từ chối đọc ẩn danh bảng `portal_activity`. Kết quả này là tín hiệu kiểm tra nhanh; dùng thêm `verify_portal.sql` để xác nhận đủ migration 001–003.
+- Chạy [verify_portal.sql](supabase/verify_portal.sql) sau khi nâng cấp. Truy vấn chỉ đọc, trả về **8 giá trị đúng/sai**: `protected_tables`, `workflow_columns` (7 cột của 002–004), `workflow_triggers` (7 trigger), `member_rpc_ready` (chữ ký 9 tham số), `member_codes_ready` (`private.next_member_code()` + toàn bộ MSTV hợp lệ), `teams_ready` (3 Ban), `active_lead` (Lead `RB0001` đang hoạt động) và `kanban_rpc_ready` (RPC di chuyển thẻ dùng quyền người gọi, cấp `EXECUTE` cho `authenticated` và chặn `anon`).
+- Sau khi deploy, mở `/api/health`: `auth` và `database` kiểm tra kết nối cơ bản; `workflows` kiểm tra API từ chối đọc ẩn danh bảng `portal_activity`. Kết quả này là tín hiệu kiểm tra nhanh; dùng thêm `verify_portal.sql` để xác nhận đủ migration 001–004.
 - `npm test` chạy unit test (`portal.test.ts`, `seed.test.ts`, `health.test.ts`). `npm run lint`, `npm run typecheck` và `npm run build` kiểm tra mã và bản production.
-- Dùng PowerShell với Docker, chạy `./tests/postgres.ps1` để tạo PostgreSQL 16 tạm biệt lập, kiểm thử lần lượt `001 → seed → 002 → 003`, RLS chặn ghi khi chưa đổi mật khẩu lần đầu, nhắc tên `@RB000x` và xác nhận đủ 7 chỉ số `verify_portal.sql`. **Không chạy trực tiếp `tests/portal.sql` trên database dùng chung.**
+- Dùng PowerShell với Docker, chạy `./tests/postgres.ps1` để tạo PostgreSQL 16 tạm biệt lập, kiểm thử lần lượt `001 → seed → 002 → 003 → 004`, RLS chặn ghi khi chưa đổi mật khẩu lần đầu, nhắc tên `@RB000x` cùng các ca chuyển cột, sắp xếp, cân lại thứ tự, kiểm tra dự án đóng và xác nhận đủ 8 chỉ số `verify_portal.sql`. **Không chạy trực tiếp `tests/portal.sql` trên database dùng chung.**
 - Thông báo trong Portal hiển thị hoạt động liên quan trong 100 thay đổi gần nhất của nhóm và các việc gần hạn (tải lại để cập nhật; chưa có email hay thông báo đẩy).
 
 ## 3. Khi có Logo, Màu sắc & Hồ sơ chi tiết 13 Thành viên

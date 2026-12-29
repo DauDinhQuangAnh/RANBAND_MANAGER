@@ -11,7 +11,7 @@ import type {
   TeamMemberRow,
   TeamRow,
 } from "@/types/database";
-import { canAssign, type Person, type Membership } from "./work";
+import { canAssign, normalizeTask, type Person, type Membership } from "./work";
 export { assemblePortalDashboardData, type ProjectSummaryView } from "./work";
 
 type Client = Awaited<ReturnType<typeof createClient>>;
@@ -27,7 +27,11 @@ async function all<T>(db: Client, table: string, columns = "*", projectId?: stri
   while (true) {
     const q = db.from(table).select(columns, { count: "exact" });
     if (projectId) q.eq("project_id", projectId);
-    if (table === "project_tasks") q.order("due_at", { nullsFirst: false });
+    if (table === "project_tasks") {
+      // Project boards follow manual order. Keep dashboard deadlines chronological.
+      if (projectId) q.order("sort_order");
+      q.order("due_at", { nullsFirst: false });
+    }
     if (table === "projects") q.order("deadline", { nullsFirst: false });
     const res = await q.order("id").range(rows.length, rows.length + limit - 1);
     const batch = checked(res) as T[];
@@ -108,14 +112,11 @@ export async function getProjectDetail(projectId: string) {
     team,
     members,
     participants: people.filter((p) => p.is_active),
-    tasks: tasks
-      .sort((a, b) => Number(a.is_done) - Number(b.is_done) || a.sort_order - b.sort_order)
-      .map((t) => ({
-        ...t,
-        kind: t.kind ?? "task",
-        assignee: person(t.assignee_id),
-        invalid: !!t.assignee_id && !members.some((m) => m.id === t.assignee_id),
-      })),
+    tasks: tasks.map((t) => ({
+      ...normalizeTask(t),
+      assignee: person(t.assignee_id),
+      invalid: !!t.assignee_id && !members.some((m) => m.id === t.assignee_id),
+    })),
     docs: docs
       .sort((a, b) => b.updated_at.localeCompare(a.updated_at))
       .map((d) => ({ ...d, updater: person(d.updated_by) })),

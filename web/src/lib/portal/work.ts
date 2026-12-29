@@ -6,12 +6,23 @@ import type {
   TeamRow,
 } from "@/types/database";
 import { isWithinWeek } from "./format";
+import { taskStatus } from "./kanban";
 
 export type Person = Pick<
   ProfileRow,
   "id" | "display_name" | "username" | "is_active" | "system_role" | "nickname"
 > & { member_code?: string };
 export type Membership = Pick<TeamMemberRow, "team_id" | "user_id" | "team_role">;
+
+// Rows from deployments before the workflow and Kanban migrations lack these fields.
+export function normalizeTask(t: ProjectTaskRow): ProjectTaskRow {
+  return {
+    ...t,
+    kind: t.kind ?? "task",
+    status: taskStatus(t),
+    description: t.description ?? "",
+  };
+}
 
 export function canAssign(person: Person | undefined, teamId: string, memberships: Membership[]) {
   return (
@@ -61,8 +72,7 @@ export function assemblePortalDashboardData(
     const assignee = raw.people.find((u) => u.id === t.assignee_id);
     return [
       {
-        ...t,
-        kind: t.kind ?? "task",
+        ...normalizeTask(t),
         assignee: assignee?.display_name,
         needsAssignment: !canAssign(assignee, p.team_id, raw.memberships),
       },

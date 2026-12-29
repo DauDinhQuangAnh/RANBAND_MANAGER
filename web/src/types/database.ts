@@ -1,6 +1,7 @@
 export type SystemRole = "lead" | "member";
 export type TeamRole = "head" | "member";
 export type ProjectStatus = "planned" | "in_progress" | "review" | "done";
+export type TaskStatus = "todo" | "in_progress" | "review" | "done";
 export type DocType = "note" | "link" | "script";
 export type SuggestionCategory = "review_place" | "song_request" | "other";
 
@@ -52,6 +53,8 @@ export interface ProjectTaskRow {
   id: string;
   project_id: string;
   title: string;
+  description: string;
+  status: TaskStatus;
   assignee_id: string | null;
   due_at: string | null;
   is_done: boolean;

@@ -5,6 +5,11 @@
 
 ---
 
+## [2026-12-29] — Bảng Kanban kéo thả trong Portal (Trello-style)
+
+- Thêm bảng Kanban kéo thả 4 cột (`Cần làm`, `Đang làm`, `Chờ duyệt`, `Hoàn thành`), tạo thẻ nhanh ngay trong cột, lọc nhanh (tìm kiếm / Việc của tôi / người phụ trách / loại việc) và chuyển đổi qua lại sang chế độ Danh sách. Tách `Tài liệu` và `Thảo luận` thành tab riêng để bảng Kanban rộng thoáng; Dashboard hiển thị chip tiến độ từng việc.
+- Áp dụng Migration 004 (`task_kanban_columns`) lên Production Supabase (xác nhận 8/8 checks `verify_portal.sql` + Security Advisors sạch): chuyển dữ liệu cũ, đồng bộ 2 chiều `status <-> is_done`, và lưu thứ tự thẻ nguyên tử qua RPC `move_project_task` theo quyền Ban. Cập nhật unit test (16/16), kiểm thử SQL và tài liệu.
+
 ## [2026-12-29] — Triển khai Portal trên điện thoại & Cập nhật ảnh tách nền thành viên
 
 - Rà soát & đồng bộ toàn kho tài liệu + kiểm thử theo Migration 003: cập nhật [verify_portal.sql](web/supabase/verify_portal.sql) (chữ ký 9 tham số `save_portal_member`, kiểm tra 5 cột 002+003, `private.next_member_code()` và hợp lệ MSTV), bổ sung test migration 003 vào [portal.sql](web/tests/portal.sql), [postgres.ps1](web/tests/postgres.ps1) và [seed.test.ts](web/tests/seed.test.ts); cập nhật hướng dẫn migration 003 trong `web/README.md`, đồng bộ `context/` (`README.md`, `band-profile.md`, `brand-assets.md`, `web-design-plan.md`, `web-and-portal-vision.md`), đồng bộ `LS-TET2027` vào `content/calendar.md` và cập nhật Ban Truyền thông trong `channels/page-management.md`.

@@ -2,6 +2,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { assemblePortalDashboardData, canAssign, type Person } from "../src/lib/portal/work";
 import {
+  applyOptimisticTaskMove,
+  groupTasksByStatus,
+  resolveDropIndex,
+} from "../src/lib/portal/kanban";
+import {
   parseVietnamDatetimeInput,
   toDatetimeLocalInput,
   describeDeadline,
@@ -48,6 +53,8 @@ const task: ProjectTaskRow = {
   id: "t",
   project_id: "p",
   title: "Schedule",
+  status: "todo",
+  description: "",
   kind: "task",
   assignee_id: "a",
   is_done: false,
@@ -64,12 +71,98 @@ const raw = {
   comments: [{ project_id: "p" }],
 };
 
-test("legacy tasks without a kind appear as regular tasks on the dashboard", () => {
+test("legacy tasks retain completion and default to a regular task without a description", () => {
   const legacy = { ...task };
   Reflect.deleteProperty(legacy, "kind");
-  const result = assemblePortalDashboardData(teams, { ...raw, tasks: [legacy] }, "", now);
+  Reflect.deleteProperty(legacy, "status");
+  Reflect.deleteProperty(legacy, "description");
+  const tasks = [legacy, { ...legacy, id: "old", is_done: true }];
+  const result = assemblePortalDashboardData(teams, { ...raw, tasks }, "", now);
   assert.equal(result.tasks[0].kind, "task");
+  assert.equal(result.tasks[0].description, "");
+  assert.deepEqual(
+    result.tasks.map((t) => t.status),
+    ["todo", "done"],
+  );
+  assert.equal(groupTasksByStatus(tasks).done[0].id, "old");
   assert.equal(result.upcomingTasks[0].id, task.id);
+});
+
+const board = [
+  { ...task, id: "b", sort_order: 2048 },
+  { ...task, id: "a", sort_order: 1024 },
+  { ...task, id: "c", sort_order: 3072 },
+  { ...task, id: "d", status: "review", sort_order: 1024, description: "Check mix" },
+] satisfies ProjectTaskRow[];
+const ids = (tasks: ProjectTaskRow[]) => tasks.map((t) => t.id);
+
+test("grouping orders cards by position and id and includes empty columns", () => {
+  const grouped = groupTasksByStatus([...board, { ...task, id: "aa", sort_order: 2048 }]);
+  assert.deepEqual(ids(grouped.todo), ["a", "aa", "b", "c"]);
+  assert.deepEqual(ids(grouped.review), ["d"]);
+  assert.deepEqual(grouped.in_progress, []);
+  assert.deepEqual(grouped.done, []);
+});
+
+test("same-column reordering uses the index after removal and preserves the rollback snapshot", () => {
+  const original = structuredClone(board);
+  const down = applyOptimisticTaskMove(board, "a", "todo", 2);
+  assert.deepEqual(ids(groupTasksByStatus(down).todo), ["b", "c", "a"]);
+  const up = applyOptimisticTaskMove(down, "a", "todo", 0);
+  assert.deepEqual(ids(groupTasksByStatus(up).todo), ["a", "b", "c"]);
+  assert.deepEqual(board, original);
+});
+
+test("moving into an empty column syncs completion both ways and retains card details", () => {
+  const closed = applyOptimisticTaskMove(board, "d", "done", 0);
+  const grouped = groupTasksByStatus(closed);
+  assert.deepEqual(grouped.review, []);
+  assert.deepEqual(grouped.done, [{ ...board[3], status: "done", is_done: true }]);
+  const open = applyOptimisticTaskMove(closed, "d", "in_progress", 0);
+  assert.equal(groupTasksByStatus(open).in_progress[0].is_done, false);
+  assert.equal(board[3].status, "review");
+});
+
+test("cross-column moves insert at the start, middle or end of the full target column", () => {
+  for (const [index, expected] of [
+    [0, ["d", "a", "b", "c"]],
+    [1, ["a", "d", "b", "c"]],
+    [3, ["a", "b", "c", "d"]],
+    [100, ["a", "b", "c", "d"]],
+  ] as const) {
+    const moved = applyOptimisticTaskMove(board, "d", "todo", index);
+    assert.deepEqual(ids(groupTasksByStatus(moved).todo), expected);
+    assert.equal(moved.length, board.length);
+  }
+});
+
+test("a tight gap gets new preview positions without mutating unrelated cards", () => {
+  const compact = board.map((t) => ({ ...t, sort_order: t.sort_order / 1024 }));
+  const preview = applyOptimisticTaskMove(compact, "d", "todo", 1);
+  assert.deepEqual(ids(groupTasksByStatus(preview).todo), ["a", "d", "b", "c"]);
+  assert.deepEqual(
+    compact.map((t) => t.sort_order),
+    [2, 1, 3, 1],
+  );
+  assert.deepEqual(applyOptimisticTaskMove(board, "unknown", "done", 1), board);
+});
+
+test("optimistic moves match RPC rebalancing near integer limits", () => {
+  const tasks = [
+    { ...task, id: "first", sort_order: -2147483648 },
+    { ...task, id: "last", sort_order: 2147483647 },
+    board[3],
+  ];
+  const start = applyOptimisticTaskMove(tasks, "d", "todo", 0);
+  assert.deepEqual(
+    start.map((t) => t.sort_order),
+    [0, 1024, 2048],
+  );
+  const end = applyOptimisticTaskMove(tasks, "d", "todo", 2);
+  assert.deepEqual(
+    end.map((t) => t.sort_order),
+    [1024, 2048, 3072],
+  );
 });
 
 test("Vietnam date inputs round-trip across midnight", () => {
@@ -110,7 +203,7 @@ test("team filter, completion and reassignment after membership changes", () => 
   assert.equal(assemblePortalDashboardData(teams, raw, "ops", now).tasks.length, 0);
   const d = assemblePortalDashboardData(
     teams,
-    { ...raw, memberships: [], tasks: [task, { ...task, id: "b", is_done: true }] },
+    { ...raw, memberships: [], tasks: [task, { ...task, id: "b", is_done: true, status: "done" }] },
     "music",
     now,
   );
@@ -123,4 +216,14 @@ test("document links only accept absolute HTTP(S)", () => {
   assert.equal(sanitizeHttpUrl("https://example.org"), "https://example.org/");
   assert.equal(sanitizeHttpUrl("file:///no"), null);
   assert.equal(sanitizeHttpUrl(""), null);
+});
+
+test("filtered drops use full-column positions, including hidden neighbors", () => {
+  const all = ["a", "b", "c", "d", "e"].map((id) => ({ id }));
+  const visible = [all[1], all[3]];
+  assert.equal(resolveDropIndex(all, visible, 0, true, true), 1);
+  assert.equal(resolveDropIndex(all, visible, 1, true, true), 3);
+  assert.equal(resolveDropIndex(all, visible, 1, false, true), 5);
+  assert.equal(resolveDropIndex(all, [], 0, false, true), 5);
+  assert.equal(resolveDropIndex(all, all, 2, false, false), 2);
 });

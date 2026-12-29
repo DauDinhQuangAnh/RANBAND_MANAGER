@@ -16,8 +16,8 @@ try {
   docker exec $id psql -U postgres -d postgres -X -q -v ON_ERROR_STOP=1 -f /tmp/tests/portal.sql
   if ($LASTEXITCODE -ne 0) {throw 'SQL tests failed'}
   $checks = docker exec $id psql -U postgres -d postgres -X -At -v ON_ERROR_STOP=1 -f /tmp/supabase/verify_portal.sql
-  if ($LASTEXITCODE -ne 0 -or $checks -ne 't|t|t|t|t|t|t') {throw "Portal checks failed: $checks"}
-  Write-Output 'All seven deployment checks passed'
+  if ($LASTEXITCODE -ne 0 -or $checks -ne 't|t|t|t|t|t|t|t') {throw "Portal checks failed: $checks"}
+  Write-Output 'All eight deployment checks passed'
 } finally {
   # Only the disposable container started by this run. Never prune shared Docker resources.
   docker rm --force --volumes $id | Out-Null

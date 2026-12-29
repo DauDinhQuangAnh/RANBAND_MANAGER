@@ -1,0 +1,148 @@
+/* Keep the drag library's positioning on the wrapper and tilt only its contents. */
+.rb-task-card {
+  position: relative;
+  min-width: 0;
+  background: var(--portal-surface);
+  border: 2px solid var(--portal-ink);
+  border-radius: 12px;
+  box-shadow: var(--portal-shadow-sm);
+}
+.rb-task-card[data-dragging="true"] {
+  transform: rotate(1.5deg);
+  border-color: var(--portal-accent);
+  box-shadow: 5px 5px 0 var(--portal-ink);
+}
+.rb-task-card > button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.rb-task-card > button:hover {
+  background: var(--portal-bg);
+}
+.rb-task-card strong {
+  font-size: 14px;
+  line-height: 1.48;
+}
+.rb-task-kind,
+.rb-task-badges,
+.rb-task-badges > .rb-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rb-task-kind {
+  padding-right: 32px;
+  color: var(--portal-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.rb-task-badges {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.rb-task-badges > .rb-chip {
+  gap: 4px;
+  padding-inline: 6px;
+  min-width: 0;
+}
+.rb-task-grip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--portal-muted);
+}
+.rb-task-grip:is(:hover, :focus-visible) {
+  background: var(--portal-highlight-soft);
+  color: var(--portal-ink);
+}
+.rb-task-grip:focus-visible {
+  outline: 2px solid var(--portal-accent);
+}
+.rb-task-add {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--portal-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.rb-task-add:hover:not(:disabled) {
+  background: var(--portal-highlight-soft);
+}
+.rb-task-quick {
+  padding: 0 4px 4px;
+}
+.rb-task-quick summary {
+  line-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--portal-muted);
+}
+.rb-task-quick details label {
+  margin-bottom: 10px;
+}
+.rb-task-add,
+.rb-task-quick :is(button, input, select),
+.rb-task-dialog :is(button, input, select) {
+  min-height: 44px;
+}
+.rb-task-quick :is(input, select),
+.rb-task-dialog :is(input, select) {
+  max-width: 100%;
+}
+.rb-task-quick .rb-primary,
+.rb-task-footer .rb-primary {
+  flex: 1;
+}
+html:has(.rb-task-dialog[open]) {
+  overflow: hidden;
+}
+.rb-task-dialog {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.rb-task-dialog dt {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--portal-muted);
+}
+.rb-task-dialog small {
+  display: block;
+  margin-top: 5px;
+  font-weight: 500;
+}
+.rb-task-schedule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 12px;
+}
+.rb-task-footer {
+  position: sticky;
+  bottom: 0;
+  padding-top: 12px;
+  background: var(--portal-bg);
+  box-shadow: 0 10px 0 10px var(--portal-bg);
+}
+.rb-task-footer [role="alert"] {
+  margin-bottom: 8px;
+}
+@media (max-width: 540px) {
+  .rb-task-schedule {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

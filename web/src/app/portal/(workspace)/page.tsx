@@ -11,6 +11,7 @@ import {
   formatDateTimeVN,
   DOC_TYPE_LABEL,
   TASK_KIND,
+  TASK_STATUS_META,
   PROJECT_STATUS_META,
 } from "@/lib/portal/format";
 import { CreateProjectForm } from "@/components/portal/CreateProjectForm";
@@ -320,6 +321,19 @@ export default async function Dashboard({
                   )}
                 </div>
                 <div className="flex flex-col items-start gap-1 sm:items-end rb-when">
+                  {t && t.status !== "done" && (
+                    <span
+                      className={
+                        "inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[11px] font-bold " +
+                        TASK_STATUS_META[t.status].badgeClass
+                      }
+                    >
+                      <span
+                        className={"size-1.5 rounded-full " + TASK_STATUS_META[t.status].dotClass}
+                      />
+                      {TASK_STATUS_META[t.status].label}
+                    </span>
+                  )}
                   <span className={"rb-chip " + d.className}>{d.label}</span>
                   {date && <small>{formatDateTimeVN(date)}</small>}
                 </div>
@@ -407,7 +421,11 @@ export default async function Dashboard({
                       <Link
                         href={
                           projectPath(e.project_id) +
-                          (e.entity === "project_docs" ? "?tab=docs" : "")
+                          (e.entity === "project_docs"
+                            ? "?tab=docs"
+                            : e.entity === "project_comments"
+                              ? "?tab=discussion"
+                              : "")
                         }
                       >
                         {line}

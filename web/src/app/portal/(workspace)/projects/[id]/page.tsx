@@ -1,3 +1,5 @@
+import "@/styles/kanban.css";
+import "@/styles/task-card.css";
 import { notFound } from "next/navigation";
 import { canEditTeam, getPortalViewer } from "@/lib/portal/auth";
 import { getProjectDetail, getRevisions } from "@/lib/portal/queries";
@@ -14,9 +16,11 @@ export default async function ProjectDetailPage({
   if (!viewer) return null;
   const detail = await getProjectDetail(id);
   if (!detail) notFound();
-  const historyId = viewer.workflows
-    ? (detail.docs.find((d) => d.id === qs.history)?.id ?? "")
-    : "";
+  const tab = qs.tab === "docs" || qs.tab === "discussion" ? qs.tab : "tasks";
+  const historyId =
+    tab === "docs" && viewer.workflows
+      ? (detail.docs.find((d) => d.id === qs.history)?.id ?? "")
+      : "";
   const page = Math.max(0, Math.min(10000, Math.floor(Number(qs.page) || 0)));
   const revisions = historyId ? await getRevisions(historyId, page) : [];
   return (
@@ -27,7 +31,7 @@ export default async function ProjectDetailPage({
       canEdit={canEditTeam(viewer, detail.project.team_id)}
       currentUserId={viewer.profile.id}
       isLead={viewer.isLead}
-      showDocs={qs.tab === "docs"}
+      tab={tab}
       historyId={historyId}
       page={page}
       revisions={revisions}

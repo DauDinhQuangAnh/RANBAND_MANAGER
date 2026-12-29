@@ -1,9 +1,8 @@
-import type { DocType, ProjectStatus } from "@/types/database";
+import type { DocType, ProjectStatus, TaskStatus } from "@/types/database";
 
-export const PROJECT_STATUS_META: Record<
-  ProjectStatus,
-  { label: string; badgeClass: string; dotClass: string }
-> = {
+type StatusMeta = { label: string; badgeClass: string; dotClass: string };
+
+export const PROJECT_STATUS_META: Record<ProjectStatus, StatusMeta> = {
   planned: {
     label: "Dự kiến",
     badgeClass: "bg-[#fffdf7] text-zinc-800 border-zinc-900/75",
@@ -24,6 +23,15 @@ export const PROJECT_STATUS_META: Record<
     badgeClass: "bg-emerald-100 text-zinc-900 border-zinc-900/80",
     dotClass: "bg-emerald-600",
   },
+};
+
+export const TASK_STATUS_ORDER: readonly TaskStatus[] = ["todo", "in_progress", "review", "done"];
+
+export const TASK_STATUS_META: Record<TaskStatus, StatusMeta> = {
+  todo: { ...PROJECT_STATUS_META.planned, label: "Cần làm" },
+  in_progress: PROJECT_STATUS_META.in_progress,
+  review: PROJECT_STATUS_META.review,
+  done: PROJECT_STATUS_META.done,
 };
 
 export const DOC_TYPE_LABEL: Record<DocType, string> = {

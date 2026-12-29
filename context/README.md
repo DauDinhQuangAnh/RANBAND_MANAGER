@@ -24,8 +24,8 @@ RANBAND_MANAGER/
 │   └── web-design-plan.md           # Bản thiết kế chi tiết Web & Portal đã được Lead duyệt (MVP v1)
 │
 ├── web/                             # [WEBSITE & PORTAL] Next.js 16 + Tailwind + Supabase (Deploy Vercel Free)
-│   ├── README.md                    # Hướng dẫn chạy cục bộ, nâng cấp migration 001–003 và deploy Vercel
-│   ├── supabase/migrations/         # SQL schema 3NF, RLS theo Ban, workflow, MSTV & cờ đổi mật khẩu (001–003)
+│   ├── README.md                    # Hướng dẫn chạy cục bộ, nâng cấp migration 001–004 và deploy Vercel
+│   ├── supabase/migrations/         # SQL schema 3NF, RLS theo Ban, workflow, MSTV, đổi mật khẩu & Kanban (001–004)
 │   └── src/                         # Trang công khai (/) + Cổng nội bộ (/portal) + cấu hình band-data.ts
 │
 ├── channels/                        # [QUẢN LÝ PAGE & KÊNH] Vận hành Fanpage FB & TikTok
