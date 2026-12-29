@@ -408,6 +408,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Hồ Chí Dũng",
         roleTitle: "Vocal • Ban Âm nhạc",
         shortRole: "Vocal",
+        photoSerious: "/images/members/ho-chi-dung.webp",
+        photoChaotic: "/images/members/ho-chi-dung.webp",
         avatarEmojiSerious: "🎤",
         avatarEmojiChaotic: "😄",
         bioSerious:

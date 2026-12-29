@@ -7,6 +7,7 @@
 
 ## [2026-12-29] — Triển khai Portal trên điện thoại & Cập nhật ảnh tách nền thành viên
 
+- Tách nền ảnh **Hồ Chí Dũng** (`ho-chi-dung.webp` — Vocal, Ban Âm nhạc; khóa kín alpha phần áo sơ mi sọc và bàn tay giơ ngón cái, dọn sạch lá cây viền ngón tay và viền trời ở tóc, kiểm tra kín nền checkerboard) — nâng tổng lên **11/13** thành viên.
 - Thiết kế riêng hậu cảnh sân khấu cho **Leader** (`MemberStageBackdrop.tsx`) theo chủ đề **Hệ thống quản lý & Vương miện** (Vương miện vàng đính 3 viên ngọc màu 3 Ban, cửa sổ Dashboard phân tích dữ liệu Data Analysis, huy hiệu sơ đồ điều phối 3 Ban và đường mạch kết nối — tách biệt hoàn toàn với cây Guitar dành riêng cho Ban Âm nhạc).
 - Tách nền ảnh **Tuấn Kiệt** (`tuan-kiet.webp` — Guitar, Ban Âm nhạc & Ban Hậu cần; cắt tỉ lệ từ bụng lên, dọn sạch viền người đứng cạnh) — nâng tổng lên **10/13** thành viên.
 - Tách nền ảnh **Nguyễn Đông** (`nguyen-dong.webp` — Vocal, Ban Âm nhạc; loại bỏ cánh tay người đứng cạnh, bóng tối & ngôi sao nền đỏ, giữ trọn mũ tai cún bông).
