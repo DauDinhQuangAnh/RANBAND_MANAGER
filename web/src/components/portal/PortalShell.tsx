@@ -1,7 +1,6 @@
 "use client";
-import { createContext, useContext } from "react";
-import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { createContext, useContext, useRef } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   LayoutDashboard,
   CalendarDays,
@@ -16,10 +15,15 @@ import {
   ChevronRight,
   KeyRound,
   Music2,
+  Search,
 } from "lucide-react";
 import { signOutAction } from "@/app/actions/portal";
 import type { ProfileRow, TeamRow } from "@/types/database";
 import { Dialog, TaskFeedback } from "./Controls";
+
+import { CommandPalette, type CommandPaletteHandle } from "./CommandPalette";
+import { PortalLink, NavFeedback, PortalPageTransition } from "./NavFeedback";
+import { pushDashboardView } from "@/lib/portal/navigation";
 
 const mobileTabs = [
   ["", "Tổng quan", LayoutDashboard],
@@ -48,6 +52,22 @@ export function PortalShell({
   teams: TeamRow[];
   children: React.ReactNode;
 }) {
+  const router = useRouter();
+  const palette = useRef<CommandPaletteHandle>(null);
+  const searchButton = (close?: () => void) => (
+    <button
+      type="button"
+      className="rb-light rb-open-search"
+      aria-haspopup="dialog"
+      aria-keyshortcuts="Control+k Meta+k"
+      onClick={() => {
+        close?.();
+        palette.current?.open();
+      }}
+    >
+      <Search size={17} /> Tìm nhanh <kbd>Ctrl K</kbd>
+    </button>
+  );
   const utilities = extra.filter(([id]) => workflows || id !== "activity");
   const tabs = [...mobileTabs, ...utilities];
   const pathname = usePathname();
@@ -76,14 +96,14 @@ export function PortalShell({
         </small>
       </div>
       <div className="flex items-center gap-1.5">
-        <Link
+        <PortalLink
           href="/portal/change-password"
           className="rb-light !p-2"
           aria-label="Đổi mật khẩu"
           title="Đổi mật khẩu"
         >
           <KeyRound size={15} />
-        </Link>
+        </PortalLink>
         <form action={signOutAction}>
           <button className="rb-light !p-2" aria-label="Đăng xuất" title="Đăng xuất">
             <LogOut size={15} />
@@ -93,7 +113,7 @@ export function PortalShell({
     </div>
   );
   const teamLinks = teams.map((t) => (
-    <Link
+    <PortalLink
       key={t.id}
       aria-current={pathname === "/portal/teams/" + t.slug ? "page" : undefined}
       href={"/portal/teams/" + t.slug}
@@ -108,96 +128,114 @@ export function PortalShell({
           Ban tôi
         </span>
       )}
-    </Link>
+    </PortalLink>
   ));
   const admin = profile.system_role === "lead" && (
-    <Link href="/portal/admin" aria-current={pathname === "/portal/admin" ? "page" : undefined}>
+    <PortalLink
+      href="/portal/admin"
+      aria-current={pathname === "/portal/admin" ? "page" : undefined}
+    >
       <Settings2 size={18} />
       Quản trị
-    </Link>
+    </PortalLink>
   );
   return (
-    <div className="rb-shell">
-      <aside>
-        <div className="flex items-center justify-between gap-2">
-          <Link href="/portal" className="flex items-center gap-2.5 leading-tight">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-zinc-900 bg-[#ff5722] text-white shadow-[2px_2px_0px_#18181b]">
-              <Music2 size={18} aria-hidden="true" />
-            </span>
-            <span>
-              <strong className="block font-display text-base font-extrabold tracking-tight text-zinc-900">
-                Rắn Band
-              </strong>
-              <span className="block text-[10.5px] font-semibold text-zinc-500">Cổng nội bộ</span>
-            </span>
-          </Link>
-          <Link className="rb-light !px-2.5 !py-1.5" href="/">
-            Web <ArrowUpRight size={14} />
-          </Link>
-        </div>
-        <nav aria-label="Không gian làm việc">
-          {tabs.map(([id, label, Icon]) => (
-            <Link key={id} aria-current={current(id)} href={href(id)}>
-              <Icon size={17} />
-              {id === "mine" ? "Việc của tôi" : id === "calendar" ? "Lịch hoạt động" : label}
-            </Link>
+    <NavFeedback>
+      <div className="rb-shell">
+        <aside>
+          <div className="flex items-center justify-between gap-2">
+            <PortalLink href="/portal" className="flex items-center gap-2.5 leading-tight">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-zinc-900 bg-[#ff5722] text-white shadow-[2px_2px_0px_#18181b]">
+                <Music2 size={18} aria-hidden="true" />
+              </span>
+              <span>
+                <strong className="block font-display text-base font-extrabold tracking-tight text-zinc-900">
+                  Rắn Band
+                </strong>
+                <span className="block text-[10.5px] font-semibold text-zinc-500">Cổng nội bộ</span>
+              </span>
+            </PortalLink>
+            <PortalLink className="rb-light !px-2.5 !py-1.5" href="/">
+              Web <ArrowUpRight size={14} />
+            </PortalLink>
+          </div>
+          <nav aria-label="Không gian làm việc">
+            {searchButton()}
+            {tabs.map(([id, label, Icon]) => (
+              <PortalLink key={id} aria-current={current(id)} href={href(id)}>
+                <Icon size={17} />
+                {id === "mine" ? "Việc của tôi" : id === "calendar" ? "Lịch hoạt động" : label}
+              </PortalLink>
+            ))}
+            {admin}
+          </nav>
+          <nav aria-label="Các Ban">
+            <p className="rb-kicker">Các Ban</p>
+            {teamLinks}
+          </nav>
+          {account}
+        </aside>
+        <main>
+          <WorkflowContext.Provider value={workflows}>
+            <TaskFeedback>
+              <PortalPageTransition>{children}</PortalPageTransition>
+            </TaskFeedback>
+          </WorkflowContext.Provider>
+        </main>
+        <div className="rb-mobile-bar" role="navigation" aria-label="Điều hướng nhanh">
+          {mobileTabs.map(([id, label, Icon]) => (
+            <PortalLink key={id} href={href(id)} aria-current={current(id)}>
+              <Icon size={21} strokeWidth={1.9} />
+              {label}
+            </PortalLink>
           ))}
-          {admin}
-        </nav>
-        <nav aria-label="Các Ban">
-          <p className="rb-kicker">Các Ban</p>
-          {teamLinks}
-        </nav>
-        {account}
-      </aside>
-      <main>
-        <WorkflowContext.Provider value={workflows}>
-          <TaskFeedback>{children}</TaskFeedback>
-        </WorkflowContext.Provider>
-      </main>
-      <div className="rb-mobile-bar" role="navigation" aria-label="Điều hướng nhanh">
-        {mobileTabs.map(([id, label, Icon]) => (
-          <Link key={id} href={href(id)} aria-current={current(id)}>
-            <Icon size={21} strokeWidth={1.9} />
-            {label}
-          </Link>
-        ))}
-        <Dialog
-          title="Rắn Band"
-          label={
-            <>
-              <Ellipsis size={21} />
-              Thêm
-            </>
-          }
-          highlight={!mobileTabs.some(([id]) => id === view)}
-        >
-          {(close) => (
-            <div
-              className="rb-more-menu"
-              onClick={(e) => {
-                if ((e.target as Element).closest("a")) close();
-              }}
-            >
-              {account}
-              <nav aria-label="Tiện ích">
-                {utilities.map(([id, label, Icon]) => (
-                  <Link key={id} aria-current={current(id)} href={href(id)}>
-                    <Icon size={18} />
-                    {label}
-                    <ChevronRight size={16} className="ml-auto" />
-                  </Link>
-                ))}
-                {admin}
-              </nav>
-              <nav aria-label="Các Ban">{teamLinks}</nav>
-              <Link href="/" className="rb-link inline-flex items-center gap-2">
-                Trang công khai <ArrowUpRight size={16} />
-              </Link>
-            </div>
-          )}
-        </Dialog>
+          <Dialog
+            title="Rắn Band"
+            label={
+              <>
+                <Ellipsis size={21} />
+                Thêm
+              </>
+            }
+            highlight={!mobileTabs.some(([id]) => id === view)}
+          >
+            {(close) => (
+              <div
+                className="rb-more-menu"
+                onClick={(e) => {
+                  if ((e.target as Element).closest("a")) close();
+                }}
+              >
+                {account}
+                <nav aria-label="Tiện ích">
+                  {searchButton(close)}
+                  {utilities.map(([id, label, Icon]) => (
+                    <PortalLink key={id} aria-current={current(id)} href={href(id)}>
+                      <Icon size={18} />
+                      {label}
+                      <ChevronRight size={16} className="ml-auto" />
+                    </PortalLink>
+                  ))}
+                  {admin}
+                </nav>
+                <nav aria-label="Các Ban">{teamLinks}</nav>
+                <PortalLink href="/" className="rb-link inline-flex items-center gap-2">
+                  Trang công khai <ArrowUpRight size={16} />
+                </PortalLink>
+              </div>
+            )}
+          </Dialog>
+        </div>
+        <CommandPalette
+          key={profile.id}
+          ref={palette}
+          isLead={profile.system_role === "lead"}
+          workflows={workflows}
+          onNavigate={(href) => {
+            if (!pushDashboardView(href)) router.push(href);
+          }}
+        />
       </div>
-    </div>
+    </NavFeedback>
   );
 }

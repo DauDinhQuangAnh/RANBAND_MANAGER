@@ -1,4 +1,5 @@
 import "@/styles/portal.css";
+import "@/styles/navigation.css";
 import { redirect } from "next/navigation";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getPortalViewer } from "@/lib/portal/auth";

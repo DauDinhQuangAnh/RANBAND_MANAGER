@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useOptimistic, useRef, useState, useTransition } from "react";
+import { useEffect, useLayoutEffect, useOptimistic, useRef, useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import { DragDropContext, Draggable, Droppable, type DropResult } from "@hello-pangea/dnd";
 import { Columns3, List, Plus, Search, UserRound, X } from "lucide-react";
@@ -110,6 +110,29 @@ export function TaskKanbanBoard({ detail, now, canEdit, currentUserId }: BoardPr
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
   const keyboardDrop = useRef<string | null>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    function searchShortcut(event: KeyboardEvent) {
+      if (
+        event.key !== "/" ||
+        event.isComposing ||
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        dragging ||
+        document.querySelector("dialog[open]") ||
+        !searchInput.current?.getClientRects().length ||
+        (event.target instanceof HTMLElement &&
+          (event.target.isContentEditable || event.target.closest("input,textarea,select")))
+      )
+        return;
+      event.preventDefault();
+      searchInput.current.focus();
+    }
+    window.addEventListener("keydown", searchShortcut);
+    return () => window.removeEventListener("keydown", searchShortcut);
+  }, [dragging]);
   const [tasks, preview] = useOptimistic(detail.tasks);
   // Saving temporarily disables the handles. Let keyboard users keep moving
   // the same card after either a successful save or a rollback.
@@ -184,7 +207,9 @@ export function TaskKanbanBoard({ detail, now, canEdit, currentUserId }: BoardPr
           <input
             type="search"
             aria-label="Tìm theo tiêu đề thẻ"
-            placeholder="Tìm thẻ…"
+            ref={searchInput}
+            aria-keyshortcuts="/"
+            placeholder="Tìm thẻ… (/)"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />

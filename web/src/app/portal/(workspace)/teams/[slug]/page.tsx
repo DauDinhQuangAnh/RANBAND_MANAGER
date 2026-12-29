@@ -12,7 +12,8 @@ export default async function TeamProjectsPage({ params }: { params: Promise<{ s
   const [{ slug }, viewer] = await Promise.all([params, getPortalViewer()]);
   if (!viewer) return null;
   const raw = await fetchPortalRawCollections();
-  const dashboard = assemblePortalDashboardData(viewer.teams, raw, slug);
+  const now = Date.now();
+  const dashboard = assemblePortalDashboardData(viewer.teams, raw, slug, now);
 
   if (!dashboard.activeTeam) {
     notFound();
@@ -83,7 +84,7 @@ export default async function TeamProjectsPage({ params }: { params: Promise<{ s
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {dashboard.projects.map((project) => (
-            <ProjectCard key={project.id} project={project} canEdit={canEdit} />
+            <ProjectCard key={project.id} project={project} canEdit={canEdit} now={now} />
           ))}
         </div>
       )}

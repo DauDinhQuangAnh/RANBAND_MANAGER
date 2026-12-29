@@ -1,0 +1,113 @@
+.rb-dialog.rb-palette {
+  width: min(610px, 94vw);
+  padding: 0;
+  height: min(610px, 82dvh);
+  overflow: hidden;
+}
+.rb-palette[open] {
+  display: flex;
+  flex-direction: column;
+}
+.rb-palette header,
+.rb-palette button {
+  display: flex;
+  align-items: center;
+}
+.rb-palette header {
+  padding: 10px 8px 10px 18px;
+  border-bottom: var(--indie-border);
+  background: #fff;
+}
+.rb-palette header input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+.rb-shell .rb-palette header input:focus-visible {
+  outline: none;
+}
+.rb-palette header:focus-within {
+  border-color: var(--accent);
+}
+.rb-palette header button {
+  height: 44px;
+  width: 44px;
+  justify-content: center;
+  border-radius: 12px;
+}
+.rb-palette header button:hover {
+  background-color: var(--highlight-soft);
+}
+.rb-palette p,
+.rb-palette footer {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 12px 18px;
+}
+.rb-palette p[role="alert"] {
+  color: #9f1239;
+}
+.rb-palette [role="listbox"] {
+  padding: 0 12px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+}
+.rb-palette h3 {
+  margin: 14px 8px 5px;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+.rb-palette [role="option"] {
+  text-align: left;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  background: #fff;
+  border-radius: 11px;
+  border: 2px solid var(--divider);
+  gap: 10px;
+}
+.rb-palette [role="option"] span {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+}
+.rb-palette [role="option"] small {
+  display: block;
+  margin-top: 2px;
+}
+.rb-palette [aria-selected="true"] {
+  background: var(--highlight);
+  border-color: var(--ink);
+  box-shadow: var(--portal-shadow-sm);
+}
+.rb-palette footer {
+  border-top: 1px solid var(--divider);
+  font-weight: 600;
+}
+@media (max-width: 1023px) {
+  .rb-dialog.rb-palette {
+    width: 100%;
+    padding-bottom: var(--bottom);
+  }
+  .rb-palette footer {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .rb-palette header {
+    padding-inline: 10px 4px;
+  }
+  .rb-palette header input {
+    padding-inline: 6px;
+  }
+}

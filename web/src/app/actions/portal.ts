@@ -107,6 +107,7 @@ export async function signInAction(
     };
   }
 
+  revalidatePath("/portal", "layout");
   if (profile.must_change_password) {
     redirect("/portal/change-password");
   }
@@ -193,6 +194,7 @@ export async function signOutAction(): Promise<void> {
     const supabase = await createClient();
     await supabase.auth.signOut({ scope: "local" });
   }
+  revalidatePath("/portal", "layout");
   redirect("/portal/login");
 }
 

@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { LinkFeedback } from "./NavFeedback";
 import { Calendar, CheckSquare, Eye, MessageSquare, Pencil } from "lucide-react";
 import { describeDeadline, formatDateTimeVN, PROJECT_STATUS_META } from "@/lib/portal/format";
 import type { ProjectSummaryView } from "@/lib/portal/queries";
@@ -6,19 +10,33 @@ import type { ProjectSummaryView } from "@/lib/portal/queries";
 interface ProjectCardProps {
   project: ProjectSummaryView;
   canEdit: boolean;
+  now: number;
 }
 
-export function ProjectCard({ project, canEdit }: ProjectCardProps) {
+const prefetched = new Set<string>();
+
+export function ProjectCard({ project, canEdit, now }: ProjectCardProps) {
+  const router = useRouter();
+  const href = "/portal/projects/" + project.id;
+  function warmProject() {
+    if (prefetched.has(href)) return;
+    prefetched.add(href);
+    router.prefetch(href, { onInvalidate: () => prefetched.delete(href) });
+  }
   const statusMeta = PROJECT_STATUS_META[project.status];
-  const deadlineInfo = describeDeadline(project.deadline, project.status);
+  const deadlineInfo = describeDeadline(project.deadline, project.status, now);
   const progressPct =
     project.taskTotal > 0 ? Math.round((project.taskDone / project.taskTotal) * 100) : 0;
 
   return (
     <Link
-      href={`/portal/projects/${project.id}`}
+      href={href}
+      prefetch={false}
+      onMouseEnter={warmProject}
+      onFocus={warmProject}
       className="rb-card group flex flex-col justify-between rounded-2xl border-2 border-zinc-900 bg-white p-5 shadow-[3px_3px_0px_#18181b] transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#18181b]"
     >
+      <LinkFeedback />
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">

@@ -16,6 +16,22 @@ Trang `/portal/projects/[id]` mở **Bảng Kanban** theo mặc định. Bốn c
 - Nhấn **Thêm thẻ** ở chân cột, nhập tiêu đề rồi nhấn Enter để thêm liên tiếp. Escape đóng ô nhập. Bộ lọc theo tiêu đề, người phụ trách, loại việc và **Việc của tôi** được giữ khi đổi chế độ xem. Khi lọc, thẻ chuyển sang cột khác sẽ nằm cuối cột đó, kể cả sau các thẻ đang ẩn.
 - Thành viên Ban khác có thể xem thẻ và góp ý trong Thảo luận. Muốn chỉnh sửa công việc của dự án đã đóng, hãy mở lại dự án trước.
 
+### Điều hướng và tìm nhanh
+
+- **Tổng quan**, **Việc của tôi**, **Dự án** và **Lịch hoạt động** dùng chung dữ liệu. Đổi góc nhìn, lọc và chuyển tab trong dự án diễn ra ngay trên trình duyệt. Nút Quay lại và Tiến vẫn hoạt động. Kho tài liệu, Thông báo và phiên bản cũ của tài liệu được tải khi mở.
+- Nhấn **Ctrl+K** (Mac dùng **Cmd+K**) hoặc chọn **Tìm nhanh** trong thanh bên hay menu **Thêm** trên điện thoại. Gõ không dấu để tìm Ban, dự án, mã đợt, người phụ trách hoặc tối đa 100 việc đang mở được cập nhật gần nhất. Dùng ↑ ↓ và Enter để mở kết quả, kể cả **Trang công khai**. Nhấn Escape hoặc chạm vùng tối để đóng. Nút làm mới lấy lại dữ liệu tìm kiếm ngay.
+- Trên bảng Kanban, nhấn **/** để tìm thẻ khi đang ở ngoài ô nhập và hộp thoại.
+
+### Đồng bộ khi họp nhóm
+
+Khi trang dự án đang hiển thị, Portal kiểm tra thay đổi mỗi 15 giây và khi quay lại cửa sổ. Nếu đang kéo thẻ, lưu, mở hộp thoại, thêm nhanh hoặc viết góp ý, bạn sẽ thấy **Nhóm vừa có cập nhật mới**. Lưu hoặc đóng phần đang sửa rồi chọn **Tải lại**. Khi bạn rảnh, Portal tự cập nhật.
+
+Hai API tìm kiếm và đồng bộ kiểm tra phiên trên máy chủ, giữ cookie `httpOnly` và trả `Cache-Control: private, no-store`. Router Cache dùng `staleTimes` 30 giây cho trang động và 180 giây cho trang tĩnh. Thao tác ghi thành công làm mới cache Portal.
+
+### Thêm Portal vào màn hình chính
+
+Mở `/portal` qua HTTPS. Trên iPhone, vào Safari → **Chia sẻ** → **Thêm vào Màn hình chính**. Trên Android, mở menu Chrome → **Thêm vào màn hình chính** hoặc **Cài đặt ứng dụng** nếu có. Biểu tượng Rắn Band mở thẳng Cổng nội bộ. Bạn vẫn cần kết nối mạng và phiên đăng nhập hợp lệ.
+
 ## 1. Chạy cục bộ (Local Development)
 
 ```powershell
@@ -41,7 +57,7 @@ Dùng Node.js 22.14+ và chạy lệnh trong `web/`. Tắt đăng ký công khai
 3. **Migration 003:** `supabase/migrations/20261229100000_member_codes_and_passwords.sql` — Cột `profiles.member_code` (`RB0001`–`RB9999`, `UNIQUE NOT NULL`), cột `profiles.must_change_password`, hàm `private.next_member_code()`, chặn RLS khi chưa đổi mật khẩu lần đầu, hỗ trợ nhắc tên `@RB0001` và nâng cấp RPC `save_portal_member` (9 tham số).
 4. **Migration 004** — [20261229150000_task_kanban_columns.sql](supabase/migrations/20261229150000_task_kanban_columns.sql) bổ sung `status`, `description`, chuyển `sort_order` sang `integer`, đồng bộ hai chiều với `is_done` và thêm RPC `move_project_task` chạy theo quyền người gọi.
 
-Mốc production được ghi nhận trong repo là 001–003. Kiểm tra lịch sử Supabase trước khi áp dụng 004. Giữ nguyên mã phiên bản trên Git để CLI nhận diện chính xác lịch sử.
+Production đã xác nhận đủ 001–004 và đạt 8/8 kiểm tra của `verify_portal.sql` ngày 29/12/2026. Đợt nâng cấp điều hướng và đồng bộ không cần migration mới. Giữ nguyên mã phiên bản trên Git để CLI nhận diện chính xác lịch sử.
 
 Từ thư mục `web/`, dùng Supabase CLI 3.8.0 để kiểm tra project trước khi nâng cấp. Đặt `SUPABASE_PROJECT_REF` trong môi trường PowerShell với mã project đích:
 
@@ -75,7 +91,7 @@ npx.cmd --yes supabase@3.8.0 db query --remote=$env:SUPABASE_PROJECT_REF --read-
 
 - Chạy [verify_portal.sql](supabase/verify_portal.sql) sau khi nâng cấp. Truy vấn chỉ đọc, trả về **8 giá trị đúng/sai**: `protected_tables`, `workflow_columns` (7 cột của 002–004), `workflow_triggers` (7 trigger), `member_rpc_ready` (chữ ký 9 tham số), `member_codes_ready` (`private.next_member_code()` + toàn bộ MSTV hợp lệ), `teams_ready` (3 Ban), `active_lead` (Lead `RB0001` đang hoạt động) và `kanban_rpc_ready` (RPC di chuyển thẻ dùng quyền người gọi, cấp `EXECUTE` cho `authenticated` và chặn `anon`).
 - Sau khi deploy, mở `/api/health`: `auth` và `database` kiểm tra kết nối cơ bản; `workflows` kiểm tra API từ chối đọc ẩn danh bảng `portal_activity`. Kết quả này là tín hiệu kiểm tra nhanh; dùng thêm `verify_portal.sql` để xác nhận đủ migration 001–004.
-- `npm test` chạy unit test (`portal.test.ts`, `seed.test.ts`, `health.test.ts`). `npm run lint`, `npm run typecheck` và `npm run build` kiểm tra mã và bản production.
+- `npm test` chạy các bộ kiểm thử Portal, seed, health, điều hướng, tìm kiếm và đồng bộ. `npm run lint`, `npm run typecheck` và `npm run build` kiểm tra mã và bản production.
 - Dùng PowerShell với Docker, chạy `./tests/postgres.ps1` để tạo PostgreSQL 16 tạm biệt lập, kiểm thử lần lượt `001 → seed → 002 → 003 → 004`, RLS chặn ghi khi chưa đổi mật khẩu lần đầu, nhắc tên `@RB000x` cùng các ca chuyển cột, sắp xếp, cân lại thứ tự, kiểm tra dự án đóng và xác nhận đủ 8 chỉ số `verify_portal.sql`. **Không chạy trực tiếp `tests/portal.sql` trên database dùng chung.**
 - Thông báo trong Portal hiển thị hoạt động liên quan trong 100 thay đổi gần nhất của nhóm và các việc gần hạn (tải lại để cập nhật; chưa có email hay thông báo đẩy).
 

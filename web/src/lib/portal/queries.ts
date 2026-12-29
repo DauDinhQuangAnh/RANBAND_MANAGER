@@ -20,12 +20,12 @@ function checked<T>(res: { error: unknown; data: T | null }): T {
   return res.data;
 }
 
-// Request stable pages so a PostgREST response limit cannot silently truncate totals.
-async function all<T>(db: Client, table: string, columns = "*", projectId?: string) {
+// Stable pages below the PostgREST row limit, without a COUNT(*) per request.
+export async function all<T>(db: Client, table: string, columns = "*", projectId?: string) {
   const rows: T[] = [];
   const limit = 500;
   while (true) {
-    const q = db.from(table).select(columns, { count: "exact" });
+    const q = db.from(table).select(columns);
     if (projectId) q.eq("project_id", projectId);
     if (table === "project_tasks") {
       // Project boards follow manual order. Keep dashboard deadlines chronological.
@@ -36,12 +36,7 @@ async function all<T>(db: Client, table: string, columns = "*", projectId?: stri
     const res = await q.order("id").range(rows.length, rows.length + limit - 1);
     const batch = checked(res) as T[];
     rows.push(...batch);
-    if (res.count !== null && rows.length >= res.count) return rows;
-    if (!batch.length) {
-      if (res.count !== null) throw new Error("Thiếu dữ liệu khi tải trang.");
-      return rows;
-    }
-    if (res.count === null && batch.length < limit) return rows;
+    if (batch.length < limit) return rows;
   }
 }
 async function directory(db: Client) {
@@ -89,7 +84,7 @@ export async function listActivity() {
   ) as Activity[];
 }
 
-export async function getProjectDetail(projectId: string) {
+export async function getProjectDetail(projectId: string, knownTeams?: TeamRow[]) {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(projectId))
     return null;
   const db = await createClient();
@@ -98,7 +93,7 @@ export async function getProjectDetail(projectId: string) {
   if (!res.data) return null;
   const project = res.data as ProjectRow;
   const [teams, tasks, docs, comments, { people, memberships }] = await Promise.all([
-    all<TeamRow>(db, "teams"),
+    knownTeams ?? all<TeamRow>(db, "teams"),
     all<ProjectTaskRow>(db, "project_tasks", "*", projectId),
     all<ProjectDocRow>(db, "project_docs", "*", projectId),
     all<ProjectCommentRow>(db, "project_comments", "*", projectId),

@@ -5,6 +5,14 @@
 
 ---
 
+## [2026-12-29] — Điều hướng, tìm nhanh và đồng bộ Portal
+
+- Chuyển bốn góc nhìn Dashboard và ba tab dự án ngay trên trình duyệt. Giảm truy vấn lặp, thêm bộ nhớ đệm ngắn và tải trước dự án khi rê chuột hoặc dùng bàn phím.
+- Thêm thanh tiến trình cam, hiệu ứng chuyển trang và khung chờ riêng từng màn hình. Khung chờ và bảng Kanban dùng cùng chiều rộng tối đa 1480 px.
+- Thêm **Ctrl+K / Cmd+K** để tìm không dấu, mở Trang công khai hoặc chuyển nhanh giữa các mục. Bấm vùng tối hoặc Escape để đóng. Phím **/** đưa con trỏ vào ô tìm thẻ.
+- Kiểm tra cập nhật nhóm mỗi 15 giây khi trang dự án hiển thị. Hoãn tải lại khi thành viên đang thao tác hoặc còn bản nháp.
+- Thêm manifest và biểu tượng cài Portal lên màn hình chính. Giữ nguyên cookie `httpOnly`, quyền truy cập và migration 001–004.
+
 ## [2026-12-29] — Bảng Kanban kéo thả trong Portal (Trello-style) & Ảnh thành viên 12/13
 
 - Tách nền ảnh **Tiêu Tân** (`tieu-tan.webp`, `450×640`, ~29 KB — Vocal, Ban Âm nhạc; cắt tỉ lệ từ thắt lưng lên, xử lý sạch viền bóng tay áo và vùng tóc đỉnh đầu, kiểm tra kín nền checkerboard) — hoàn thiện **8/8** Ban Âm nhạc và nâng tổng lên **12/13** thành viên (chỉ còn `Lê Phước Lộc`).

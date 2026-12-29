@@ -418,7 +418,7 @@ body:has(.rb-dialog[open]) {
       calc(92px + var(--bottom)) max(16px, env(safe-area-inset-left));
     max-width: 760px;
   }
-  .rb-shell main > div > *:not(:last-child) {
+  .rb-shell main > .rb-page > div > :not(:last-child, .rb-undo) {
     margin-bottom: 16px;
   }
   .rb-shell h1 {

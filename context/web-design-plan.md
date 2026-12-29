@@ -1,6 +1,6 @@
 # Bản Thiết kế Chi tiết: Website & Cổng Quản lý Nội bộ — Rắn Band (ver4)
 
-> **Trạng thái:** Đã triển khai live trên Production ([ranband-manager.vercel.app](https://ranband-manager.vercel.app)) — cập nhật đồng bộ ngày `2026-12-29` (đủ Migration 001–003, MSTV `RB0001`–`RB0013` và giao diện Poster Indie thống nhất).  
+> **Trạng thái:** Đã triển khai live trên Production ([ranband-manager.vercel.app](https://ranband-manager.vercel.app)) — cập nhật đồng bộ ngày `2026-12-29` (đủ Migration 001–004, MSTV `RB0001`–`RB0013` và giao diện Poster Indie thống nhất).
 > **Thư mục mã nguồn:** `web/` (Next.js 16 App Router + TypeScript + Tailwind CSS v4 + Supabase Auth & PostgreSQL RLS, triển khai trên Vercel Free).
 
 ---
@@ -50,7 +50,7 @@ Cấu trúc dữ liệu và phân quyền nằm trong 4 migration chạy theo th
 
 ## 4. Hiện trạng triển khai Portal trên Production
 
-Ngày 29/12/2026, [Portal trên Vercel](https://ranband-manager.vercel.app/portal/login) đã chạy đủ **migration 001 + 002 + 003** trên Supabase với đầy đủ **13 tài khoản thật (`RB0001`–`RB0013`)** và giao diện Poster Indie đồng bộ với Trang Công khai.
+Ngày 29/12/2026, [Portal trên Vercel](https://ranband-manager.vercel.app/portal/login) đã chạy đủ **migration 001–004** trên Supabase (đạt 8/8 kiểm tra trong `verify_portal.sql`) với đầy đủ **13 tài khoản thật (`RB0001`–`RB0013`)** và giao diện Poster Indie đồng bộ với Trang Công khai.
 
 - **Phối hợp giữa các Ban.** Mỗi dự án thuộc một Ban. Dùng cùng mã đợt (ví dụ `LS-01`) để tổng hợp tiến độ các dự án của nhiều Ban. Thành viên đang hoạt động xem và góp ý chéo. Lead và thành viên Ban phụ trách sửa nội dung. Chức danh Trưởng Ban không cấp quyền Lead.
 - **Công việc và lịch.** Tổng quan hiển thị cả hạn dự án và hạn đầu việc. Có mục Việc của tôi và lịch họp, tập nhạc, quay, đăng bài theo giờ Việt Nam. Người nhận phải có quyền cập nhật dự án. Việc chưa giao hoặc người nhận mất quyền được đánh dấu để phân công lại. Cần hoàn thành các việc còn mở trước khi đóng dự án.

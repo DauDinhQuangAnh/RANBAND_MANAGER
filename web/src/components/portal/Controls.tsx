@@ -31,6 +31,7 @@ export function Form({
   const dismissOptions = useContext(CloseOptions);
   return (
     <form
+      aria-busy={pending}
       className={compact ? "inline-block" : "rb-form"}
       onSubmit={async (e) => {
         e.preventDefault();
@@ -173,7 +174,8 @@ export function Remove({
     </Form>
   );
 }
-type Undo = { task: ProjectTaskRow; stamp: string };
+type ToggleTask = Pick<ProjectTaskRow, "id" | "project_id" | "is_done" | "title" | "updated_at">;
+type Undo = { task: ToggleTask; stamp: string };
 const ShowUndo = createContext<(value: Undo) => void>(() => {});
 export function TaskFeedback({ children }: { children: ReactNode }) {
   const [undo, setUndo] = useState<Undo>();
@@ -201,7 +203,7 @@ export function TaskFeedback({ children }: { children: ReactNode }) {
     </ShowUndo.Provider>
   );
 }
-export function TaskToggle({ task }: { task: ProjectTaskRow }) {
+export function TaskToggle({ task }: { task: ToggleTask }) {
   const show = useContext(ShowUndo);
   return (
     <Form

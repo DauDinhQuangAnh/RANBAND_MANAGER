@@ -14,7 +14,7 @@ export default async function ProjectDetailPage({
 }) {
   const [{ id }, qs, viewer] = await Promise.all([params, searchParams, getPortalViewer()]);
   if (!viewer) return null;
-  const detail = await getProjectDetail(id);
+  const detail = await getProjectDetail(id, viewer.teams);
   if (!detail) notFound();
   const tab = qs.tab === "docs" || qs.tab === "discussion" ? qs.tab : "tasks";
   const historyId =
