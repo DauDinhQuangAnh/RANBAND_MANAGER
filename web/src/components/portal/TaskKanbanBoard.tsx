@@ -3,12 +3,13 @@
 import { useEffect, useLayoutEffect, useOptimistic, useRef, useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import { DragDropContext, Draggable, Droppable, type DropResult } from "@hello-pangea/dnd";
-import { Columns3, List, Plus, Search, UserRound, X } from "lucide-react";
+import { Columns3, List, Plus, Search, SlidersHorizontal, UserRound, X } from "lucide-react";
 import { moveTask } from "@/app/actions/portal";
 import { TASK_KIND, TASK_STATUS_META, TASK_STATUS_ORDER } from "@/lib/portal/format";
 import { applyOptimisticTaskMove, groupTasksByStatus, resolveDropIndex } from "@/lib/portal/kanban";
 import type { ProjectDetailView } from "@/lib/portal/queries";
 import type { TaskStatus } from "@/types/database";
+import { Dialog } from "./Controls";
 import { TaskCard } from "./TaskCard";
 import { TaskDetailDialog } from "./TaskDetailDialog";
 import { TaskQuickAdd } from "./TaskQuickAdd";
@@ -16,11 +17,19 @@ import { TaskList } from "./TaskList";
 
 type Task = ProjectDetailView["tasks"][number];
 
+export interface BoardFilterState {
+  query: string;
+  person: string;
+  kind: string;
+}
+
 interface BoardProps {
   detail: ProjectDetailView;
   now: number;
   canEdit: boolean;
   currentUserId: string;
+  filters?: BoardFilterState;
+  onFiltersChange?: (next: BoardFilterState) => void;
 }
 
 function TaskColumn({
@@ -43,13 +52,43 @@ function TaskColumn({
   onOpen: (id: string) => void;
 }) {
   const meta = TASK_STATUS_META[status];
+  const [adding, setAdding] = useState(false);
+  const addButton = useRef<HTMLButtonElement>(null);
+
   return (
     <section className="rb-kanban-column" aria-labelledby={"column-" + status}>
       <header className={meta.badgeClass}>
         <span className={"rb-column-dot " + meta.dotClass} />
         <h2 id={"column-" + status}>{meta.label}</h2>
         <span className="rb-column-count">{tasks.length}</span>
+        {editable && (
+          <button
+            ref={addButton}
+            type="button"
+            className="rb-column-add"
+            disabled={pending}
+            aria-expanded={adding}
+            aria-label={"Thêm thẻ vào " + meta.label}
+            title={"Thêm thẻ vào " + meta.label}
+            onClick={() => setAdding((v) => !v)}
+          >
+            <Plus size={15} aria-hidden />
+          </button>
+        )}
       </header>
+      {editable && adding && (
+        <TaskQuickAdd
+          projectId={projectId}
+          status={status}
+          members={members}
+          disabled={pending}
+          inlineOpen
+          onClose={() => {
+            setAdding(false);
+            requestAnimationFrame(() => addButton.current?.focus());
+          }}
+        />
+      )}
       <Droppable droppableId={status} isDropDisabled={!editable || pending}>
         {(provided, snapshot) => (
           <div
@@ -91,20 +130,44 @@ function TaskColumn({
           </div>
         )}
       </Droppable>
-      {editable && (
-        <TaskQuickAdd projectId={projectId} status={status} members={members} disabled={pending} />
+      {editable && !adding && tasks.length === 0 && (
+        <button
+          type="button"
+          className="rb-task-add"
+          disabled={pending}
+          onClick={() => setAdding(true)}
+          aria-label={"Thêm thẻ vào " + meta.label}
+        >
+          <Plus size={17} aria-hidden /> Thêm thẻ
+        </button>
       )}
     </section>
   );
 }
 
-export function TaskKanbanBoard({ detail, now, canEdit, currentUserId }: BoardProps) {
+export function TaskKanbanBoard({
+  detail,
+  now,
+  canEdit,
+  currentUserId,
+  filters,
+  onFiltersChange,
+}: BoardProps) {
   const { project, members } = detail;
   const editable = canEdit && project.status !== "done";
   const list = useSearchParams().get("layout") === "list";
-  const [query, setQuery] = useState("");
-  const [person, setPerson] = useState("");
-  const [kind, setKind] = useState("");
+  const [localFilters, setLocalFilters] = useState<BoardFilterState>({
+    query: "",
+    person: "",
+    kind: "",
+  });
+  const activeFilters = filters ?? localFilters;
+  const { query, person, kind } = activeFilters;
+  const setFilters = (patch: Partial<BoardFilterState>) => {
+    const next = { ...activeFilters, ...patch };
+    if (onFiltersChange) onFiltersChange(next);
+    else setLocalFilters(next);
+  };
   const [dialog, setDialog] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
@@ -147,6 +210,7 @@ export function TaskKanbanBoard({ detail, now, canEdit, currentUserId }: BoardPr
   const selected = tasks.find((t) => t.id === dialog);
   const search = query.trim().toLocaleLowerCase("vi");
   const filtering = !!(search || person || kind);
+  const secondaryFilterCount = (person ? 1 : 0) + (kind ? 1 : 0);
   const columns = groupTasksByStatus(tasks);
   const visible = !filtering
     ? columns
@@ -202,48 +266,134 @@ export function TaskKanbanBoard({ detail, now, canEdit, currentUserId }: BoardPr
   return (
     <section aria-label="Công việc dự án" className="rb-kanban">
       <div className="rb-board-tools">
-        <label className="rb-board-search">
+        <label className="rb-board-search" htmlFor="rb-board-search">
           <Search size={17} aria-hidden />
           <input
+            id="rb-board-search"
+            name="board_q"
             type="search"
             aria-label="Tìm theo tiêu đề thẻ"
             ref={searchInput}
             aria-keyshortcuts="/"
             placeholder="Tìm thẻ… (/)"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => setFilters({ query: e.target.value })}
           />
         </label>
-        <button
-          type="button"
-          className="rb-mine"
-          aria-pressed={mine}
-          onClick={() => setPerson(mine ? "" : currentUserId)}
-        >
-          <UserRound size={16} aria-hidden /> Việc của tôi
-        </button>
-        <select
-          aria-label="Lọc người phụ trách"
-          value={person}
-          onChange={(e) => setPerson(e.target.value)}
-        >
-          <option value="">Người phụ trách</option>
-          <option value="none">Chưa giao</option>
-          {!people.has(currentUserId) && <option value={currentUserId}>Việc của tôi</option>}
-          {Array.from(people.values(), (m) => (
-            <option key={m.id} value={m.id}>
-              {m.display_name} · {m.member_code}
-            </option>
-          ))}
-        </select>
-        <select aria-label="Lọc loại việc" value={kind} onChange={(e) => setKind(e.target.value)}>
-          <option value="">Loại việc</option>
-          {Object.entries(TASK_KIND).map(([id, label]) => (
-            <option value={id} key={id}>
-              {label}
-            </option>
-          ))}
-        </select>
+        <div className="rb-board-inline-filters">
+          <button
+            type="button"
+            className="rb-mine"
+            aria-pressed={mine}
+            onClick={() => setFilters({ person: mine ? "" : currentUserId })}
+          >
+            <UserRound size={16} aria-hidden /> Việc của tôi
+          </button>
+          <select
+            name="board_person"
+            aria-label="Lọc người phụ trách"
+            value={person}
+            onChange={(e) => setFilters({ person: e.target.value })}
+          >
+            <option value="">Người phụ trách</option>
+            <option value="none">Chưa giao</option>
+            {!people.has(currentUserId) && <option value={currentUserId}>Việc của tôi</option>}
+            {Array.from(people.values(), (m) => (
+              <option key={m.id} value={m.id}>
+                {m.display_name} · {m.member_code}
+              </option>
+            ))}
+          </select>
+          <select
+            name="board_kind"
+            aria-label="Lọc loại việc"
+            value={kind}
+            onChange={(e) => setFilters({ kind: e.target.value })}
+          >
+            <option value="">Loại việc</option>
+            {Object.entries(TASK_KIND).map(([id, label]) => (
+              <option value={id} key={id}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="rb-board-mobile-filter">
+          <Dialog
+            title="Lọc bảng công việc"
+            highlight={secondaryFilterCount > 0}
+            label={
+              <>
+                <SlidersHorizontal size={16} aria-hidden />
+                {secondaryFilterCount > 0 ? `Lọc (${secondaryFilterCount})` : "Lọc"}
+              </>
+            }
+          >
+            {(close) => (
+              <div className="rb-form grid gap-3">
+                <button
+                  type="button"
+                  className={mine ? "rb-primary w-full" : "rb-light w-full"}
+                  aria-pressed={mine}
+                  onClick={() => setFilters({ person: mine ? "" : currentUserId })}
+                >
+                  <UserRound size={16} aria-hidden /> Việc của tôi
+                </button>
+                <label>
+                  Người phụ trách
+                  <select
+                    name="board_person_mobile"
+                    value={person}
+                    onChange={(e) => setFilters({ person: e.target.value })}
+                  >
+                    <option value="">Tất cả thành viên</option>
+                    <option value="none">Chưa giao</option>
+                    {!people.has(currentUserId) && (
+                      <option value={currentUserId}>Việc của tôi</option>
+                    )}
+                    {Array.from(people.values(), (m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.display_name} · {m.member_code}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Loại việc
+                  <select
+                    name="board_kind_mobile"
+                    value={kind}
+                    onChange={(e) => setFilters({ kind: e.target.value })}
+                  >
+                    <option value="">Tất cả loại việc</option>
+                    {Object.entries(TASK_KIND).map(([id, label]) => (
+                      <option value={id} key={id}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <div className="rb-actions pt-1">
+                  <button type="button" className="rb-primary flex-1" onClick={close}>
+                    Áp dụng
+                  </button>
+                  {filtering && (
+                    <button
+                      type="button"
+                      className="rb-light"
+                      onClick={() => {
+                        setFilters({ query: "", person: "", kind: "" });
+                        close();
+                      }}
+                    >
+                      Xóa lọc
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+          </Dialog>
+        </div>
         <div className="rb-layout-choice" role="group" aria-label="Chế độ xem">
           <button type="button" aria-pressed={!list} onClick={() => changeLayout("board")}>
             <Columns3 size={16} aria-hidden /> Bảng Kanban
@@ -263,11 +413,7 @@ export function TaskKanbanBoard({ detail, now, canEdit, currentUserId }: BoardPr
           <button
             type="button"
             className="rb-link"
-            onClick={() => {
-              setQuery("");
-              setKind("");
-              setPerson("");
-            }}
+            onClick={() => setFilters({ query: "", person: "", kind: "" })}
           >
             Xóa bộ lọc
           </button>

@@ -1,6 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { assemblePortalDashboardData, canAssign, type Person } from "../src/lib/portal/work";
+import {
+  assemblePortalDashboardData,
+  canAssign,
+  filterCalendarTasks,
+  isActivityUnread,
+  partitionProjectsByStatus,
+  sortCalendarItems,
+  type Person,
+} from "../src/lib/portal/work";
 import {
   applyOptimisticTaskMove,
   groupTasksByStatus,
@@ -226,4 +234,62 @@ test("filtered drops use full-column positions, including hidden neighbors", () 
   assert.equal(resolveDropIndex(all, visible, 1, false, true), 5);
   assert.equal(resolveDropIndex(all, [], 0, false, true), 5);
   assert.equal(resolveDropIndex(all, all, 2, false, false), 2);
+});
+
+test("projects partition cleanly into active and completed archives", () => {
+  const list = [
+    { ...project, id: "p1", status: "planned" as const },
+    { ...project, id: "p2", status: "done" as const },
+    { ...project, id: "p3", status: "in_progress" as const },
+    { ...project, id: "p4", status: "review" as const },
+    { ...project, id: "p5", status: "done" as const },
+  ];
+  const { active, done } = partitionProjectsByStatus(list);
+  assert.deepEqual(
+    active.map((p) => p.id),
+    ["p1", "p3", "p4"],
+  );
+  assert.deepEqual(
+    done.map((p) => p.id),
+    ["p2", "p5"],
+  );
+});
+
+test("calendar hides completed history by default and sorts open ascending vs done descending", () => {
+  const items = [
+    { id: "done-old", due_at: at(-10_000), is_done: true, kind: "rehearsal" as const },
+    { id: "done-new", due_at: at(-60), is_done: true, kind: "shoot" as const },
+    { id: "open-late", due_at: at(-120), is_done: false, kind: "rehearsal" as const },
+    { id: "open-soon", due_at: at(180), is_done: false, kind: "shoot" as const },
+    { id: "open-nodate", due_at: null, is_done: false, kind: "task" as const },
+  ];
+  const upcoming = sortCalendarItems(
+    filterCalendarTasks(items, { showDone: false }).map((t) => ({ id: t.id, date: t.due_at })),
+    false,
+  );
+  assert.deepEqual(
+    upcoming.map((x) => x.id),
+    ["open-late", "open-soon"],
+  );
+  const completed = sortCalendarItems(
+    filterCalendarTasks(items, { showDone: true }).map((t) => ({ id: t.id, date: t.due_at })),
+    true,
+  );
+  assert.deepEqual(
+    completed.map((x) => x.id),
+    ["done-new", "done-old"],
+  );
+  const shootsOnly = filterCalendarTasks(items, { showDone: false, kindFilter: "shoot" });
+  assert.deepEqual(
+    shootsOnly.map((x) => x.id),
+    ["open-soon"],
+  );
+});
+
+test("activity unread helper compares timestamps strictly against read watermark", () => {
+  assert.equal(isActivityUnread(at(5), at(0)), true);
+  assert.equal(isActivityUnread(at(0), at(0)), false);
+  assert.equal(isActivityUnread(at(-5), at(0)), false);
+  assert.equal(isActivityUnread(at(5), null), false);
+  assert.equal(isActivityUnread(at(5), undefined), false);
 });

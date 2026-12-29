@@ -11,6 +11,8 @@ export interface PortalViewer {
   teams: TeamRow[];
   isLead: boolean;
   workflows: boolean;
+  activityReadAt: string | null;
+  hasActivityReadTracking: boolean;
 }
 
 /**
@@ -40,25 +42,30 @@ export const getPortalViewer = cache(async (): Promise<PortalViewer | null> => {
     return null;
   }
 
-  const [profileResult, membershipResult, teamsResult, schema] = await Promise.all([
-    supabase
-      .from("profiles")
-      .select(
-        "id, username, member_code, display_name, nickname, instrument_role, system_role, is_active, must_change_password, created_at, updated_at",
-      )
-      .eq("id", userId)
-      .maybeSingle(),
-    supabase.from("team_members").select("team_id, team_role").eq("user_id", userId),
-    supabase
-      .from("teams")
-      .select("id, slug, name, description, badge_color, created_at")
-      .order("name", { ascending: true }),
-    // 002 installs all workflow features atomically, even for an empty project list.
-    supabase.from("projects").select("work_code").limit(1),
-  ]);
+  const [profileResult, membershipResult, teamsResult, schema, activityReadProbe] =
+    await Promise.all([
+      supabase
+        .from("profiles")
+        .select(
+          "id, username, member_code, display_name, nickname, instrument_role, system_role, is_active, must_change_password, created_at, updated_at",
+        )
+        .eq("id", userId)
+        .maybeSingle(),
+      supabase.from("team_members").select("team_id, team_role").eq("user_id", userId),
+      supabase
+        .from("teams")
+        .select("id, slug, name, description, badge_color, created_at")
+        .order("name", { ascending: true }),
+      // 002 installs all workflow features atomically, even for an empty project list.
+      supabase.from("projects").select("work_code").limit(1),
+      // 005 adds per-member activity read tracking; degrade gracefully on staged rollouts.
+      supabase.from("profiles").select("activity_read_at").eq("id", userId).maybeSingle(),
+    ]);
 
   if (schema.error && schema.error.code !== "42703")
     throw new Error("Không kiểm tra được phiên bản dữ liệu.");
+  if (activityReadProbe.error && activityReadProbe.error.code !== "42703")
+    throw new Error("Không kiểm tra được trạng thái thông báo.");
   if (profileResult.error || membershipResult.error || teamsResult.error)
     throw new Error("Không tải được hồ sơ hoặc quyền thành viên.");
   if (!profileResult.data || !profileResult.data.is_active) {
@@ -71,10 +78,17 @@ export const getPortalViewer = cache(async (): Promise<PortalViewer | null> => {
   }>;
 
   const profile = profileResult.data as ProfileRow;
+  const hasActivityReadTracking = !activityReadProbe.error;
+  const activityReadAt = hasActivityReadTracking
+    ? ((activityReadProbe.data as { activity_read_at?: string | null } | null)?.activity_read_at ??
+      null)
+    : null;
 
   return {
     profile,
     workflows: !schema.error,
+    activityReadAt,
+    hasActivityReadTracking,
     teamMemberships: memberships,
     teamIds: new Set(memberships.map((m) => m.team_id)),
     teams: (teamsResult.data ?? []) as TeamRow[],

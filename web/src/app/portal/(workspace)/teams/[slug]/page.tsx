@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { canEditTeam, getPortalViewer } from "@/lib/portal/auth";
 import { assemblePortalDashboardData, fetchPortalRawCollections } from "@/lib/portal/queries";
+import { partitionProjectsByStatus } from "@/lib/portal/work";
 import { CreateProjectForm } from "@/components/portal/CreateProjectForm";
 import { ProjectCard } from "@/components/portal/ProjectCard";
 
@@ -21,6 +22,9 @@ export default async function TeamProjectsPage({ params }: { params: Promise<{ s
 
   const team = dashboard.activeTeam;
   const canEdit = canEditTeam(viewer, team.id);
+  const { active: activeProjects, done: doneProjects } = partitionProjectsByStatus(
+    dashboard.projects,
+  );
 
   return (
     <div className="space-y-6">
@@ -82,11 +86,31 @@ export default async function TeamProjectsPage({ params }: { params: Promise<{ s
           {team.name} chưa có dự án nào.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {dashboard.projects.map((project) => (
-            <ProjectCard key={project.id} project={project} canEdit={canEdit} now={now} />
-          ))}
-        </div>
+        <>
+          {activeProjects.length === 0 ? (
+            <div className="rounded-2xl border-2 border-dashed border-zinc-900/30 bg-white p-6 text-center text-sm font-medium text-zinc-600">
+              {team.name} hiện không có dự án đang mở. Xem các dự án đã hoàn thành bên dưới.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {activeProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} canEdit={canEdit} now={now} />
+              ))}
+            </div>
+          )}
+          {doneProjects.length > 0 && (
+            <details className="rb-archive-details">
+              <summary className="cursor-pointer font-display text-sm font-extrabold text-zinc-800">
+                Dự án đã hoàn thành ({doneProjects.length})
+              </summary>
+              <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+                {doneProjects.map((project) => (
+                  <ProjectCard key={project.id} project={project} canEdit={canEdit} now={now} />
+                ))}
+              </div>
+            </details>
+          )}
+        </>
       )}
     </div>
   );

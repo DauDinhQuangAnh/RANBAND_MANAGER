@@ -13,10 +13,20 @@ interface TaskQuickAddProps {
   members: Person[];
   status: TaskStatus;
   disabled?: boolean;
+  inlineOpen?: boolean;
+  onClose?: () => void;
 }
 
-export function TaskQuickAdd({ projectId, members, status, disabled }: TaskQuickAddProps) {
-  const [open, setOpen] = useState(false);
+export function TaskQuickAdd({
+  projectId,
+  members,
+  status,
+  disabled,
+  inlineOpen = false,
+  onClose,
+}: TaskQuickAddProps) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = inlineOpen || internalOpen;
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const trigger = useRef<HTMLButtonElement>(null);
@@ -35,9 +45,13 @@ export function TaskQuickAdd({ projectId, members, status, disabled }: TaskQuick
 
   function cancel() {
     if (busy) return;
-    setOpen(false);
     setError("");
-    requestAnimationFrame(() => trigger.current?.focus());
+    if (onClose) {
+      onClose();
+    } else {
+      setInternalOpen(false);
+      requestAnimationFrame(() => trigger.current?.focus());
+    }
   }
 
   async function add(form: HTMLFormElement) {
@@ -66,7 +80,7 @@ export function TaskQuickAdd({ projectId, members, status, disabled }: TaskQuick
         ref={trigger}
         type="button"
         className="rb-task-add"
-        onClick={() => setOpen(true)}
+        onClick={() => setInternalOpen(true)}
         disabled={disabled}
         aria-label={"Thêm thẻ vào " + label}
       >

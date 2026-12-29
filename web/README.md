@@ -13,13 +13,13 @@
 Trang `/portal/projects/[id]` mở **Bảng Kanban** theo mặc định. Bốn cột **Cần làm → Đang làm → Chờ duyệt → Hoàn thành** dùng chung dữ liệu với **Danh sách** (`?layout=list`). Bấm vào thẻ để xem chi tiết, đổi cột, sửa mô tả (tối đa 2.000 ký tự), giao việc hoặc đặt lịch theo giờ Việt Nam. Hai tab **Tài liệu** (`?tab=docs`) và **Thảo luận** (`?tab=discussion`) có đường dẫn riêng.
 
 - Kéo bằng tay nắm trên thẻ, hoặc dùng phím cách và các phím mũi tên. Vị trí mới hiển thị ngay và tự khôi phục nếu lưu thất bại. Trên điện thoại, vuốt ngang giữa các cột hoặc chạm vào thẻ rồi chọn cột mới.
-- Nhấn **Thêm thẻ** ở chân cột, nhập tiêu đề rồi nhấn Enter để thêm liên tiếp. Escape đóng ô nhập. Bộ lọc theo tiêu đề, người phụ trách, loại việc và **Việc của tôi** được giữ khi đổi chế độ xem. Khi lọc, thẻ chuyển sang cột khác sẽ nằm cuối cột đó, kể cả sau các thẻ đang ẩn.
+- Nhấn nút **+** ngay đầu mỗi cột để thêm thẻ nhanh (nhập tiêu đề rồi nhấn Enter để thêm liên tiếp; Escape đóng ô nhập). Bộ lọc theo tiêu đề, người phụ trách, loại việc và **Việc của tôi** (gom gọn vào hộp thoại **Lọc** trên điện thoại) được giữ khi đổi chế độ xem hoặc chuyển tab. Khi lọc, thẻ chuyển sang cột khác sẽ nằm cuối cột đó, kể cả sau các thẻ đang ẩn.
 - Thành viên Ban khác có thể xem thẻ và góp ý trong Thảo luận. Muốn chỉnh sửa công việc của dự án đã đóng, hãy mở lại dự án trước.
 
 ### Điều hướng và tìm nhanh
 
-- **Tổng quan**, **Việc của tôi**, **Dự án** và **Lịch hoạt động** dùng chung dữ liệu. Đổi góc nhìn, lọc và chuyển tab trong dự án diễn ra ngay trên trình duyệt. Nút Quay lại và Tiến vẫn hoạt động. Kho tài liệu, Thông báo và phiên bản cũ của tài liệu được tải khi mở.
-- Nhấn **Ctrl+K** (Mac dùng **Cmd+K**) hoặc chọn **Tìm nhanh** trong thanh bên hay menu **Thêm** trên điện thoại. Gõ không dấu để tìm Ban, dự án, mã đợt, người phụ trách hoặc tối đa 100 việc đang mở được cập nhật gần nhất. Dùng ↑ ↓ và Enter để mở kết quả, kể cả **Trang công khai**. Nhấn Escape hoặc chạm vùng tối để đóng. Nút làm mới lấy lại dữ liệu tìm kiếm ngay.
+- **Tổng quan**, **Việc của tôi**, **Dự án** và **Lịch hoạt động** dùng chung dữ liệu. Đổi góc nhìn, lọc và chuyển tab trong dự án diễn ra ngay trên trình duyệt. Nút Quay lại và Tiến vẫn hoạt động. Kho tài liệu, Thông báo và phiên bản cũ của tài liệu được tải khi mở. **Lịch hoạt động** mặc định ưu tiên lịch sắp tới & quá hạn (có công tắc xem riêng lịch đã hoàn thành), còn **Tổng quan / Dự án / Trang Ban** tự gom gọn dự án đã đóng vào mục lưu trữ.
+- Nhấn **Ctrl+K** (Mac dùng **Cmd+K**) hoặc chọn **Tìm nhanh** trong thanh bên hay menu **Thêm** trên điện thoại. Gõ không dấu để tìm Ban, dự án, mã đợt, người phụ trách hoặc toàn bộ việc đang mở (tối đa 1.000 thẻ cập nhật gần nhất). Dùng ↑ ↓ và Enter để mở kết quả, kể cả **Trang công khai**. Nhấn Escape hoặc chạm vùng tối để đóng. Nút làm mới lấy lại dữ liệu tìm kiếm ngay.
 - Trên bảng Kanban, nhấn **/** để tìm thẻ khi đang ở ngoài ô nhập và hộp thoại.
 
 ### Đồng bộ khi họp nhóm
@@ -48,16 +48,17 @@ Mở `http://localhost:3000`:
 
 Dùng Node.js 22.14+ và chạy lệnh trong `web/`. Tắt đăng ký công khai ở phần Auth của Supabase và cấu hình môi trường theo `.env.example`. Chỉ đặt `SUPABASE_SERVICE_ROLE_KEY` ở máy chủ (Vercel Environment Variables hoặc `.env.local` cục bộ, tuyệt đối không commit lên Git). Khi thử cục bộ, dùng project Supabase thử nghiệm riêng.
 
-### Migration và lịch sử triển khai (BẮT BUỘC đủ 001 → 002 → 003 → 004)
+### Migration và lịch sử triển khai (BẮT BUỘC đủ 001 → 005)
 
-> **Chạy đủ 001–004 trước khi phát hành bản Kanban.** Portal cần cột MSTV và cờ đổi mật khẩu của 003. Bản mới có thể đọc việc cũ dựa trên `is_done`, nhưng việc lưu thẻ và kéo thả cần các cột và RPC của 004.
+> **Chạy đủ 001–005 cho đầy đủ tính năng quy mô 6+ tháng & badge thông báo chưa đọc.** Mã ứng dụng tương thích ngược với DB ở mức 001–004 (tạm ẩn badge chưa đọc cho tới khi chạy 005).
 
 1. **Migration 001:** `supabase/migrations/20261228045821_init_schema_and_rls.sql` — Lược đồ lõi 3NF, index & RLS phân quyền theo Ban.
 2. **Migration 002:** `supabase/migrations/20261228163343_portal_workflows.sql` — Mã đợt `work_code`, phân loại lịch `kind`, lịch sử tài liệu `doc_revisions`, nhật ký thông báo `portal_activity`, trả lời bình luận và RPC phân Ban.
 3. **Migration 003:** `supabase/migrations/20261229100000_member_codes_and_passwords.sql` — Cột `profiles.member_code` (`RB0001`–`RB9999`, `UNIQUE NOT NULL`), cột `profiles.must_change_password`, hàm `private.next_member_code()`, chặn RLS khi chưa đổi mật khẩu lần đầu, hỗ trợ nhắc tên `@RB0001` và nâng cấp RPC `save_portal_member` (9 tham số).
-4. **Migration 004** — [20261229150000_task_kanban_columns.sql](supabase/migrations/20261229150000_task_kanban_columns.sql) bổ sung `status`, `description`, chuyển `sort_order` sang `integer`, đồng bộ hai chiều với `is_done` và thêm RPC `move_project_task` chạy theo quyền người gọi.
+4. **Migration 004:** [20261229150000_task_kanban_columns.sql](supabase/migrations/20261229150000_task_kanban_columns.sql) — Bổ sung `status`, `description`, chuyển `sort_order` sang `integer`, đồng bộ hai chiều với `is_done` và thêm RPC `move_project_task` chạy theo quyền người gọi.
+5. **Migration 005:** [20261230000000_portal_scale_and_notifications.sql](supabase/migrations/20261230000000_portal_scale_and_notifications.sql) — Bổ sung chỉ mục `GIN` `idx_portal_activity_recipients` chống rơi thông báo cá nhân, cột `profiles.activity_read_at`, RPC `public.mark_activity_read()` và mở rộng `private.record_activity()` gửi thông báo tài liệu tới thành viên cùng Ban.
 
-Production đã xác nhận đủ 001–004 và đạt 8/8 kiểm tra của `verify_portal.sql` ngày 29/12/2026. Đợt nâng cấp điều hướng và đồng bộ không cần migration mới. Giữ nguyên mã phiên bản trên Git để CLI nhận diện chính xác lịch sử.
+Giữ nguyên mã phiên bản trên Git để Supabase CLI nhận diện chính xác lịch sử.
 
 Từ thư mục `web/`, dùng Supabase CLI 3.8.0 để kiểm tra project trước khi nâng cấp. Đặt `SUPABASE_PROJECT_REF` trong môi trường PowerShell với mã project đích:
 
@@ -89,11 +90,11 @@ npx.cmd --yes supabase@3.8.0 db query --remote=$env:SUPABASE_PROJECT_REF --read-
 
 ### Kiểm thử
 
-- Chạy [verify_portal.sql](supabase/verify_portal.sql) sau khi nâng cấp. Truy vấn chỉ đọc, trả về **8 giá trị đúng/sai**: `protected_tables`, `workflow_columns` (7 cột của 002–004), `workflow_triggers` (7 trigger), `member_rpc_ready` (chữ ký 9 tham số), `member_codes_ready` (`private.next_member_code()` + toàn bộ MSTV hợp lệ), `teams_ready` (3 Ban), `active_lead` (Lead `RB0001` đang hoạt động) và `kanban_rpc_ready` (RPC di chuyển thẻ dùng quyền người gọi, cấp `EXECUTE` cho `authenticated` và chặn `anon`).
-- Sau khi deploy, mở `/api/health`: `auth` và `database` kiểm tra kết nối cơ bản; `workflows` kiểm tra API từ chối đọc ẩn danh bảng `portal_activity`. Kết quả này là tín hiệu kiểm tra nhanh; dùng thêm `verify_portal.sql` để xác nhận đủ migration 001–004.
+- Chạy [verify_portal.sql](supabase/verify_portal.sql) sau khi nâng cấp. Truy vấn chỉ đọc, trả về **9 giá trị đúng/sai**: `protected_tables`, `workflow_columns` (8 cột của 002–005), `workflow_triggers` (7 trigger), `member_rpc_ready` (chữ ký 9 tham số), `member_codes_ready` (`private.next_member_code()` + toàn bộ MSTV hợp lệ), `teams_ready` (3 Ban), `active_lead` (Lead `RB0001` đang hoạt động), `kanban_rpc_ready` (RPC di chuyển thẻ) và `activity_ready` (chỉ mục `GIN` `idx_portal_activity_recipients` + RPC `public.mark_activity_read()`).
+- Sau khi deploy, mở `/api/health`: `auth` và `database` kiểm tra kết nối cơ bản; `workflows` kiểm tra API từ chối đọc ẩn danh bảng `portal_activity`. Kết quả này là tín hiệu kiểm tra nhanh; dùng thêm `verify_portal.sql` để xác nhận đủ migration 001–005.
 - `npm test` chạy các bộ kiểm thử Portal, seed, health, điều hướng, tìm kiếm và đồng bộ. `npm run lint`, `npm run typecheck` và `npm run build` kiểm tra mã và bản production.
-- Dùng PowerShell với Docker, chạy `./tests/postgres.ps1` để tạo PostgreSQL 16 tạm biệt lập, kiểm thử lần lượt `001 → seed → 002 → 003 → 004`, RLS chặn ghi khi chưa đổi mật khẩu lần đầu, nhắc tên `@RB000x` cùng các ca chuyển cột, sắp xếp, cân lại thứ tự, kiểm tra dự án đóng và xác nhận đủ 8 chỉ số `verify_portal.sql`. **Không chạy trực tiếp `tests/portal.sql` trên database dùng chung.**
-- Thông báo trong Portal hiển thị hoạt động liên quan trong 100 thay đổi gần nhất của nhóm và các việc gần hạn (tải lại để cập nhật; chưa có email hay thông báo đẩy).
+- Dùng PowerShell với Docker, chạy `./tests/postgres.ps1` để tạo PostgreSQL 16 tạm biệt lập, kiểm thử lần lượt `001 → seed → 002 → 003 → 004 → 005`, RLS chặn ghi khi chưa đổi mật khẩu lần đầu, nhắc tên `@RB000x`, thông báo sửa tài liệu theo Ban, `mark_activity_read()`, các ca chuyển cột/cân lại thứ tự Kanban và xác nhận đủ 9 chỉ số `verify_portal.sql`. **Không chạy trực tiếp `tests/portal.sql` trên database dùng chung.**
+- Thông báo trong Portal tách riêng truy vấn 100 thông báo gần nhất dành cho từng cá nhân (không bị log Ban khác đẩy trôi) và 100 thay đổi gần nhất toàn nhóm, kèm badge đếm số mục chưa đọc (chưa có email hay thông báo đẩy).
 
 ## 3. Khi có Logo, Màu sắc & Hồ sơ chi tiết 13 Thành viên
 

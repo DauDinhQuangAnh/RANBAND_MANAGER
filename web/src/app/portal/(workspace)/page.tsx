@@ -3,8 +3,10 @@ import {
   assemblePortalDashboardData,
   fetchPortalRawCollections,
   listActivity,
+  listPersonalActivity,
   listResources,
 } from "@/lib/portal/queries";
+import type { Activity } from "@/types/database";
 import { PortalDashboardClient } from "@/components/portal/PortalDashboardClient";
 
 export const dynamic = "force-dynamic";
@@ -17,14 +19,22 @@ export default async function Dashboard({
   const [viewer, params] = await Promise.all([getPortalViewer(), searchParams]);
   if (!viewer || viewer.profile.must_change_password) return null;
   const view = Array.isArray(params.view) ? params.view[0] : params.view;
-  const [raw, docs, activity] = await Promise.all([
+  const me = viewer.profile.id;
+  const loadActivity = view === "activity" && viewer.workflows;
+  const [raw, docs, personalActivity, generalActivity] = await Promise.all([
     fetchPortalRawCollections(),
     view === "docs" ? listResources() : [],
-    view === "activity" && viewer.workflows ? listActivity() : [],
+    loadActivity ? listPersonalActivity(me) : [],
+    loadActivity ? listActivity() : [],
   ]);
   const now = Date.now();
-  const me = viewer.profile.id;
   const { projects, tasks } = assemblePortalDashboardData(viewer.teams, raw, undefined, now);
+  const formatActivity = (rows: Activity[]) =>
+    rows.map(({ recipients, actor_id, ...event }) => ({
+      ...event,
+      forMe: actor_id !== me && recipients.includes(me),
+      actorName: raw.people.find((p) => p.id === actor_id)?.display_name ?? "Hệ thống",
+    }));
 
   // Send one unfiltered snapshot. Keep profiles, memberships, notification
   // recipient lists and long task descriptions out of the client payload.
@@ -49,11 +59,10 @@ export default async function Dashboard({
         updated_at: t.updated_at,
       }))}
       docs={docs}
-      activity={activity.map(({ recipients, actor_id, ...event }) => ({
-        ...event,
-        forMe: actor_id !== me && recipients.includes(me),
-        actorName: raw.people.find((p) => p.id === actor_id)?.display_name ?? "Hệ thống",
-      }))}
+      personalActivity={formatActivity(personalActivity)}
+      activity={formatActivity(generalActivity)}
+      activityReadAt={viewer.activityReadAt}
+      canTrackActivityRead={viewer.hasActivityReadTracking}
     />
   );
 }

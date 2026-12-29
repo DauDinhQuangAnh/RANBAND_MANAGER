@@ -85,7 +85,12 @@
   background: var(--portal-highlight-soft);
 }
 .rb-task-quick {
-  padding: 0 4px 4px;
+  margin: 8px 0 4px;
+  padding: 10px;
+  border: 2px solid var(--portal-ink);
+  border-radius: 12px;
+  background: var(--portal-surface);
+  box-shadow: var(--portal-shadow-sm);
 }
 .rb-task-quick summary {
   line-height: 44px;

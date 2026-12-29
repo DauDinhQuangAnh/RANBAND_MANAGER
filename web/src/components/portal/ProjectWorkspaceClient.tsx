@@ -13,7 +13,7 @@ import type { ProjectDocRow, Revision } from "@/types/database";
 import { MoreActions, Dialog, Form, Remove } from "./Controls";
 import { useWorkflows } from "./PortalShell";
 import { CreateProjectForm } from "./CreateProjectForm";
-import { TaskKanbanBoard } from "./TaskKanbanBoard";
+import { TaskKanbanBoard, type BoardFilterState } from "./TaskKanbanBoard";
 
 function DocEditor({ projectId, doc }: { projectId: string; doc?: ProjectDocRow }) {
   return (
@@ -80,6 +80,10 @@ function DocumentContent({ doc }: { doc: ProjectDocRow | Revision }) {
         remarkPlugins={[remarkGfm]}
         skipHtml
         components={{
+          h1: ({ children }) => <h3>{children}</h3>,
+          h2: ({ children }) => <h4>{children}</h4>,
+          h3: ({ children }) => <h5>{children}</h5>,
+          h4: ({ children }) => <h6>{children}</h6>,
           img: ({ alt }) => <span>{alt}</span>,
           a: ({ href, children }) =>
             href && /^https?:\/\//i.test(href) ? (
@@ -130,6 +134,12 @@ export function ProjectWorkspaceClient({
   const search = useSearchParams();
   const historyId = search.get("history") === loadedHistoryId ? loadedHistoryId : "";
   const [reply, setReply] = useState<string>();
+  const [commentDraft, setCommentDraft] = useState("");
+  const [boardFilters, setBoardFilters] = useState<BoardFilterState>({
+    query: "",
+    person: "",
+    kind: "",
+  });
   const replying = comments.find((c) => c.id === reply);
   const base = "/portal/projects/" + p.id;
   // Shallow history entries share one server payload. Back/Forward can also
@@ -171,7 +181,10 @@ export function ProjectWorkspaceClient({
   const revisionLink = (id: string, n: number) =>
     base + "?tab=docs&history=" + id + "&page=" + n + "#doc-" + id;
   return (
-    <div className="space-y-5 rb-detail rb-kanban-scope">
+    <div
+      className="space-y-5 rb-detail rb-kanban-scope"
+      data-has-draft={commentDraft.trim().length > 0 ? "true" : undefined}
+    >
       <div className="rb-row">
         <Link
           href={team ? "/portal/teams/" + team.slug : "/portal"}
@@ -240,14 +253,16 @@ export function ProjectWorkspaceClient({
           <span>Thảo luận</span> <b>({comments.length})</b>
         </Link>
       </nav>
-      <div hidden={activeTab !== "tasks"}>
+      {activeTab === "tasks" && (
         <TaskKanbanBoard
           detail={detail}
           now={now}
           canEdit={canEdit}
           currentUserId={currentUserId}
+          filters={boardFilters}
+          onFiltersChange={setBoardFilters}
         />
-      </div>
+      )}
       {activeTab === "docs" && (
         <section className="rb-panel rb-task-panel">
           <div className="rb-row mb-4">
@@ -330,98 +345,110 @@ export function ProjectWorkspaceClient({
           ))}
         </section>
       )}
-      <section hidden={activeTab !== "discussion"} className="rb-panel space-y-4 rb-discussion">
-        <div className="rb-row">
-          <h2>Thảo luận · {comments.length}</h2>
-          {comments.length > 2 && (
-            <button
-              type="button"
-              className="rb-link"
-              onClick={() => document.getElementById("reply-body")?.focus()}
-            >
-              Viết góp ý
-            </button>
-          )}
-        </div>
-        {!comments.length && <p className="rb-empty">Các Ban có thể góp ý tại đây.</p>}
-        {comments.map((c) => {
-          const parent = comments.find((o) => o.id === c.reply_to);
-          return (
-            <article
-              className="border-t border-zinc-900/15 pt-3 space-y-2"
-              key={c.id}
-              id={"comment-" + c.id}
-            >
-              <strong>{c.author?.display_name ?? "Thành viên"}</strong>
-              <small className="block">
-                {c.author?.system_role === "lead"
-                  ? "Lead"
-                  : c.authorTeams.map((t) => t.name).join(", ")}{" "}
-                · {formatDateTimeVN(c.created_at)}
-              </small>
-              {parent && (
-                <a
-                  className="block border-l-[3px] border-[#ff5722] pl-2.5 text-xs text-zinc-600"
-                  href={"#comment-" + parent.id}
-                >
-                  {parent.author?.display_name} · {parent.body.slice(0, 100)}
-                </a>
-              )}
-              <p className="whitespace-pre-wrap">{c.body}</p>
-              <div className="rb-actions">
-                {workflows && (
-                  <button
-                    className="rb-link"
-                    onClick={() => {
-                      setReply(c.id);
-                      document.getElementById("reply-body")?.focus();
-                    }}
-                  >
-                    Trả lời
-                  </button>
-                )}
-                {(isLead || c.author_id === currentUserId) && (
-                  <Remove table="project_comments" item={c} projectId={p.id} label="bình luận" />
-                )}
-              </div>
-            </article>
-          );
-        })}
-        <Form action={addComment} reset submit="Gửi góp ý" done={() => setReply(undefined)}>
-          <input type="hidden" name="project_id" value={p.id} />
-          {replying && (
-            <>
-              <input type="hidden" name="reply_to" value={replying.id} />
-              <button type="button" className="rb-link" onClick={() => setReply(undefined)}>
-                Trả lời {replying.author?.display_name} · Hủy
+      {activeTab === "discussion" && (
+        <section className="rb-panel space-y-4 rb-discussion">
+          <div className="rb-row">
+            <h2>Thảo luận · {comments.length}</h2>
+            {comments.length > 2 && (
+              <button
+                type="button"
+                className="rb-link"
+                onClick={() => document.getElementById("reply-body")?.focus()}
+              >
+                Viết góp ý
               </button>
-            </>
-          )}
-          <label>
-            Góp ý cho dự án
-            <textarea
-              id="reply-body"
-              name="body"
-              rows={3}
-              required
-              maxLength={2000}
-              placeholder={workflows ? "Nhắc thành viên bằng @RB0001 hoặc @username" : "Nhập góp ý"}
-            />
-          </label>
-          {workflows && (
-            <details>
-              <summary className="text-xs font-semibold text-zinc-600 cursor-pointer">
-                Mã số thành viên của nhóm
-              </summary>
-              {participants.map((m) => (
-                <small className="block" key={m.id}>
-                  {m.display_name} · @{m.member_code ?? m.username}
+            )}
+          </div>
+          {!comments.length && <p className="rb-empty">Các Ban có thể góp ý tại đây.</p>}
+          {comments.map((c) => {
+            const parent = comments.find((o) => o.id === c.reply_to);
+            return (
+              <article
+                className="border-t border-zinc-900/15 pt-3 space-y-2"
+                key={c.id}
+                id={"comment-" + c.id}
+              >
+                <strong>{c.author?.display_name ?? "Thành viên"}</strong>
+                <small className="block">
+                  {c.author?.system_role === "lead"
+                    ? "Lead"
+                    : c.authorTeams.map((t) => t.name).join(", ")}{" "}
+                  · {formatDateTimeVN(c.created_at)}
                 </small>
-              ))}
-            </details>
-          )}
-        </Form>
-      </section>
+                {parent && (
+                  <a
+                    className="block border-l-[3px] border-[#ff5722] pl-2.5 text-xs text-zinc-600"
+                    href={"#comment-" + parent.id}
+                  >
+                    {parent.author?.display_name} · {parent.body.slice(0, 100)}
+                  </a>
+                )}
+                <p className="whitespace-pre-wrap">{c.body}</p>
+                <div className="rb-actions">
+                  {workflows && (
+                    <button
+                      className="rb-link"
+                      onClick={() => {
+                        setReply(c.id);
+                        document.getElementById("reply-body")?.focus();
+                      }}
+                    >
+                      Trả lời
+                    </button>
+                  )}
+                  {(isLead || c.author_id === currentUserId) && (
+                    <Remove table="project_comments" item={c} projectId={p.id} label="bình luận" />
+                  )}
+                </div>
+              </article>
+            );
+          })}
+          <Form
+            action={addComment}
+            reset
+            submit="Gửi góp ý"
+            done={() => {
+              setReply(undefined);
+              setCommentDraft("");
+            }}
+          >
+            <input type="hidden" name="project_id" value={p.id} />
+            {replying && (
+              <>
+                <input type="hidden" name="reply_to" value={replying.id} />
+                <button type="button" className="rb-link" onClick={() => setReply(undefined)}>
+                  Trả lời {replying.author?.display_name} · Hủy
+                </button>
+              </>
+            )}
+            <label>
+              Góp ý cho dự án
+              <textarea
+                id="reply-body"
+                name="body"
+                rows={3}
+                required
+                maxLength={2000}
+                value={commentDraft}
+                onChange={(e) => setCommentDraft(e.target.value)}
+                placeholder={workflows ? "Nhắc thành viên bằng @RB0001 hoặc @username" : "Nhập góp ý"}
+              />
+            </label>
+            {workflows && (
+              <details>
+                <summary className="text-xs font-semibold text-zinc-600 cursor-pointer">
+                  Mã số thành viên của nhóm
+                </summary>
+                {participants.map((m) => (
+                  <small className="block" key={m.id}>
+                    {m.display_name} · @{m.member_code ?? m.username}
+                  </small>
+                ))}
+              </details>
+            )}
+          </Form>
+        </section>
+      )}
       <ProjectLiveSync detail={detail} />
     </div>
   );

@@ -5,6 +5,15 @@
 
 ---
 
+## [2026-12-30] — Khắc phục toàn bộ 11 điểm nghẽn kiểm toán vận hành 6 tháng & Migration 005
+
+- **Migration 005 (`20261230000000_portal_scale_and_notifications.sql`):** Thêm chỉ mục `GIN` (`idx_portal_activity_recipients`) chống rớt thông báo cá nhân, cột `profiles.activity_read_at`, RPC `public.mark_activity_read()` (giữ nguyên RLS `profiles_update_lead_only`), và mở rộng `private.record_activity()` báo cho thành viên cùng Ban khi thêm/sửa `project_docs`. Nâng `verify_portal.sql` & `tests/postgres.ps1` lên **9/9 kiểm tra**; mã Next.js tương thích ngược staged rollout.
+- **Hệ thống Thông báo & Badge chưa đọc (`P1-01`, `P2-01`):** Tách truy vấn `listPersonalActivity(me)` trực tiếp trên Postgres để không bao giờ mất thông báo cá nhân sau mốc 100 log toàn nhóm; bổ sung badge số chưa đọc trên thanh bên Desktop, nút `Thêm` Mobile & menu Thông báo; tự đánh dấu đã đọc khi mở tab cá nhân (giữ highlight `Mới` trong phiên xem + nút đánh dấu thủ công).
+- **Lịch hoạt động, Tổng quan & Lưu trữ dự án (`P1-02`, `P1-05`):** Mặc định *Lịch hoạt động* chỉ hiện lịch sắp tới & quá hạn (có công tắc riêng *Đã hoàn thành* sắp mới nhất trước + phân trang); rút gọn *Tổng quan* xuống 15 mục đầu kèm nút *Xem thêm*; tách lưới dự án đang hoạt động và gom dự án đã hoàn thành vào `<details>` lưu trữ trên *Tổng quan*, *Dự án* và *Trang Ban*.
+- **Tìm nhanh `Ctrl+K` (`P1-03`):** Bỏ giới hạn 100 thẻ ở `/api/portal/search`, nạp phân trang tối đa **1.000 việc đang mở** giúp tìm không dấu đầy đủ sau 6+ tháng.
+- **Kanban Mobile, DOM dự án nặng & A11y (`P1-04`, `P2-04`, `P2-05`, `P2-06`):** Đưa nút **`+` thêm thẻ nhanh** lên đầu mỗi cột Kanban (giữ nguyên 1 vùng cuộn cha của `@hello-pangea/dnd`); gom bộ lọc Kanban trên Mobile vào nút *Lọc* gọn; chỉ mount tab dự án đang mở (vẫn giữ bản nháp bình luận & bộ lọc Kanban + cảnh báo LiveSync); hiện số lượng `Hộp thư (N)` trên Mobile Admin; ánh xạ heading Markdown `h1→h3`, bổ sung `id`/`name` cho ô tìm kiếm và mở rộng sidebar Desktop lên `272px`.
+- **Hiệu năng & Asset (`P2-02`, `P2-03`):** Chuyển `Be Vietnam Pro` & `Bricolage Grotesque` sang `next/font/google` tự đóng gói (loại bỏ CSS render-blocking `214–553 ms`); bổ sung `src/app/favicon.ico` & `src/app/icon.png` (chấm dứt lỗi `404 /favicon.ico`).
+
 ## [2026-12-29] — Điều hướng, tìm nhanh, đồng bộ Portal & Hoàn thiện 13/13 ảnh thành viên
 
 - Tách nền ảnh **Lê Phước Lộc** (`le-phuoc-loc.webp`, `580×512`, ~41 KB — Ban Hậu cần; ghép mask BiRefNet, cắt phẳng gọn ngay trên mép chén & ly trà đá giúp thân áo đứng kín sát đáy khung không bị hụt lơ lửng, khử sạch vệt mờ phản chiếu ly trà đá ở mép áo dưới bên phải và khe khuỷu tay) — hoàn thiện **6/6** Ban Hậu cần và đủ **13/13** thành viên toàn nhóm (100%).

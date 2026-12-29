@@ -84,6 +84,32 @@ export async function listActivity() {
   ) as Activity[];
 }
 
+export async function listPersonalActivity(userId: string) {
+  const db = await createClient();
+  return checked(
+    await db
+      .from("portal_activity")
+      .select("*")
+      .contains("recipients", [userId])
+      .or(`actor_id.is.null,actor_id.neq.${userId}`)
+      .order("created_at", { ascending: false })
+      .limit(100),
+  ) as Activity[];
+}
+
+export async function countUnreadPersonalActivity(userId: string, readAt: string | null) {
+  if (!readAt) return 0;
+  const db = await createClient();
+  const { count, error } = await db
+    .from("portal_activity")
+    .select("id", { count: "exact", head: true })
+    .contains("recipients", [userId])
+    .or(`actor_id.is.null,actor_id.neq.${userId}`)
+    .gt("created_at", readAt);
+  if (error) return 0;
+  return count ?? 0;
+}
+
 export async function getProjectDetail(projectId: string, knownTeams?: TeamRow[]) {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(projectId))
     return null;

@@ -1,12 +1,20 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { CheckCheck } from "lucide-react";
+import { markActivityReadAction } from "@/app/actions/portal";
 import { pushDashboardView } from "@/lib/portal/navigation";
-import type { ProjectSummaryView } from "@/lib/portal/work";
+import {
+  filterCalendarTasks,
+  isActivityUnread,
+  partitionProjectsByStatus,
+  sortCalendarItems,
+  type ProjectSummaryView,
+} from "@/lib/portal/work";
 import type { Activity, ProjectDocRow, ProjectTaskRow, TeamRow } from "@/types/database";
 import { PortalLink } from "./NavFeedback";
-import { useWorkflows } from "./PortalShell";
+import { useUnreadActivity, useWorkflows } from "./PortalShell";
 import {
   describeDeadline,
   isWithinWeek,
@@ -35,6 +43,8 @@ const entities: Record<string, string> = {
   project_docs: "tài liệu",
   project_comments: "bình luận",
 };
+const OVERVIEW_QUEUE_LIMIT = 15;
+const CALENDAR_HISTORY_STEP = 25;
 
 type DashboardTask = Pick<
   ProjectTaskRow,
@@ -49,6 +59,11 @@ type DashboardTask = Pick<
   | "updated_at"
 > & { assignee?: string; needsAssignment: boolean };
 
+type DashboardActivityItem = Omit<Activity, "actor_id" | "recipients"> & {
+  forMe: boolean;
+  actorName: string;
+};
+
 interface DashboardProps {
   now: number;
   me: string;
@@ -57,7 +72,10 @@ interface DashboardProps {
   projects: ProjectSummaryView[];
   tasks: DashboardTask[];
   docs: Pick<ProjectDocRow, "id" | "project_id" | "title" | "doc_type" | "updated_at">[];
-  activity: (Omit<Activity, "actor_id" | "recipients"> & { forMe: boolean; actorName: string })[];
+  personalActivity: DashboardActivityItem[];
+  activity: DashboardActivityItem[];
+  activityReadAt: string | null;
+  canTrackActivityRead: boolean;
 }
 
 function updateField(key: string, value: string, replace = false) {
@@ -79,6 +97,7 @@ function SearchInput({ query }: { query: string }) {
   return (
     <input
       ref={field}
+      id="rb-dashboard-search"
       type="search"
       aria-label="Tìm kiếm"
       name="q"
@@ -103,9 +122,13 @@ export function PortalDashboardClient({
   projects: allProjects,
   tasks: allTasks,
   docs,
+  personalActivity,
   activity,
+  activityReadAt,
+  canTrackActivityRead,
 }: DashboardProps) {
   const workflows = useWorkflows();
+  const { unreadCount, clearUnread } = useUnreadActivity();
   const params = useSearchParams();
   const requested = params.get("view") ?? "";
   const view =
@@ -117,6 +140,61 @@ export function PortalDashboardClient({
   const query = params.get("q") ?? "";
   const q = query.trim().toLowerCase();
   const filter = !workflows && view === "calendar" ? "" : (params.get("filter") ?? "");
+  const calendarDone = view === "calendar" && params.get("history") === "1";
+
+  const [expandedQueueKey, setExpandedQueueKey] = useState("");
+  const [historyLimit, setHistoryLimit] = useState(CALENDAR_HISTORY_STEP);
+  const [seenCutoff, setSeenCutoff] = useState<string | null>(activityReadAt);
+  const [markingRead, setMarkingRead] = useState(false);
+  const autoMarkedRef = useRef(false);
+
+  // Reset auto-mark latch when leaving the activity view so future visits pick up new items.
+  useEffect(() => {
+    if (view !== "activity") {
+      autoMarkedRef.current = false;
+    }
+  }, [view]);
+
+  // Sync cutoff if a newer server snapshot arrives (for example after explicit refresh),
+  // without wiping the in-session highlight right after auto-mark.
+  useEffect(() => {
+    if (!autoMarkedRef.current) {
+      setSeenCutoff(activityReadAt);
+    }
+  }, [activityReadAt]);
+
+  // Automatically clear the unread badge once the member opens their personal feed,
+  // while keeping seenCutoff frozen for this visit so new rows remain visibly highlighted.
+  useEffect(() => {
+    if (
+      view !== "activity" ||
+      filter === "all" ||
+      !canTrackActivityRead ||
+      unreadCount <= 0 ||
+      autoMarkedRef.current
+    )
+      return;
+    autoMarkedRef.current = true;
+    clearUnread();
+    void markActivityReadAction().then((res) => {
+      if (!res.ok) autoMarkedRef.current = false;
+    });
+  }, [view, filter, canTrackActivityRead, unreadCount, clearUnread]);
+
+  async function handleManualMarkRead() {
+    if (markingRead || !canTrackActivityRead) return;
+    setMarkingRead(true);
+    try {
+      const res = await markActivityReadAction();
+      if (res.ok) {
+        clearUnread();
+        setSeenCutoff(res.readAt ?? new Date().toISOString());
+      }
+    } finally {
+      setMarkingRead(false);
+    }
+  }
+
   const projects = allProjects.filter(
     (p) => (!team || p.team?.slug === team) && (!code || p.work_code === code),
   );
@@ -131,12 +209,17 @@ export function PortalDashboardClient({
   const editable = teams.filter((t) => editableTeamIds.includes(t.id));
   const matching = (s: string) => s.toLowerCase().includes(q);
   const projectPath = (id: string) => "/portal/projects/" + id;
-  const route = (v: string, f = "") => {
+  const route = (v: string, f = "", extra?: Record<string, string>) => {
     const url = new URLSearchParams({ view: v });
     if (q) url.set("q", query);
     if (team) url.set("team", team);
     if (code) url.set("code", code);
     if (f) url.set("filter", f);
+    if (extra) {
+      for (const [k, val] of Object.entries(extra)) {
+        if (val) url.set(k, val);
+      }
+    }
     return "/portal?" + url;
   };
   const overview = view === "overview";
@@ -144,6 +227,23 @@ export function PortalDashboardClient({
     const p = byId.get(t.project_id)!;
     return matching([t.title, t.assignee, p.title, p.work_code, TASK_KIND[t.kind]].join(" "));
   }
+  const calendarUpcomingTasks = filterCalendarTasks(tasks, { showDone: false, kindFilter: filter }).filter(
+    taskMatches,
+  );
+  const calendarDoneTasks = filterCalendarTasks(tasks, { showDone: true, kindFilter: filter }).filter(
+    taskMatches,
+  );
+  const scheduledActiveProjects = projects.filter(
+    (p) => p.deadline && p.status !== "done" && matching(p.title),
+  );
+  const scheduledDoneProjects = projects.filter(
+    (p) => p.deadline && p.status === "done" && matching(p.title),
+  );
+  const upcomingCalendarTotal =
+    calendarUpcomingTasks.length + (!filter ? scheduledActiveProjects.length : 0);
+  const doneCalendarTotal =
+    calendarDoneTasks.length + (!filter ? scheduledDoneProjects.length : 0);
+
   const selected = overview
     ? filter === "unassigned"
       ? unassigned
@@ -152,42 +252,60 @@ export function PortalDashboardClient({
         : urgent
     : view === "mine"
       ? tasks.filter((t) => t.assignee_id === me && (filter === "done" ? t.is_done : !t.is_done))
-      : tasks.filter((t) => t.due_at && (!filter || filter === t.kind));
-  const rows = selected.filter(taskMatches);
+      : calendarDone
+        ? calendarDoneTasks
+        : calendarUpcomingTasks;
+  const rows = view === "calendar" ? selected : selected.filter(taskMatches);
   const deadlines = projects.filter(
     (p) => p.status !== "done" && isWithinWeek(p.deadline, now) && matching(p.title),
   );
-  const scheduled = projects.filter((p) => p.deadline && p.status !== "done" && matching(p.title));
   const visibleDocs = docs
     .filter(
       (d) => byId.has(d.project_id) && matching(d.title + " " + byId.get(d.project_id)?.title),
     )
     .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
-  const events = activity.filter(
+  const activitySource = filter === "all" ? activity : personalActivity;
+  const events = activitySource.filter(
     (e) =>
       ((!team && !code) || (!!e.project_id && byId.has(e.project_id))) &&
-      matching(e.project_title + " " + e.label) &&
-      (filter === "all" || e.forMe),
+      matching(e.project_title + " " + e.label),
   );
+  const hasHighlightedUnread =
+    filter !== "all" && events.some((e) => isActivityUnread(e.created_at, seenCutoff));
   const shown = projects.filter(
     (p) =>
       (filter !== "active" || p.status !== "done") &&
       matching([p.title, p.summary, p.work_code, p.team?.name].join(" ")),
   );
+  const { active: activeProjects, done: doneProjects } = partitionProjectsByStatus(shown);
   const empty = <p className="py-5 text-sm text-zinc-600">Không có mục phù hợp.</p>;
   const projectRows =
     view === "calendar" && !filter
-      ? scheduled
+      ? calendarDone
+        ? scheduledDoneProjects
+        : scheduledActiveProjects
       : overview && (!filter || filter === "active")
         ? deadlines
         : [];
   const dueForMe = urgent.filter((t) => t.assignee_id === me);
-  const items = [
-    ...rows.map((t) => ({ date: t.due_at, task: t, project: byId.get(t.project_id)! })),
-    ...projectRows.map((p) => ({ date: p.deadline, task: null, project: p })),
-  ].sort(
-    (a, b) => (a.date ? Date.parse(a.date) : Infinity) - (b.date ? Date.parse(b.date) : Infinity),
+  const items = sortCalendarItems(
+    [
+      ...rows.map((t) => ({ date: t.due_at, task: t, project: byId.get(t.project_id)! })),
+      ...projectRows.map((p) => ({ date: p.deadline, task: null, project: p })),
+    ],
+    calendarDone,
   );
+  const queueKey = `${view}:${filter}:${team}:${code}:${q}`;
+  const isQueueExpanded = expandedQueueKey === queueKey;
+  const displayedItems = overview
+    ? isQueueExpanded
+      ? items
+      : items.slice(0, OVERVIEW_QUEUE_LIMIT)
+    : calendarDone
+      ? items.slice(0, historyLimit)
+      : items;
+  const hiddenQueueCount = items.length - displayedItems.length;
+
   return (
     <div className={"space-y-6 rb-dashboard rb-view-" + view}>
       <header className="rb-heading">
@@ -213,6 +331,7 @@ export function PortalDashboardClient({
           className="rb-filters"
         >
           <input type="hidden" name="view" value={view} />
+          {calendarDone && <input type="hidden" name="history" value="1" />}
           <SearchInput query={query} />
           <select
             aria-label="Lọc theo Ban"
@@ -320,6 +439,24 @@ export function PortalDashboardClient({
           </PortalLink>
         </div>
       )}
+      {view === "calendar" && (
+        <div className="flex gap-2 rb-switch" aria-label="Trạng thái lịch">
+          <PortalLink
+            href={route("calendar", filter)}
+            aria-current={!calendarDone ? "page" : undefined}
+            className={!calendarDone ? "rb-primary" : "rb-light"}
+          >
+            Sắp tới &amp; Quá hạn ({upcomingCalendarTotal})
+          </PortalLink>
+          <PortalLink
+            href={route("calendar", filter, { history: "1" })}
+            aria-current={calendarDone ? "page" : undefined}
+            className={calendarDone ? "rb-primary" : "rb-light"}
+          >
+            Đã hoàn thành ({doneCalendarTotal})
+          </PortalLink>
+        </div>
+      )}
       {(overview || view === "mine" || view === "calendar") && (
         <section className="rb-panel rb-queue">
           <div className="rb-row">
@@ -332,7 +469,9 @@ export function PortalDashboardClient({
                     : "Quá hạn và 7 ngày tới"
                 : view === "mine"
                   ? "Việc được giao"
-                  : "Lịch theo ngày"}{" "}
+                  : calendarDone
+                    ? "Lịch đã hoàn thành (mới nhất trước)"
+                    : "Lịch sắp tới & quá hạn"}{" "}
               · {items.length}
             </h2>
             {overview && (
@@ -349,10 +488,12 @@ export function PortalDashboardClient({
                   ? "Không có hạn trễ hoặc sắp tới trong 7 ngày."
                   : view === "mine"
                     ? "Bạn chưa có việc cần làm."
-                    : "Chưa có lịch hoạt động."}
+                    : calendarDone
+                      ? "Chưa có lịch nào đã hoàn thành."
+                      : "Không có lịch hoạt động sắp tới."}
             </p>
           )}
-          {items.map(({ date, task: t, project: p }) => {
+          {displayedItems.map(({ date, task: t, project: p }) => {
             const d = describeDeadline(
               date,
               t ? (t.is_done ? "done" : "in_progress") : p.status,
@@ -416,34 +557,82 @@ export function PortalDashboardClient({
               </div>
             );
           })}
+          {hiddenQueueCount > 0 && (
+            <div className="pt-4">
+              {overview ? (
+                <button
+                  type="button"
+                  className="rb-light w-full sm:w-auto"
+                  onClick={() => setExpandedQueueKey(queueKey)}
+                >
+                  Xem thêm {hiddenQueueCount} mục nữa (tất cả {items.length})
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="rb-light w-full sm:w-auto"
+                  onClick={() => setHistoryLimit((n) => n + CALENDAR_HISTORY_STEP)}
+                >
+                  Xem thêm {Math.min(CALENDAR_HISTORY_STEP, hiddenQueueCount)} mục cũ hơn (còn{" "}
+                  {hiddenQueueCount})
+                </button>
+              )}
+            </div>
+          )}
         </section>
       )}
       {(overview || view === "projects") && (
         <section id="projects" className={overview ? "rb-desktop" : ""}>
           <div className={"rb-row mb-3 " + (code ? "" : "rb-desktop")}>
-            <h2>Dự án · {shown.length}</h2>
+            <h2>Dự án đang hoạt động · {activeProjects.length}</h2>
             {code && (
               <small>
                 Đợt {code} · {tasks.length - open.length}/{tasks.length} việc hoàn tất
               </small>
             )}
           </div>
-          {!shown.length && empty}
-          <div className="grid gap-4 xl:grid-cols-2">
-            {shown.map((p) => (
-              <ProjectCard
-                key={p.id}
-                project={p}
-                now={now}
-                canEdit={editableTeamIds.includes(p.team_id)}
-              />
-            ))}
-          </div>
+          {!activeProjects.length && !doneProjects.length && empty}
+          {!activeProjects.length && doneProjects.length > 0 && (
+            <p className="py-4 text-sm text-zinc-600">
+              Không có dự án đang mở phù hợp. Xem các dự án đã hoàn thành bên dưới.
+            </p>
+          )}
+          {activeProjects.length > 0 && (
+            <div className="grid gap-4 xl:grid-cols-2">
+              {activeProjects.map((p) => (
+                <ProjectCard
+                  key={p.id}
+                  project={p}
+                  now={now}
+                  canEdit={editableTeamIds.includes(p.team_id)}
+                />
+              ))}
+            </div>
+          )}
+          {doneProjects.length > 0 && (
+            <details className="rb-archive-details mt-5">
+              <summary className="cursor-pointer font-display text-sm font-extrabold text-zinc-800">
+                Dự án đã hoàn thành ({doneProjects.length})
+              </summary>
+              <div className="mt-4 grid gap-4 xl:grid-cols-2">
+                {doneProjects.map((p) => (
+                  <ProjectCard
+                    key={p.id}
+                    project={p}
+                    now={now}
+                    canEdit={editableTeamIds.includes(p.team_id)}
+                  />
+                ))}
+              </div>
+            </details>
+          )}
         </section>
       )}
       {overview && (
         <PortalLink className="rb-mobile rb-all-projects" href={route("projects")}>
-          Xem {shown.length} dự án →
+          {activeProjects.length > 0
+            ? `Xem ${activeProjects.length} dự án đang mở →`
+            : `Xem ${shown.length} dự án →`}
         </PortalLink>
       )}
       {view === "docs" && (
@@ -471,11 +660,28 @@ export function PortalDashboardClient({
         <section className="rb-panel">
           <div className="rb-row">
             <h2>{filter === "all" ? "Nhật ký chung" : "Liên quan đến tôi"}</h2>
-            <PortalLink className="rb-link" href={route(view, filter === "all" ? "" : "all")}>
-              {filter === "all" ? "Thông báo của tôi" : "Nhật ký chung"}
-            </PortalLink>
+            <div className="rb-actions">
+              {canTrackActivityRead && (unreadCount > 0 || hasHighlightedUnread) && (
+                <button
+                  type="button"
+                  className="rb-light"
+                  disabled={markingRead}
+                  onClick={() => void handleManualMarkRead()}
+                >
+                  <CheckCheck size={15} aria-hidden="true" />
+                  {markingRead ? "Đang lưu…" : "Đánh dấu đã đọc"}
+                </button>
+              )}
+              <PortalLink className="rb-link" href={route(view, filter === "all" ? "" : "all")}>
+                {filter === "all" ? "Thông báo của tôi" : "Nhật ký chung"}
+              </PortalLink>
+            </div>
           </div>
-          <small>Trong 100 thay đổi gần nhất của nhóm. Tải lại để nhận cập nhật.</small>
+          <small>
+            {filter === "all"
+              ? "100 thay đổi gần nhất trên toàn bộ nhóm. Tải lại để nhận cập nhật."
+              : "100 thông báo mới nhất dành riêng cho bạn (giao việc, nhắc tên, dự án và tài liệu của Ban)."}
+          </small>
           {filter !== "all" && dueForMe.length > 0 && (
             <p className="my-3">
               <PortalLink className="rb-link" href={route("mine")}>
@@ -487,10 +693,21 @@ export function PortalDashboardClient({
           {events.map((e) => {
             const line =
               operations[e.operation] + " " + entities[e.entity] + " · " + e.project_title;
+            const isNew = filter !== "all" && isActivityUnread(e.created_at, seenCutoff);
             return (
-              <div key={e.id} className="rb-line">
+              <div
+                key={e.id}
+                className={"rb-line" + (isNew ? " rb-activity-unread" : "")}
+              >
                 <div className="flex-1">
-                  <small>{e.actorName}</small>
+                  <small className="flex flex-wrap items-center gap-2">
+                    <span>{e.actorName}</span>
+                    {isNew && (
+                      <span className="rb-chip border-zinc-900 bg-[#facc15] text-zinc-900">
+                        Mới
+                      </span>
+                    )}
+                  </small>
                   <p className="font-semibold">
                     {e.project_id ? (
                       <PortalLink

@@ -24,6 +24,7 @@ export interface ProfileRow {
   system_role: SystemRole;
   is_active: boolean;
   must_change_password: boolean;
+  activity_read_at?: string | null;
   created_at: string;
   updated_at: string;
 }

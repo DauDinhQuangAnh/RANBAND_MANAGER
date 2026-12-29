@@ -46,6 +46,12 @@ do $$ begin
   assert (select count(*) from project_tasks
           where status='review' and sort_order=77 and description='In review') = 3;
 end $$;
+-- Apply migration 005 twice to verify idempotency and default read watermark.
+\ir ../supabase/migrations/20261230000000_portal_scale_and_notifications.sql
+\ir ../supabase/migrations/20261230000000_portal_scale_and_notifications.sql
+do $$ begin
+  assert (select count(*) from public.profiles where activity_read_at is not null) = 5;
+end $$;
 set role authenticated;
 set app.testuser='00000000-0000-0000-0000-000000000001';
 select id as media from teams where slug='truyen-thong' \gset
@@ -95,6 +101,15 @@ begin
  exception when check_violation then null;end;
  update project_docs set content_md='revision' where project_id=p;
  assert (select count(*) from doc_revisions)=2;
+ -- Document updates notify active members of the project's owning Ban (not unrelated teams)
+ assert exists (
+   select from portal_activity
+   where entity='project_docs' and operation='UPDATE'
+     and recipients @> array[(select id from profiles where username='test4')]
+     and not (recipients @> array[(select id from profiles where username='test3')])
+ );
+ -- Active member can advance only their own activity_read_at watermark via RPC
+ perform mark_activity_read();
  -- Mention by MSTV (@RB000x) should notify target member just like @username
  select member_code into strict code3 from profiles where username='test3';
  insert into project_comments(project_id,author_id,body) values(p,auth.uid(),'@' || code3 || ' review');
@@ -198,6 +213,10 @@ set app.testuser='00000000-0000-0000-0000-000000000005';
 do $$ begin
  assert (select count(*) from projects)=0;
  assert (select count(*) from portal_activity)=0;
+ begin
+   perform mark_activity_read();
+   raise exception 'inactive member marked activity read';
+ exception when raise_exception then if sqlerrm<>'forbidden' then raise; end if; end;
 end $$;
 set app.testuser='00000000-0000-0000-0000-000000000001';
 reset role;
@@ -225,6 +244,10 @@ do $$ declare c int; begin
    perform move_project_task(project_id,id,'review',0) from project_tasks where title='Next';
    raise exception 'move allowed before required password change';
  exception when raise_exception then if sqlerrm<>'forbidden' then raise; end if; end;
+ begin
+   perform mark_activity_read();
+   raise exception 'mark_activity_read allowed before required password change';
+ exception when raise_exception then if sqlerrm<>'forbidden' then raise; end if; end;
 end $$;
 -- Once password is changed (must_change_password = false), team head can edit normally
 reset role;
@@ -234,6 +257,7 @@ do $$ declare c int; begin
  update projects set summary='Allowed After Password Change';
  get diagnostics c=row_count;
  assert c=1;
+ perform mark_activity_read();
  perform move_project_task(project_id,id,'review',0) from project_tasks where title='Next';
  assert (select status='review' from project_tasks where title='Next');
 end $$;

@@ -264,10 +264,16 @@ export function AdminPanelClient(data: Props) {
   const { teams, profiles, memberships, suggestions, currentLeadId } = data;
   const [tab, setTab] = useState("people");
   const [page, setPage] = useState(0);
+  const unreviewedCount = suggestions.filter((s) => !s.is_reviewed).length;
   const labels = {
     people: "Thành viên · " + profiles.length,
     teams: "Các Ban · " + teams.length,
-    inbox: "Thư chưa duyệt · " + suggestions.filter((s) => !s.is_reviewed).length,
+    inbox: "Thư chưa duyệt · " + unreviewedCount,
+  };
+  const mobileLabels: Record<string, string> = {
+    people: `Thành viên (${profiles.length})`,
+    teams: `Các Ban (${teams.length})`,
+    inbox: `Hộp thư (${unreviewedCount})`,
   };
   return (
     <div className="space-y-6">
@@ -286,9 +292,7 @@ export function AdminPanelClient(data: Props) {
             onClick={() => setTab(k)}
           >
             <span className="rb-desktop">{label}</span>
-            <span className="rb-mobile">
-              {k === "people" ? "Thành viên" : k === "teams" ? "Các Ban" : "Hộp thư"}
-            </span>
+            <span className="rb-mobile">{mobileLabels[k]}</span>
           </button>
         ))}
       </div>

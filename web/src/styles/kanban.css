@@ -2,7 +2,7 @@
 .rb-shell > main:has(.rb-kanban-scope) {
   max-width: 1480px;
 }
-.rb-kanban-scope :is(button, select, input:not([type="hidden"], [type="checkbox"])) {
+.rb-kanban-scope :where(button, select, input:not([type="hidden"], [type="checkbox"])) {
   min-height: 44px;
 }
 .rb-shell .rb-project-tabs {
@@ -41,6 +41,12 @@
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+.rb-board-inline-filters {
+  display: contents;
+}
+.rb-board-mobile-filter {
+  display: none;
 }
 .rb-board-tools :is(button, input, select) {
   min-width: 0;
@@ -124,9 +130,9 @@
 }
 .rb-kanban-scroll {
   display: grid;
-  grid-template-columns: repeat(4, minmax(260px, 1fr));
+  grid-template-columns: repeat(4, minmax(246px, 1fr));
   align-items: start;
-  gap: 14px;
+  gap: 12px;
   padding: 2px 5px 12px 0;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -165,6 +171,34 @@
   border-radius: 8px;
   background: #fff;
   border: 1.5px solid var(--ink);
+}
+.rb-kanban-scope .rb-column-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 30px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 1px 1px 0 var(--ink);
+  transition: background-color 130ms ease, transform 130ms ease;
+}
+.rb-kanban-scope .rb-column-add:hover:not(:disabled),
+.rb-kanban-scope .rb-column-add[aria-expanded="true"] {
+  background: var(--highlight);
+}
+@media (pointer: coarse) {
+  .rb-kanban-scope .rb-column-add {
+    min-width: 40px;
+    min-height: 40px;
+    width: 40px;
+    height: 40px;
+  }
 }
 .rb-dropzone {
   position: relative;
@@ -231,12 +265,27 @@
   }
   .rb-board-tools {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
+  }
+  .rb-board-inline-filters {
+    display: none;
+  }
+  .rb-board-mobile-filter {
+    display: block;
+  }
+  .rb-board-mobile-filter > button {
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+  .rb-board-mobile-filter > button[aria-current="page"] {
+    background: var(--highlight);
+    color: var(--ink);
+    border-color: var(--ink);
   }
   .rb-board-tools select,
   .rb-board-tools button {
-    padding-inline: 6px;
+    padding-inline: 8px;
   }
   .rb-board-tools input {
     font-size: 16px;
@@ -244,6 +293,9 @@
   .rb-layout-choice {
     width: 100%;
     grid-column: 1/-1;
+  }
+  .rb-layout-choice button {
+    min-height: 40px;
   }
   .rb-project-task > .rb-actions {
     flex-direction: column;

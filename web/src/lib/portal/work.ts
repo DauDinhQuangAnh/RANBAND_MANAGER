@@ -39,6 +39,48 @@ export interface ProjectSummaryView extends ProjectRow {
   commentCount: number;
 }
 
+export function partitionProjectsByStatus<T extends Pick<ProjectRow, "status">>(
+  projects: readonly T[],
+): { active: T[]; done: T[] } {
+  const active: T[] = [];
+  const done: T[] = [];
+  for (const project of projects) {
+    if (project.status === "done") done.push(project);
+    else active.push(project);
+  }
+  return { active, done };
+}
+
+export function filterCalendarTasks<
+  T extends Pick<ProjectTaskRow, "due_at" | "is_done" | "kind">,
+>(tasks: readonly T[], options: { showDone: boolean; kindFilter?: string }): T[] {
+  const kindFilter = options.kindFilter ?? "";
+  return tasks.filter(
+    (t) =>
+      !!t.due_at &&
+      t.is_done === options.showDone &&
+      (!kindFilter || t.kind === kindFilter),
+  );
+}
+
+export function sortCalendarItems<T extends { date: string | null }>(
+  items: readonly T[],
+  descending = false,
+): T[] {
+  return [...items].sort((a, b) => {
+    const ta = a.date ? Date.parse(a.date) : descending ? -Infinity : Infinity;
+    const tb = b.date ? Date.parse(b.date) : descending ? -Infinity : Infinity;
+    return descending ? tb - ta : ta - tb;
+  });
+}
+
+export function isActivityUnread(createdAt: string, readAt: string | null | undefined): boolean {
+  if (!readAt) return false;
+  const createdMs = Date.parse(createdAt);
+  const readMs = Date.parse(readAt);
+  return Number.isFinite(createdMs) && Number.isFinite(readMs) && createdMs > readMs;
+}
+
 export function assemblePortalDashboardData(
   teams: TeamRow[],
   raw: {

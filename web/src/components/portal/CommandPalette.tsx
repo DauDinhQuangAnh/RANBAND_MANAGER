@@ -219,6 +219,8 @@ export function CommandPalette({
       <header>
         <Search size={20} aria-hidden />
         <input
+          id="rb-palette-search"
+          name="palette_q"
           ref={input}
           role="combobox"
           aria-label="Tìm nhanh"

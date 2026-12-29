@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useRef } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   LayoutDashboard,
@@ -37,6 +37,17 @@ const extra = [
 ] as const;
 const WorkflowContext = createContext(false);
 export const useWorkflows = () => useContext(WorkflowContext);
+
+interface UnreadActivityState {
+  unreadCount: number;
+  clearUnread: () => void;
+}
+const UnreadActivityContext = createContext<UnreadActivityState>({
+  unreadCount: 0,
+  clearUnread: () => {},
+});
+export const useUnreadActivity = () => useContext(UnreadActivityContext);
+
 const href = (id: string) => (id ? "/portal?view=" + id : "/portal");
 
 export function PortalShell({
@@ -44,16 +55,25 @@ export function PortalShell({
   profile,
   userTeamIds,
   teams,
+  unreadActivityCount = 0,
   children,
 }: {
   workflows: boolean;
   profile: ProfileRow;
   userTeamIds: string[];
   teams: TeamRow[];
+  unreadActivityCount?: number;
   children: React.ReactNode;
 }) {
   const router = useRouter();
   const palette = useRef<CommandPaletteHandle>(null);
+  const [unreadCount, setUnreadCount] = useState(unreadActivityCount);
+  useEffect(() => {
+    setUnreadCount(unreadActivityCount);
+  }, [unreadActivityCount]);
+  const clearUnread = useCallback(() => setUnreadCount(0), []);
+  const unreadLabel = unreadCount > 99 ? "99+" : String(unreadCount);
+
   const searchButton = (close?: () => void) => (
     <button
       type="button"
@@ -165,6 +185,14 @@ export function PortalShell({
               <PortalLink key={id} aria-current={current(id)} href={href(id)}>
                 <Icon size={17} />
                 {id === "mine" ? "Việc của tôi" : id === "calendar" ? "Lịch hoạt động" : label}
+                {id === "activity" && unreadCount > 0 && (
+                  <span
+                    className="rb-unread-badge"
+                    aria-label={`${unreadCount} thông báo chưa đọc`}
+                  >
+                    {unreadLabel}
+                  </span>
+                )}
               </PortalLink>
             ))}
             {admin}
@@ -177,9 +205,11 @@ export function PortalShell({
         </aside>
         <main>
           <WorkflowContext.Provider value={workflows}>
-            <TaskFeedback>
-              <PortalPageTransition>{children}</PortalPageTransition>
-            </TaskFeedback>
+            <UnreadActivityContext.Provider value={{ unreadCount, clearUnread }}>
+              <TaskFeedback>
+                <PortalPageTransition>{children}</PortalPageTransition>
+              </TaskFeedback>
+            </UnreadActivityContext.Provider>
           </WorkflowContext.Provider>
         </main>
         <div className="rb-mobile-bar" role="navigation" aria-label="Điều hướng nhanh">
@@ -193,7 +223,17 @@ export function PortalShell({
             title="Rắn Band"
             label={
               <>
-                <Ellipsis size={21} />
+                <span className="rb-more-icon-wrap">
+                  <Ellipsis size={21} />
+                  {unreadCount > 0 && (
+                    <span
+                      className="rb-unread-dot"
+                      aria-label={`${unreadCount} thông báo chưa đọc`}
+                    >
+                      {unreadCount > 9 ? "9+" : unreadCount}
+                    </span>
+                  )}
+                </span>
                 Thêm
               </>
             }
@@ -213,7 +253,14 @@ export function PortalShell({
                     <PortalLink key={id} aria-current={current(id)} href={href(id)}>
                       <Icon size={18} />
                       {label}
-                      <ChevronRight size={16} className="ml-auto" />
+                      {id === "activity" && unreadCount > 0 ? (
+                        <>
+                          <span className="rb-unread-badge">{unreadLabel}</span>
+                          <ChevronRight size={16} className="shrink-0" />
+                        </>
+                      ) : (
+                        <ChevronRight size={16} className="ml-auto shrink-0" />
+                      )}
                     </PortalLink>
                   ))}
                   {admin}

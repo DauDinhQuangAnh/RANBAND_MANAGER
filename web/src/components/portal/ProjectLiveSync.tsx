@@ -9,8 +9,8 @@ import type { ProjectDetailView } from "@/lib/portal/queries";
 function editingProject() {
   return !!(
     document.querySelector(
-      'dialog[open], form[aria-busy="true"], .rb-detail [aria-busy="true"], ' +
-        '.rb-detail [data-dragging="true"], .rb-detail .rb-task-quick',
+      'dialog[open], form[aria-busy="true"], .rb-detail[data-has-draft="true"], ' +
+        '.rb-detail [aria-busy="true"], .rb-detail [data-dragging="true"], .rb-detail .rb-task-quick',
     ) || document.querySelector<HTMLTextAreaElement>("#reply-body")?.value
   );
 }

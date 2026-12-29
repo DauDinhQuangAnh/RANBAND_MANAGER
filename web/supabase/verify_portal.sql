@@ -1,4 +1,4 @@
--- Read-only rollout checks for Rắn Band (migrations 001–004). No member details or credentials.
+-- Read-only rollout checks for Rắn Band (migrations 001–005). No member details or credentials.
 with required_tables(name) as (
   values ('teams'), ('profiles'), ('team_members'), ('projects'), ('project_tasks'),
          ('project_docs'), ('project_comments'), ('public_suggestions'),
@@ -6,6 +6,7 @@ with required_tables(name) as (
 ), required_columns(rel, col) as (
   values ('projects','work_code'), ('project_tasks','kind'), ('project_comments','reply_to'),
          ('profiles','member_code'), ('profiles','must_change_password'),
+         ('profiles','activity_read_at'),
          ('project_tasks','status'), ('project_tasks','description')
 ), required_triggers(rel, name) as (
   values ('project_tasks','validate_task'), ('projects','validate_project'),
@@ -18,6 +19,8 @@ with required_tables(name) as (
   select to_regprocedure('private.next_member_code()') as id
 ), kanban_rpc as (
   select to_regprocedure('public.move_project_task(uuid,uuid,text,integer)') as id
+), activity_read_rpc as (
+  select to_regprocedure('public.mark_activity_read()') as id
 )
 select
   (select count(*) from required_tables r
@@ -27,7 +30,7 @@ select
      and has_table_privilege('authenticated', c.oid, 'SELECT')) = 10 as protected_tables,
   (select count(*) from required_columns r
    join information_schema.columns c on c.table_schema='public'
-     and c.table_name=r.rel and c.column_name=r.col) = 7 as workflow_columns,
+     and c.table_name=r.rel and c.column_name=r.col) = 8 as workflow_columns,
   (select count(*) from required_triggers r
    join pg_trigger t on t.tgrelid=to_regclass('public.'||r.rel)
      and t.tgname=r.name and t.tgenabled in ('O','A')) = 7 as workflow_triggers,
@@ -44,4 +47,13 @@ select
   (select id is not null and has_function_privilege('authenticated', id, 'EXECUTE')
      and not has_function_privilege('anon', id, 'EXECUTE')
      and exists (select from pg_proc p where p.oid = k.id and not p.prosecdef)
-   from kanban_rpc k) as kanban_rpc_ready;
+   from kanban_rpc k) as kanban_rpc_ready,
+  (select id is not null and has_function_privilege('authenticated', id, 'EXECUTE')
+     and not has_function_privilege('anon', id, 'EXECUTE')
+   from activity_read_rpc)
+     and exists (
+       select 1 from pg_indexes
+       where schemaname = 'public'
+         and tablename = 'portal_activity'
+         and indexname = 'idx_portal_activity_recipients'
+     ) as activity_ready;
