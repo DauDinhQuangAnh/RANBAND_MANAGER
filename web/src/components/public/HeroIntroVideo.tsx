@@ -4,11 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Film, Play } from "lucide-react";
 import { BAND_META } from "@/config/band-data";
 
-interface HeroIntroVideoProps {
-  isChaotic: boolean;
-}
-
-export function HeroIntroVideo({ isChaotic }: HeroIntroVideoProps) {
+export function HeroIntroVideo() {
   const { heroVideo } = BAND_META;
   const [isPlaying, setIsPlaying] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -100,24 +96,14 @@ export function HeroIntroVideo({ isChaotic }: HeroIntroVideoProps) {
           />
 
           {/* Nhãn góc trên trái gọn gàng */}
-          <span
-            className={`absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-lg border-2 border-zinc-900 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white shadow-[2px_2px_0px_#18181b] ${
-              isChaotic ? "bg-[#7c3aed]" : "bg-[#ff5722]"
-            }`}
-          >
+          <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-lg border-2 border-zinc-900 bg-[#ff5722] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white shadow-[2px_2px_0px_#18181b]">
             <Film className="h-3 w-3" aria-hidden="true" />
             Intro Ver.04
           </span>
 
           {/* Nút Phát nhỏ gọn góc dưới phải (căn giữa gọn trên mobile) — không che logo giữa khung */}
           <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-center sm:inset-x-3 sm:bottom-3 sm:justify-end">
-            <span
-              className={`indie-btn inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-extrabold text-white transition-transform group-hover:-translate-y-0.5 ${
-                isChaotic
-                  ? "bg-[#7c3aed] group-hover:bg-violet-600"
-                  : "bg-[#ff5722] group-hover:bg-[#ea580c]"
-              }`}
-            >
+            <span className="indie-btn inline-flex items-center gap-2 rounded-xl bg-[#ff5722] px-3 py-1.5 text-xs font-extrabold text-white transition-transform group-hover:-translate-y-0.5 group-hover:bg-[#ea580c]">
               <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#facc15] text-zinc-900">
                 <Play className="ml-0.5 h-2.5 w-2.5 fill-current" aria-hidden="true" />
               </span>

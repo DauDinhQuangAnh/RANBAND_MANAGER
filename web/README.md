@@ -2,7 +2,7 @@
 
 Ứng dụng Next.js 16 (App Router + TypeScript + Tailwind CSS v4 + Supabase SSR & RLS) cho **Rắn Band (ver4) — Đồng Nai**.
 
-- **`/` (Trang Công khai):** Phong cách **Poster Indie / Zine** gắn Bio Fanpage/TikTok, có công tắc *Chế độ Nghệ sĩ ↔ Chế độ Bất ổn*, đội hình 4 thẻ Kim Cương (Leader + 3 Trưởng Ban, 13 thành viên ver4), sân khấu hoạt ảnh riêng theo Ban, tab Live Session / Review Đồng Nai, hộp thoại gửi đề xuất và tầm nhìn Thiện nguyện.
+- **`/` (Trang Công khai):** Phong cách **Poster Indie / Zine** gắn Bio Fanpage/TikTok, video Intro Ver.04 (16:9 Full HD), đội hình 4 thẻ Kim Cương (Leader + 3 Trưởng Ban, 13 thành viên ver4), sân khấu hoạt ảnh riêng theo Ban, tab Live Session / Review Đồng Nai, hộp thoại gửi đề xuất và tầm nhìn Thiện nguyện.
 - **`/portal` (Cổng Quản lý Nội bộ):** Đồng bộ cùng ngôn ngữ **Poster Indie / Zine** (giấy kem chấm bi `#fffdf7`, cam cháy `#ff5722`, vàng sticker `#facc15`, viền mực đen `2px`) nhưng giữ bên trong danh sách việc và tài liệu Markdown gọn thoáng, tối ưu thao tác trên điện thoại.
   - Đăng nhập bằng **Mã số thành viên (MSTV: `RB0001`–`RB0013`)**; tài khoản Lead `RB0001` gộp chung với `quanganh` (tắt đăng ký tự do).
   - Bắt buộc tự đổi mật khẩu riêng (**tối thiểu 8 ký tự**) tại `/portal/change-password` ngay khi đăng nhập lần đầu hoặc sau khi Lead đặt lại mật khẩu; mọi thành viên có thể tự đổi mật khẩu bất kỳ lúc nào.

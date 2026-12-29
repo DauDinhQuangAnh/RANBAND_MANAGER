@@ -6,7 +6,6 @@ export type StageThemeId = "leader" | "truyen-thong" | "am-nhac" | "hau-can";
 
 interface MemberStageBackdropProps {
   theme: StageThemeId;
-  isChaotic: boolean;
   /** Dùng phiên bản gọn hơn trong modal chi tiết thành viên */
   compact?: boolean;
 }
@@ -709,7 +708,6 @@ function DiagonalLogisticsProp() {
  */
 export function MemberStageBackdrop({
   theme,
-  isChaotic,
   compact = false,
 }: MemberStageBackdropProps) {
   const uid = useId().replace(/:/g, "");
@@ -719,11 +717,11 @@ export function MemberStageBackdrop({
   const orbitPathId = `stageOrbit-${uid}`;
 
   const cfg = THEME_CONFIG[theme];
-  const rayFill = isChaotic ? "rgba(124, 58, 237, 0.22)" : cfg.rayFill;
-  const auraCore = isChaotic ? "#ede9fe" : cfg.auraCore;
-  const auraMid = isChaotic ? "#c4b5fd" : cfg.auraMid;
-  const ringStroke = isChaotic ? "#3b0764" : cfg.ringStroke;
-  const sparkAccent = isChaotic ? "#facc15" : "#fffdf7";
+  const rayFill = cfg.rayFill;
+  const auraCore = cfg.auraCore;
+  const auraMid = cfg.auraMid;
+  const ringStroke = cfg.ringStroke;
+  const sparkAccent = "#fffdf7";
 
   const svgSizeClass = compact
     ? "h-[255px] w-[255px] sm:h-[285px] sm:w-[285px]"
@@ -798,7 +796,7 @@ export function MemberStageBackdrop({
           cx="190"
           cy="190"
           r="112"
-          fill={isChaotic ? "rgba(237, 233, 254, 0.5)" : cfg.discFill}
+          fill={cfg.discFill}
           stroke={ringStroke}
           strokeWidth="2.5"
           strokeOpacity="0.32"

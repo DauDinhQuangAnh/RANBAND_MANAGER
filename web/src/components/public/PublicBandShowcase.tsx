@@ -51,15 +51,11 @@ function collectUnitMemberPhotos(unit: LeadershipUnit): string[] {
   const urls: string[] = [];
   for (const member of unit.members) {
     if (member.photoSerious) urls.push(member.photoSerious);
-    if (member.photoChaotic && member.photoChaotic !== member.photoSerious) {
-      urls.push(member.photoChaotic);
-    }
   }
   return urls;
 }
 
 export function PublicBandShowcase() {
-  const [isChaotic, setIsChaotic] = useState(false);
   const [activeMediaTab, setActiveMediaTab] = useState<"live" | "review">("live");
   const [selectedUnit, setSelectedUnit] = useState<LeadershipUnit | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -91,7 +87,7 @@ export function PublicBandShowcase() {
     return () => window.clearTimeout(timerId);
   }, []);
 
-  const heroCopy = isChaotic ? BAND_META.heroChaotic : BAND_META.heroSerious;
+  const heroCopy = BAND_META.heroSerious;
   const leaderUnit = LEADERSHIP_UNITS.find((u) => u.id === "leader");
   const truyenThongUnit = LEADERSHIP_UNITS.find((u) => u.id === "truyen-thong");
   const amNhacUnit = LEADERSHIP_UNITS.find((u) => u.id === "am-nhac");
@@ -103,9 +99,7 @@ export function PublicBandShowcase() {
   }
 
   function renderPosterCard(unit: LeadershipUnit) {
-    const cutoutSrc = isChaotic
-      ? unit.leaderPhotoChaotic || unit.leaderPhotoSerious
-      : unit.leaderPhotoSerious || unit.leaderPhotoChaotic;
+    const cutoutSrc = unit.leaderPhotoSerious;
     const cornerLabel = unit.id === "leader" ? unit.badge : unit.leaderRole;
 
     return (
@@ -116,15 +110,13 @@ export function PublicBandShowcase() {
         onPointerEnter={() => preloadImageUrls(collectUnitMemberPhotos(unit))}
         onFocus={() => preloadImageUrls(collectUnitMemberPhotos(unit))}
         aria-label={`${unit.leaderName} — ${cornerLabel}`}
-        className={`indie-btn group flex w-full flex-col overflow-hidden rounded-3xl text-center transition-colors ${
-          isChaotic ? "bg-violet-50/90" : "bg-white"
-        }`}
+        className="indie-btn group flex w-full flex-col overflow-hidden rounded-3xl bg-white text-center transition-colors"
       >
         {/* Khung chân dung Poster đồng đều cho cả Leader & 3 Trưởng Ban */}
         <div
           className={`homepage-stage-bg relative flex h-80 w-full flex-col justify-between overflow-hidden border-b-2 border-zinc-900 sm:h-[340px] ${unit.accentBg}`}
         >
-          <MemberStageBackdrop theme={unit.id} isChaotic={isChaotic} />
+          <MemberStageBackdrop theme={unit.id} />
 
           {/* Nhãn góc trên trái tối giản, đồng nhất 4 thẻ */}
           <div className="relative z-20 flex items-center justify-start p-3.5">
@@ -152,9 +144,7 @@ export function PublicBandShowcase() {
               />
             ) : (
               <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-5xl shadow-[5px_5px_0px_#18181b] transition-transform duration-300 group-hover:-translate-y-1">
-                <span aria-hidden="true">
-                  {isChaotic ? unit.leaderEmojiChaotic : unit.leaderEmojiSerious}
-                </span>
+                <span aria-hidden="true">{unit.leaderEmojiSerious}</span>
               </div>
             )}
           </div>
@@ -223,22 +213,14 @@ export function PublicBandShowcase() {
       </header>
 
       <main id="top" className="mx-auto max-w-6xl space-y-16 px-4 py-10 sm:px-6 sm:py-14">
-        {/* 1. HERO + CÔNG TẮC 2 NHÂN CÁCH + VIDEO INTRO VER.04 */}
+        {/* 1. HERO + VIDEO INTRO VER.04 */}
         <section className="indie-card relative overflow-hidden rounded-3xl p-6 sm:p-10">
-          <div
-            className={`absolute inset-x-0 top-0 h-2.5 transition-colors ${
-              isChaotic ? "bg-[#7c3aed]" : "bg-[#ff5722]"
-            }`}
-          />
+          <div className="absolute inset-x-0 top-0 h-2.5 bg-[#ff5722]" />
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="space-y-5 lg:col-span-6">
               <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border-2 border-zinc-900 px-3 py-1 text-xs font-extrabold uppercase tracking-wide ${
-                    isChaotic ? "bg-violet-200 text-violet-950" : "bg-[#facc15] text-zinc-900"
-                  }`}
-                >
+                <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-zinc-900 bg-[#facc15] px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-zinc-900">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                   {heroCopy.badge}
                 </span>
@@ -252,36 +234,6 @@ export function PublicBandShowcase() {
               <p className="max-w-2xl text-base leading-relaxed text-zinc-700 sm:text-lg">
                 {heroCopy.subtext}
               </p>
-
-              {/* Công tắc 2 nhân cách */}
-              <div className="rounded-2xl border-2 border-zinc-900 bg-[#fffdf7] p-4 shadow-[3px_3px_0px_#18181b]">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-zinc-500">
-                      Hai sắc thái của Rắn Band
-                    </p>
-                    <p className="text-sm font-bold text-zinc-900">
-                      {isChaotic
-                        ? "Bản hậu trường: Vui nhộn & tự nhiên"
-                        : "Bản sân khấu: Mộc mạc & chỉn chu"}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={isChaotic}
-                    onClick={() => setIsChaotic((prev) => !prev)}
-                    className={`indie-btn inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold ${
-                      isChaotic ? "bg-[#7c3aed] text-white" : "bg-zinc-900 text-[#facc15]"
-                    }`}
-                  >
-                    <span>{isChaotic ? "🤡 Chế độ Bất ổn" : "🎸 Chế độ Nghệ sĩ"}</span>
-                    <span className="rounded-full bg-white/20 px-2 py-0.5 text-[11px]">
-                      Đổi góc nhìn
-                    </span>
-                  </button>
-                </div>
-              </div>
 
               {/* Link-in-Bio Channels */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -327,12 +279,8 @@ export function PublicBandShowcase() {
 
             {/* Hero Indie Poster Video Card */}
             <div className="lg:col-span-6">
-              <div
-                className={`relative rounded-3xl border-2 border-zinc-900 p-3.5 shadow-[5px_5px_0px_#18181b] transition-colors sm:p-4 ${
-                  isChaotic ? "bg-violet-100" : "bg-orange-100"
-                }`}
-              >
-                <HeroIntroVideo isChaotic={isChaotic} />
+              <div className="relative rounded-3xl border-2 border-zinc-900 bg-orange-100 p-3.5 shadow-[5px_5px_0px_#18181b] sm:p-4">
+                <HeroIntroVideo />
 
                 <div className="mt-3.5 flex flex-wrap justify-center gap-1.5">
                   {BAND_META.pillars.map((pillar) => (
@@ -655,11 +603,7 @@ export function PublicBandShowcase() {
         </div>
       </footer>
 
-      <TeamLeaderModal
-        unit={selectedUnit}
-        isChaotic={isChaotic}
-        onClose={() => setSelectedUnit(null)}
-      />
+      <TeamLeaderModal unit={selectedUnit} onClose={() => setSelectedUnit(null)} />
 
       <SuggestionModal
         open={modalOpen}

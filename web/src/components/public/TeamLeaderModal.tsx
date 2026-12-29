@@ -20,7 +20,6 @@ import { MemberStageBackdrop } from "./MemberStageBackdrop";
 
 interface TeamLeaderModalProps {
   unit: LeadershipUnit | null;
-  isChaotic: boolean;
   onClose: () => void;
 }
 
@@ -34,7 +33,7 @@ function isPointerOutsideDialog(e: React.PointerEvent<HTMLDialogElement>, dialog
   );
 }
 
-export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalProps) {
+export function TeamLeaderModal({ unit, onClose }: TeamLeaderModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pressedOutsideRef = useRef(false);
   const [selectedMember, setSelectedMember] = useState<PublicMemberProfile | null>(null);
@@ -64,11 +63,7 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
   }, [unit]);
 
   const hasMultipleMembers = (unit?.members.length ?? 0) > 1;
-  const activePhoto = selectedMember
-    ? isChaotic
-      ? selectedMember.photoChaotic || selectedMember.photoSerious
-      : selectedMember.photoSerious || selectedMember.photoChaotic
-    : null;
+  const activePhoto = selectedMember?.photoSerious ?? null;
 
   return (
     <dialog
@@ -150,9 +145,7 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {unit.members.map((member) => {
-                    const memberPhoto = isChaotic
-                      ? member.photoChaotic || member.photoSerious
-                      : member.photoSerious || member.photoChaotic;
+                    const memberPhoto = member.photoSerious ?? null;
                     return (
                       <button
                         key={member.id}
@@ -183,7 +176,7 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                               />
                             ) : (
                               <span className="relative z-10 self-center" aria-hidden="true">
-                                {isChaotic ? member.avatarEmojiChaotic : member.avatarEmojiSerious}
+                                {member.avatarEmojiSerious}
                               </span>
                             )}
                           </div>
@@ -215,16 +208,12 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
             /* Tầng 3: Hồ sơ Chi tiết Thành viên / Leader — Spotlight Poster rộng rãi đồng bộ cho MỌI thành viên */
             <div className="space-y-5 p-5 sm:p-7">
               {/* Hero Poster Profile Card */}
-              <div
-                className={`group relative grid grid-cols-1 overflow-hidden rounded-2xl border-2 border-zinc-900 shadow-[4px_4px_0px_#18181b] md:grid-cols-12 ${
-                  isChaotic ? "bg-violet-50/95" : "bg-white"
-                }`}
-              >
+              <div className="group relative grid grid-cols-1 overflow-hidden rounded-2xl border-2 border-zinc-900 bg-white shadow-[4px_4px_0px_#18181b] md:grid-cols-12">
                 {/* Cột trái: Sân khấu chân dung hoành tráng có vòng xoay & đạo cụ theo Ban */}
                 <div
                   className={`relative flex min-h-[280px] flex-col justify-between overflow-hidden border-b-2 border-zinc-900 md:col-span-5 md:min-h-[320px] md:border-b-0 md:border-r-2 ${unit.accentBg}`}
                 >
-                  <MemberStageBackdrop theme={unit.id} isChaotic={isChaotic} />
+                  <MemberStageBackdrop theme={unit.id} />
 
                   <div className="relative z-20 flex items-center justify-between gap-2 p-3.5">
                     <span className="inline-flex items-center gap-1 rounded-lg border-2 border-zinc-900 bg-zinc-900 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#facc15] shadow-[2px_2px_0px_#ff5722]">
@@ -253,11 +242,7 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
                       />
                     ) : (
                       <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-5xl shadow-[5px_5px_0px_#18181b]">
-                        <span aria-hidden="true">
-                          {isChaotic
-                            ? selectedMember.avatarEmojiChaotic
-                            : selectedMember.avatarEmojiSerious}
-                        </span>
+                        <span aria-hidden="true">{selectedMember.avatarEmojiSerious}</span>
                       </div>
                     )}
                   </div>
@@ -318,17 +303,13 @@ export function TeamLeaderModal({ unit, isChaotic, onClose }: TeamLeaderModalPro
               {/* Giới thiệu & Câu nói đặc trưng */}
               <div className="space-y-3 rounded-2xl border-2 border-zinc-900 bg-white p-5">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-zinc-500">
-                  {isChaotic ? "Góc hậu trường bất ổn" : "Giới thiệu"}
+                  Giới thiệu
                 </p>
-                <p className="text-sm leading-relaxed text-zinc-800">
-                  {isChaotic ? selectedMember.bioChaotic : selectedMember.bioSerious}
-                </p>
+                <p className="text-sm leading-relaxed text-zinc-800">{selectedMember.bioSerious}</p>
 
-                {selectedMember.signatureLine || selectedMember.signatureLineChaotic ? (
+                {selectedMember.signatureLine ? (
                   <blockquote className="rounded-xl border-l-4 border-zinc-900 bg-[#fffdf7] px-4 py-2.5 text-sm font-semibold italic text-zinc-800">
-                    “{isChaotic && selectedMember.signatureLineChaotic
-                      ? selectedMember.signatureLineChaotic
-                      : selectedMember.signatureLine}”
+                    “{selectedMember.signatureLine}”
                   </blockquote>
                 ) : null}
               </div>

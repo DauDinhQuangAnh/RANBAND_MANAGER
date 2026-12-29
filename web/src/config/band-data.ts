@@ -102,8 +102,7 @@ export const BAND_META = {
     title: "Intro chính thức Rắn Band Ver.04",
     subtitle: "13 thành viên • 3 Ban • Đồng Nai",
     durationLabel: "01:38",
-    badgeSerious: "INTRO VER.04 • FULL HD",
-    badgeChaotic: "ĐỘI HÌNH VER.04 • LÊN NHẠC!",
+    badge: "INTRO VER.04 • FULL HD",
     src: "https://blmpjgifnbecspphoccq.supabase.co/storage/v1/object/public/public-media/ranband-v4-16x9.mp4",
     poster: "/images/ranband-v4-poster.webp",
     width: 1920,
@@ -114,12 +113,6 @@ export const BAND_META = {
     headlineLines: ["Chơi nhạc hết mình,", "rong chơi đất Đồng Nai."] as [string, string],
     subtext:
       "Hát mộc qua các số Live Session, khám phá góc vui Đồng Nai và lan tỏa năng lượng tích cực.",
-  },
-  heroChaotic: {
-    badge: "CHẾ ĐỘ BẤT ỔN ĐANG BẬT",
-    headlineLines: ["Lên hình cực sâu,", "tắt máy cực lầy."] as [string, string],
-    subtext:
-      "Tập nhạc thì nghiêm túc, nghỉ giải lao thì tấu hài — cứ bật nhạc lên là cháy hết mình!",
   },
   channels: {
     facebook: {
