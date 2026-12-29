@@ -22,21 +22,21 @@ export function LoginForm() {
     <div className="indie-paper-bg flex min-h-dvh items-center justify-center px-4 py-12 text-zinc-900">
       <div className="indie-card w-full max-w-md overflow-hidden rounded-3xl bg-white">
         {/* Thanh tiêu đề Poster Indie đồng bộ Landing Page */}
-        <div className="flex items-center justify-between gap-3 border-b-2 border-zinc-900 bg-[#facc15] px-6 py-4">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between gap-2.5 border-b-2 border-zinc-900 bg-[#facc15] px-5 py-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-zinc-900 bg-[#ff5722] text-white shadow-[2px_2px_0px_#18181b]">
               <Music2 className="h-5 w-5" aria-hidden="true" />
             </div>
-            <div>
-              <h1 className="font-display text-lg font-extrabold leading-tight text-zinc-900">
+            <div className="min-w-0">
+              <h1 className="font-display text-base font-extrabold leading-tight text-zinc-900 sm:text-lg">
                 Cổng Nội bộ Rắn Band
               </h1>
-              <p className="text-xs font-semibold text-zinc-800">
+              <p className="truncate text-xs font-semibold text-zinc-800">
                 Dành riêng cho thành viên trong nhóm
               </p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-lg border-2 border-zinc-900 bg-zinc-900 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#facc15]">
+          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border-2 border-zinc-900 bg-zinc-900 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#facc15]">
             <Lock className="h-3 w-3" aria-hidden="true" />
             Nội bộ
           </span>
