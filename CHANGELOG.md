@@ -5,7 +5,9 @@
 
 ---
 
-## [2026-12-29] — Điều hướng, tìm nhanh và đồng bộ Portal
+## [2026-12-29] — Điều hướng, tìm nhanh, đồng bộ Portal & Hoàn thiện 13/13 ảnh thành viên
+
+- Tách nền ảnh **Lê Phước Lộc** (`le-phuoc-loc.webp`, `580×603`, ~45 KB — Ban Hậu cần; ghép mask BiRefNet dọn sạch nền ghế xanh, khe khuỷu tay phải, ly trà đá, muỗng và viền đĩa lót, giữ sắc nét tóc, kính, áo đen, đũa và chén bắp) — hoàn thiện **6/6** Ban Hậu cần và đủ **13/13** thành viên toàn nhóm (100%).
 
 - Chuyển bốn góc nhìn Dashboard và ba tab dự án ngay trên trình duyệt. Giảm truy vấn lặp, thêm bộ nhớ đệm ngắn và tải trước dự án khi rê chuột hoặc dùng bàn phím.
 - Thêm thanh tiến trình cam, hiệu ứng chuyển trang và khung chờ riêng từng màn hình. Khung chờ và bảng Kanban dùng cùng chiều rộng tối đa 1480 px.
@@ -82,7 +84,7 @@
 ---
 
 ## Việc đang chờ cập nhật tiếp
-- [ ] Nhận ảnh chân dung tách nền 3 thành viên còn lại (`Hồ Chí Dũng`, `Tiêu Tân`, `Lê Phước Lộc`).
+- [x] Hoàn thiện đủ **13/13** ảnh chân dung tách nền thành viên (Leader + 3 Ban: Truyền thông 4/4, Âm nhạc 8/8, Hậu cần 6/6).
 - [ ] Thu thập phiếu thông tin thành viên (biệt danh, công việc/ngành học, giới thiệu 2 chế độ Nghệ sĩ/Bất ổn, câu cửa miệng, dấu mốc CLB) để cập nhật hồ sơ chi tiết và cấp tài khoản thật trên `/portal`.
 - [ ] Bổ sung Logo Rắn Band (từ Designer Phạm Yến Trinh), bảng màu chính thức & link Fanpage Facebook / TikTok Rắn Band.
 - [ ] Trước khi mở `/portal` cho cả nhóm, rà soát tài khoản và phân Ban theo danh sách đã chốt. Đổi mật khẩu mặc định nếu còn sử dụng.

@@ -16,7 +16,7 @@
 | **RB0003** | **Nguyễn Đông** *(chờ cập nhật tên đầy đủ nếu có)* | `RB0003` | **Vocal** | **Ban Âm nhạc** | Thành viên Ban Âm nhạc • Đã có ảnh tách nền (`nguyen-dong.webp`) |
 | **RB0004** | **Đậu Đình Hải** | `RB0004` | **Cajon** + Truyền thông & Hậu cần | **Ban Truyền thông** + **Ban Âm nhạc (Cajon)** + **Ban Hậu cần** | Kiêm nhiệm đa năng 3 mảng • Đã có ảnh tách nền (`dau-dinh-hai.webp`) |
 | **RB0005** | **Tuấn Kiệt** *(chờ cập nhật họ đầy đủ)* | `RB0005` | **Guitar** | **Ban Âm nhạc** + **Ban Hậu cần** | Kiêm nhiệm 2 Ban • Đã có ảnh tách nền (`tuan-kiet.webp`) |
-| **RB0006** | **Lê Phước Lộc** | `RB0006` | Thành viên Ban Hậu cần | **Ban Hậu cần** | Thành viên Ban Hậu cần |
+| **RB0006** | **Lê Phước Lộc** | `RB0006` | Thành viên Ban Hậu cần | **Ban Hậu cần** | Thành viên Ban Hậu cần • Đã có ảnh tách nền (`le-phuoc-loc.webp`) |
 | **RB0007** | **Đậu Thị Thanh Mai** | `RB0007` | **Trưởng Ban Truyền thông** | **Ban Truyền thông** | Đã chốt Trưởng Ban Truyền thông • Đã có ảnh tách nền (`dau-thi-thanh-mai.webp`) |
 | **RB0008** | **Phong Phúc** *(chờ cập nhật họ đầy đủ nếu có)* | `RB0008` | **Trưởng Ban Hậu cần • Vocal** | **Ban Hậu cần** + **Ban Âm nhạc** | Đã chốt Trưởng Ban Hậu cần • Kiêm Vocal • Đã có ảnh tách nền (`phong-phuc.webp`) |
 | **RB0009** | **Phan Lê Thế Sơn** | `RB0009` | **Trưởng Ban Âm nhạc • Guitar** | **Ban Âm nhạc** + **Ban Hậu cần** | Đã chốt Trưởng Ban Âm nhạc • Kiêm Hậu cần • Đã có ảnh tách nền (`phan-le-the-son.webp`) |

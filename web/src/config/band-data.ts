@@ -506,6 +506,8 @@ export const LEADERSHIP_UNITS: LeadershipUnit[] = [
         name: "Lê Phước Lộc",
         roleTitle: "Thành viên Ban Hậu cần",
         shortRole: "Thành viên Ban Hậu cần",
+        photoSerious: "/images/members/le-phuoc-loc.webp",
+        photoChaotic: "/images/members/le-phuoc-loc.webp",
         avatarEmojiSerious: "🧭",
         avatarEmojiChaotic: "🍜",
         bioSerious:

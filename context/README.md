@@ -62,7 +62,7 @@ RANBAND_MANAGER/
 | Mục ngữ cảnh | File | Trạng thái | Ghi chú |
 | :--- | :--- | :---: | :--- |
 | Bản sắc, lịch sử ver4, địa bàn, định hướng | `context/band-profile.md` | **Đã có đầy đủ nền tảng** | Chờ bổ sung link Fanpage & kênh TikTok mới sau khi lập |
-| Danh sách 13 thành viên & 3 Ban | `context/roster-and-teams.md` | **Đã chốt 13 thành viên, 3 Ban & 13 MSTV (`RB0001`–`RB0013`)** | Đã hoàn thiện **12/13 ảnh tách nền** (đủ 8/8 Ban Âm nhạc, chỉ còn thiếu 1 ảnh: `Lê Phước Lộc`) & chờ tiểu sử chi tiết |
+| Danh sách 13 thành viên & 3 Ban | `context/roster-and-teams.md` | **Đã chốt 13 thành viên, 3 Ban & 13 MSTV (`RB0001`–`RB0013`)** | Đã hoàn thiện đủ **13/13 ảnh tách nền** (100% Leader & 3 Ban) • chờ tiểu sử chi tiết |
 | Bộ nhận diện (Logo, màu, font, slogan) | `context/brand-assets.md` | **Chờ chốt bộ chính thức** | Web/Portal đang dùng bảng màu Poster Indie tạm (`theme-tokens.css`); đặt file logo chính thức vào `assets/brand/` khi có |
 | Lộ trình phát triển & Tầm nhìn Thiện nguyện | `context/roadmap-and-charity.md` | **Đã ghi chi tiết** | Sẽ tinh chỉnh thêm khi nhóm vào guồng |
 | Thiết bị, máy tính & Quy trình Edit AI | `context/tech-and-workflow.md` | **Đã ghi chi tiết** | Đã ghi rõ mô hình 2 máy (máy công ty + laptop ROG Strix G16) & pipeline Edit AI |

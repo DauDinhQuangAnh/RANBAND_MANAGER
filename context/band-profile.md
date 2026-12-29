@@ -62,6 +62,7 @@
 
 - [ ] Link & tên chính xác của Facebook Fanpage mới tạo.
 - [ ] Link kênh TikTok Rắn Band (sau khi lập kênh mới).
-- [ ] 1 ảnh tách nền còn lại (`Lê Phước Lộc` — hiện đã xong **12/13**, đủ 8/8 Ban Âm nhạc) cùng họ tên đầy đủ & tiểu sử chi tiết thành viên (`context/roster-and-teams.md`).
+- [x] Đã hoàn thiện đủ **13/13** ảnh chân dung tách nền thành viên (đủ cả Leader + 3 Ban: Truyền thông 4/4, Âm nhạc 8/8, Hậu cần 6/6).
+- [ ] Họ tên đầy đủ & tiểu sử chi tiết thành viên (`context/roster-and-teams.md`).
 - [ ] Logo, màu sắc chủ đạo, font chữ, slogan chính thức (`context/brand-assets.md` + `assets/brand/`).
 - [ ] Khu vực cụ thể nhóm hay tụ tập tại Đồng Nai (ví dụ: Biên Hòa, Long Khánh, Trảng Bom, Long Thành...) và lịch sinh hoạt/tập nhạc định kỳ.
