@@ -1,4 +1,4 @@
--- Read-only rollout checks for Rắn Band (migrations 001–005). No member details or credentials.
+-- Read-only rollout checks for Rắn Band (migrations 001–006). No member details or credentials.
 with required_tables(name) as (
   values ('teams'), ('profiles'), ('team_members'), ('projects'), ('project_tasks'),
          ('project_docs'), ('project_comments'), ('public_suggestions'),
@@ -56,4 +56,30 @@ select
        where schemaname = 'public'
          and tablename = 'portal_activity'
          and indexname = 'idx_portal_activity_recipients'
-     ) as activity_ready;
+     ) as activity_ready,
+  -- Check the public projection separately. Unlike the ten internal tables, visitors
+  -- can read two specific columns on published cards. No seed or roster size required.
+  exists (
+    select 1 from pg_class c
+    where c.oid = to_regclass('public.member_showcases') and c.relkind = 'r' and c.relrowsecurity
+      and exists (select from pg_trigger where tgrelid=c.oid and tgname='showcase_timestamp'
+                  and tgenabled in ('O','A'))
+      and exists (select from pg_policy where polrelid=c.oid and polname='showcase_owner'
+                  and polcmd='*' and 'authenticated'::regrole=any(polroles))
+      and exists (select from pg_policy where polrelid=c.oid and polname='showcase_visitors'
+                  and polcmd='r' and 'anon'::regrole=any(polroles))
+      and has_function_privilege('anon', to_regprocedure('private.published_showcase_slugs()'), 'EXECUTE')
+      and not has_any_column_privilege('anon', c.oid, 'INSERT,UPDATE')
+      and not has_table_privilege('anon', c.oid, 'DELETE,TRUNCATE')
+      and not has_any_column_privilege('authenticated', c.oid, 'INSERT')
+      and not has_table_privilege('authenticated', c.oid, 'DELETE,TRUNCATE')
+      and has_table_privilege('authenticated', c.oid, 'SELECT')
+      and (select count(*) from pg_attribute a
+           where a.attrelid=c.oid and a.attnum>0 and not a.attisdropped
+             and a.attname in ('owner_id','slug','content','updated_at')) = 4
+      and not exists (
+        select from pg_attribute a where a.attrelid=c.oid and a.attnum>0 and not a.attisdropped
+          and (has_column_privilege('anon', c.oid, a.attnum, 'SELECT') <> (a.attname in ('slug','content'))
+            or has_column_privilege('authenticated', c.oid, a.attnum, 'UPDATE') <> (a.attname='content'))
+      )
+  ) as showcase_ready;

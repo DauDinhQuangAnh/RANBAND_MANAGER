@@ -1,0 +1,33 @@
+.rb-undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: fixed;
+  z-index: 21;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  padding: 8px 10px 8px 16px;
+  box-shadow: 4px 4px 0px var(--accent);
+  border-radius: 14px;
+  width: min(440px, calc(100% - 24px));
+  font-size: 14px;
+  font-weight: 600;
+}
+.rb-undo button {
+  background: var(--highlight);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.rb-undo [role="alert"] {
+  color: #ffffff;
+}
+@media (max-width: 1023px) {
+  .rb-undo {
+    bottom: calc(76px + var(--bottom));
+  }
+}

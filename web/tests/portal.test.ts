@@ -1,3 +1,4 @@
+import { getDashboardModel, getQueueItems } from "../src/lib/portal/dashboard";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -292,4 +293,64 @@ test("activity unread helper compares timestamps strictly against read watermark
   assert.equal(isActivityUnread(at(-5), at(0)), false);
   assert.equal(isActivityUnread(at(5), null), false);
   assert.equal(isActivityUnread(at(5), undefined), false);
+});
+
+function dashboard(search: string, workflows = true) {
+  const data = assemblePortalDashboardData(
+    teams,
+    {
+      ...raw,
+      projects: [{ ...project, deadline: at(70) }],
+      tasks: [task, { ...task, id: "finished", is_done: true, status: "done" }],
+    },
+    "",
+    now,
+  );
+  return getDashboardModel(
+    {
+      now,
+      me: "a",
+      teams,
+      editableTeamIds: [],
+      projects: data.projects,
+      tasks: data.tasks,
+      docs: [],
+      activity: [],
+      personalActivity: [],
+      activityReadAt: null,
+      canTrackActivityRead: false,
+    },
+    new URLSearchParams(search),
+    workflows,
+  );
+}
+test("dashboard keeps filters in links and scopes tasks to matching projects", () => {
+  const model = dashboard("team=music&code=LS-01&q=LIVE&filter=late");
+  assert.equal(
+    model.route("mine", "done"),
+    "/portal?view=mine&q=LIVE&team=music&code=LS-01&filter=done",
+  );
+  const queue = getQueueItems(model);
+  assert.equal(queue.deadlineCount, 1);
+  assert.deepEqual(
+    queue.items.map((item) => item.task?.id),
+    ["t"],
+  );
+  for (const search of ["team=media", "code=OTHER", "q=none"])
+    assert.equal(getQueueItems(dashboard(search)).items.length, 0);
+  assert.equal(dashboard("view=constructor").view, "overview");
+  assert.equal(dashboard("view=activity", false).view, "overview");
+});
+test("personal and calendar views separate history and include deadlines only without a kind filter", () => {
+  const mine = dashboard("view=mine&filter=done");
+  assert.deepEqual(
+    getQueueItems(mine).items.map((i) => i.task?.id),
+    ["finished"],
+  );
+  assert.equal(getQueueItems({ ...mine, me: "other" }).items.length, 0);
+  const history = getQueueItems(dashboard("view=calendar&history=1"));
+  assert.equal(history.upcomingCalendarTotal, 2);
+  assert.equal(history.doneCalendarTotal, 1);
+  assert.equal(history.items[0].task?.id, "finished");
+  assert.equal(getQueueItems(dashboard("view=calendar&filter=task")).items.length, 1);
 });

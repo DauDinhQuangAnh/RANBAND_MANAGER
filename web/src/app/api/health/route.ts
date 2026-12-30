@@ -26,7 +26,7 @@ export async function GET() {
     check("/rest/v1/portal_activity?select=id&limit=0"),
   ]);
   return Response.json(
-    // Check base Auth/DB connectivity plus workflow tables; run supabase/verify_portal.sql for full 001–004 checks.
+    // Connectivity only. Run supabase/verify_portal.sql for the migration and grant checks.
     { auth, database, workflows },
     {
       status: auth && database ? 200 : 503,

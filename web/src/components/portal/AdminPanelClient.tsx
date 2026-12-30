@@ -2,13 +2,7 @@
 import { MoreActions } from "./Controls";
 import { useState } from "react";
 import { Plus, RefreshCw } from "lucide-react";
-import {
-  saveMember,
-  saveTeam,
-  toggleActive,
-  changePassword,
-  markReviewed,
-} from "@/app/actions/portal";
+import { saveMember, saveTeam, toggleActive, changePassword, markReviewed } from "@/app/actions/admin";
 import { formatDateTimeVN } from "@/lib/portal/format";
 import type { ProfileRow, TeamMemberRow, TeamRow, PublicSuggestionRow } from "@/types/database";
 import { Dialog, Form } from "./Controls";

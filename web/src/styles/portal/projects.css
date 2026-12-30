@@ -1,0 +1,131 @@
+.rb-markdown {
+  overflow: auto;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.rb-markdown :is(p, ol, ul, pre, table, blockquote) {
+  margin-bottom: 0.8em;
+}
+.rb-markdown :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  font-weight: 800;
+  margin: 0.75em 0 0.35em;
+}
+.rb-markdown h3 {
+  font-size: 1.15em;
+}
+.rb-markdown h4 {
+  font-size: 1.04em;
+}
+.rb-markdown :is(ul, ol) {
+  padding-left: 20px;
+}
+.rb-markdown ul {
+  list-style: disc;
+}
+.rb-markdown ol {
+  list-style: decimal;
+}
+.rb-markdown a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.rb-markdown :is(td, th) {
+  border: 1.5px solid rgba(24, 24, 27, 0.28);
+  padding: 6px 10px;
+  text-align: left;
+}
+.rb-markdown :is(th, pre, code) {
+  background: #fef9c3;
+  border-radius: 4px;
+}
+.rb-markdown pre {
+  padding: 10px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: var(--portal-bg);
+}
+.rb-markdown blockquote {
+  padding: 6px 12px;
+  border-left: 4px solid var(--accent);
+  background: var(--portal-bg);
+  border-radius: 0 8px 8px 0;
+}
+@media (max-width: 1023px) {
+  .rb-detail > .rb-row:first-child {
+    margin-block: -8px 6px;
+  }
+  .rb-detail .rb-summary {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .rb-summary > .rb-row:first-child {
+    margin-bottom: 3px;
+  }
+  .rb-summary > .rb-row:last-child {
+    font-size: 13px;
+    color: var(--muted);
+    gap: 6px;
+  }
+  .rb-summary > details {
+    margin: 0;
+  }
+  .rb-summary h1 {
+    font-size: 23px;
+    margin-bottom: 6px;
+  }
+  .rb-summary summary {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+  }
+  .rb-summary summary:after {
+    content: " ＋";
+  }
+  .rb-summary [open] summary:after {
+    content: " −";
+  }
+  .rb-project-task {
+    align-items: flex-start;
+  }
+  .rb-project-task > .rb-actions {
+    gap: 0;
+    align-items: center;
+  }
+  .rb-task-panel article:has(.rb-markdown) > .rb-row {
+    flex-wrap: nowrap;
+  }
+  .rb-task-panel > .rb-row {
+    min-height: 36px;
+  }
+  .rb-discussion > form > button.rb-primary {
+    width: 100%;
+  }
+  .rb-discussion > article > .rb-actions {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 390px) {
+  .rb-project-task .rb-actions > form > button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 1023px) {
+  .rb-detail .rb-summary > .rb-row:first-child {
+    flex-wrap: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .rb-shell .rb-detail .rb-row > small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 1023px) {
+  .rb-project-details summary {
+    line-height: 44px;
+  }
+}

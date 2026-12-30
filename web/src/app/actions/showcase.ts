@@ -3,8 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { getPortalViewer } from "@/lib/portal/auth";
 import { createClient } from "@/lib/supabase/server";
-import { parseShowcase } from "@/lib/member-showcase";
-import type { ActionState } from "./portal";
+import { encodeShowcase, parseShowcase } from "@/lib/member-showcase";
+import type { ActionState } from "./shared";
 
 export async function publishShowcase(input: unknown, stamp: string): Promise<ActionState> {
   const viewer = await getPortalViewer();
@@ -14,7 +14,7 @@ export async function publishShowcase(input: unknown, stamp: string): Promise<Ac
     return { ok: false, message: "Hãy tải lại hồ sơ trước khi đăng." };
   let content;
   try {
-    content = input === null ? null : parseShowcase(input);
+    content = input === null ? null : encodeShowcase(parseShowcase(input));
   } catch (error) {
     return { ok: false, message: error instanceof Error ? error.message : "Hồ sơ không hợp lệ." };
   }

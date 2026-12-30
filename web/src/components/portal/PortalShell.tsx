@@ -18,7 +18,7 @@ import {
   Music2,
   Search,
 } from "lucide-react";
-import { signOutAction } from "@/app/actions/portal";
+import { signOutAction } from "@/app/actions/auth";
 import type { ProfileRow, TeamRow } from "@/types/database";
 import { Dialog, TaskFeedback } from "./Controls";
 

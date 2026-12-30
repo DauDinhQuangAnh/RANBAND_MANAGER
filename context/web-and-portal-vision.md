@@ -20,7 +20,7 @@
 ### Khu vực 1: Trang Công khai cho Khán giả (`/`) — Gắn Bio TikTok & Fanpage
 Mục tiêu: Gây ấn tượng chuyên nghiệp, vui vẻ, giúp người xem từ TikTok/Facebook nhớ mặt 13 thành viên và khám phá các nội dung của Rắn Band.
 
-- **Hero + "Công tắc 2 nhân cách" (Concept đề xuất):** Nút gạt chuyển đổi vui giữa **Chế độ Nghệ sĩ** (nghiêm túc chơi nhạc) ↔ **Chế độ Bất ổn** (ảnh dìm/hậu trường + câu bóc phốt hài hước).
+- **Hero + "Công tắc 2 nhân cách" (ý tưởng cũ đã bỏ, trang hiện tại dùng một chế độ):** Nút gạt chuyển đổi vui giữa **Chế độ Nghệ sĩ** (nghiêm túc chơi nhạc) ↔ **Chế độ Bất ổn** (ảnh dìm/hậu trường + câu bóc phốt hài hước).
 - **Thẻ bài 13 thành viên ver4:** Hiển thị biệt danh, nhạc cụ/vocal, thuộc Ban nào, câu nói cửa miệng *(cập nhật từ `context/roster-and-teams.md` khi có dữ liệu)*.
 - **Góc Live Session & Kho Review Đồng Nai:** Danh sách video nổi bật + danh bạ địa điểm đã review tại Đồng Nai kèm điểm chấm kiểu Rắn Band.
 - **Hộp thư tương tác:** Nút gửi yêu cầu bài hát Live Session hoặc chỉ chỗ ăn chơi ở Đồng Nai (có thể dẫn qua Google Form hoặc lưu trực tiếp vào Supabase).

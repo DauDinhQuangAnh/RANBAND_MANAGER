@@ -13,11 +13,11 @@ try {
   if ($LASTEXITCODE -ne 0) {throw 'Cannot copy migrations'}
   docker cp "$root/tests" "${id}:/tmp/tests"
   if ($LASTEXITCODE -ne 0) {throw 'Cannot copy tests'}
-  docker exec $id psql -U postgres -d postgres -X -q -v ON_ERROR_STOP=1 -f /tmp/tests/portal.sql
+  docker exec $id psql -U postgres -d postgres -X -q -v ON_ERROR_STOP=1 -f /tmp/tests/portal.sql -f /tmp/tests/showcase.sql
   if ($LASTEXITCODE -ne 0) {throw 'SQL tests failed'}
   $checks = docker exec $id psql -U postgres -d postgres -X -At -v ON_ERROR_STOP=1 -f /tmp/supabase/verify_portal.sql
-  if ($LASTEXITCODE -ne 0 -or $checks -ne 't|t|t|t|t|t|t|t|t') {throw "Portal checks failed: $checks"}
-  Write-Output 'All nine deployment checks passed'
+  if ($LASTEXITCODE -ne 0 -or $checks -ne 't|t|t|t|t|t|t|t|t|t') {throw "Portal checks failed: $checks"}
+  Write-Output 'All ten deployment checks passed'
 } finally {
   # Only the disposable container started by this run. Never prune shared Docker resources.
   docker rm --force --volumes $id | Out-Null

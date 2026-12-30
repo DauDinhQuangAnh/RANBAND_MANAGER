@@ -1,6 +1,6 @@
 import { getPortalViewer } from "@/lib/portal/auth";
 import { createClient } from "@/lib/supabase/server";
-import { memberCards, parseShowcase } from "@/lib/member-showcase";
+import { memberCards, decodeShowcase } from "@/lib/member-showcase";
 import { ShowcaseEditor } from "@/components/portal/ShowcaseEditor";
 
 export default async function ProfileSettings() {
@@ -25,7 +25,7 @@ export default async function ProfileSettings() {
     );
   let published = null;
   try {
-    if (data.content) published = parseShowcase(data.content);
+    if (data.content) published = decodeShowcase(data.content);
   } catch {
     return <p role="alert">Hồ sơ không hợp lệ. Hãy liên hệ Lead để kiểm tra trước khi cập nhật.</p>;
   }

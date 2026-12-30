@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { Plus } from "lucide-react";
-import { saveTask } from "@/app/actions/portal";
+import { saveTask } from "@/app/actions/tasks";
 import { TASK_STATUS_META } from "@/lib/portal/format";
 import type { Person } from "@/lib/portal/work";
 import type { TaskStatus } from "@/types/database";

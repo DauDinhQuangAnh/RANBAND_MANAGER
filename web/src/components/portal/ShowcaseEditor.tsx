@@ -155,12 +155,8 @@ export function ShowcaseEditor({
                 className={key === "nickname" || key === "currentJob" ? "" : "sm:col-span-2"}
               >
                 {label}
-                {key === "bioSerious" ? " *" : ""}
-                {key === "bioSerious" ? (
-                  <textarea {...props} required rows={5} />
-                ) : (
-                  <input {...props} />
-                )}
+                {key === "bio" ? " *" : ""}
+                {key === "bio" ? <textarea {...props} required rows={5} /> : <input {...props} />}
               </label>
             );
           })}

@@ -2,6 +2,8 @@
 
 Repository trung tâm lưu trữ toàn bộ **ngữ cảnh, kế hoạch truyền thông, kịch bản, lịch hoạt động và công cụ AI hậu kỳ/animation** cho **Rắn Band (ver4)** — nhóm nhạc 13 thành viên tại Đồng Nai.
 
+Xem [hướng dẫn website và Portal](web/README.md) để chạy cục bộ, cài Supabase 001–006, kiểm thử và triển khai Vercel.
+
 ## Mục tiêu của Repository
 
 1. **Bộ nhớ tập trung cho AI Agent:** Lưu đầy đủ bản sắc, nhân sự, thiết bị, định hướng để AI hiểu sâu Rắn Band mà không cần giải thích lại từ đầu.

@@ -1,4 +1,4 @@
-import { LEADERSHIP_UNITS, type PublicMemberProfile } from "../config/band-data";
+import { LEADERSHIP_UNITS, type PublicMemberProfile } from "../config/members";
 
 // Secondary cards share personal details while each Ban keeps its own role and artwork.
 const aliases = new Map([
@@ -21,7 +21,7 @@ export const textFields = {
   nickname: ["Biệt danh", 40],
   currentJob: ["Nghề nghiệp", 100],
   educationLabel: ["Học vấn", 160],
-  bioSerious: ["Giới thiệu", 1200],
+  bio: ["Giới thiệu", 1200],
   signatureLine: ["Câu nói yêu thích", 180],
 } as const;
 
@@ -54,7 +54,7 @@ function fields<T extends Record<string, readonly [string, number]>>(
     const [label, max] = limits[key];
     if (typeof value !== "string" || value.trim().length > max)
       throw new Error(label + " tối đa " + max + " ký tự.");
-    if ((required || key === "bioSerious") && !value.trim())
+    if ((required || key === "bio") && !value.trim())
       throw new Error("Vui lòng nhập " + label.toLowerCase() + ".");
     values[key] = value.trim();
   }
@@ -93,4 +93,14 @@ export function personalize(member: PublicMemberProfile, data?: Showcase): Publi
       accentClass: member.experiences?.[i]?.accentClass ?? "bg-yellow-200 text-zinc-900",
     })),
   };
+}
+
+// Migration 006 and existing API clients use bioSerious. Keep the legacy key at the boundary.
+export function encodeShowcase({ bio, ...rest }: Showcase) {
+  return { ...rest, bioSerious: bio };
+}
+export function decodeShowcase(raw: unknown): Showcase {
+  if (!raw || typeof raw !== "object" || !("bioSerious" in raw))
+    throw new Error("Thiếu giới thiệu.");
+  return parseShowcase({ ...raw, bio: raw.bioSerious });
 }

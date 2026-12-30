@@ -40,3 +40,8 @@
 - **Thiết kế sát đồ nghề thực tế:** Mọi shot list và ý tưởng quay phải thực thi được với **DJI Pocket 4**, **DJI Mic Mini 3** và lực lượng **13 thành viên**.
 - **Luôn cập nhật lại ngữ cảnh:** Khi Lead cung cấp thêm thông tin mới (thành viên, logo, link kênh, quyết định mới...), chủ động cập nhật file tương ứng trong `context/` để bộ nhớ repo luôn mới nhất.
 - **Không commit file media nặng hoặc thông tin nhạy cảm lên Git:** Footage raw (`.mp4`, `.mov`, `.mxf`), file render nặng và cache DaVinci phải nằm ngoài Git (đã cấu hình trong `.gitignore`). Vì repository đang ở chế độ **Public**, tuyệt đối không hardcode hay commit mật khẩu tài khoản Page/Portal, API key hay token vào mã nguồn.
+
+## 4. Khi sửa website và Portal
+
+- Đọc `web/README.md`. Hồ sơ gốc do Lead quản lý nằm ở `web/src/config/members.ts`. Nội dung thành viên tự đăng dùng migration 006.
+- Từ `web/` chạy `npm test`, `npm run typecheck`, `npm run lint` và `npm run build`. Khi sửa SQL, dùng `./tests/postgres.ps1` với Docker trên cơ sở dữ liệu tạm để kiểm tra 001–006. Chỉ `supabase/verify_portal.sql` là truy vấn kiểm tra chỉ đọc trong quy trình này.

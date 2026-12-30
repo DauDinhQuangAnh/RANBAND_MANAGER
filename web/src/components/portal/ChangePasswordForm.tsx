@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Eye, EyeOff, KeyRound, LogOut, ShieldCheck } from "lucide-react";
-import { changeOwnPasswordAction, signOutAction } from "@/app/actions/portal";
+import { changeOwnPasswordAction, signOutAction } from "@/app/actions/auth";
 
 interface ChangePasswordFormProps {
   memberCode: string;

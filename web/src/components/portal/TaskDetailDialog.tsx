@@ -2,7 +2,8 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { Trash2, X } from "lucide-react";
-import { removeItem, saveTask } from "@/app/actions/portal";
+import { removeItem } from "@/app/actions/projects";
+import { saveTask } from "@/app/actions/tasks";
 import {
   formatDateTimeVN,
   TASK_KIND,

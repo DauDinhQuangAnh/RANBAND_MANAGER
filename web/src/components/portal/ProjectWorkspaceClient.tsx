@@ -6,14 +6,15 @@ import Link from "next/link";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, Plus, Columns3, Files, MessagesSquare } from "lucide-react";
-import { saveDoc, addComment } from "@/app/actions/portal";
+import { saveDoc, addComment } from "@/app/actions/projects";
 import { DOC_TYPE_LABEL, formatDateTimeVN, PROJECT_STATUS_META } from "@/lib/portal/format";
 import type { ProjectDetailView } from "@/lib/portal/queries";
 import type { ProjectDocRow, Revision } from "@/types/database";
 import { MoreActions, Dialog, Form, Remove } from "./Controls";
 import { useWorkflows } from "./PortalShell";
 import { CreateProjectForm } from "./CreateProjectForm";
-import { TaskKanbanBoard, type BoardFilterState } from "./TaskKanbanBoard";
+import type { BoardFilterState } from "./BoardToolbar";
+import { TaskKanbanBoard } from "./TaskKanbanBoard";
 
 function DocEditor({ projectId, doc }: { projectId: string; doc?: ProjectDocRow }) {
   return (

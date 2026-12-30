@@ -58,7 +58,7 @@ Dùng Node.js 22.14+ và chạy lệnh trong `web/`. Tắt đăng ký công khai
 
 ### Migration và lịch sử triển khai (001 → 006)
 
-> **Chạy đủ 001–005 cho đầy đủ tính năng quy mô 6+ tháng & badge thông báo chưa đọc.** Mã ứng dụng tương thích ngược với DB ở mức 001–004 (tạm ẩn badge chưa đọc cho tới khi chạy 005).
+> Cài đủ 001–006 theo thứ tự để có Kanban, thông báo chưa đọc và hồ sơ công khai.
 
 1. **Migration 001:** `supabase/migrations/20261228045821_init_schema_and_rls.sql` — Lược đồ lõi 3NF, index & RLS phân quyền theo Ban.
 2. **Migration 002:** `supabase/migrations/20261228163343_portal_workflows.sql` — Mã đợt `work_code`, phân loại lịch `kind`, lịch sử tài liệu `doc_revisions`, nhật ký thông báo `portal_activity`, trả lời bình luận và RPC phân Ban.
@@ -79,39 +79,38 @@ npx.cmd --yes supabase@3.8.0 db push --remote=$env:SUPABASE_PROJECT_REF --skip-v
 npx.cmd --yes supabase@3.8.0 db query --remote=$env:SUPABASE_PROJECT_REF --read-only --file supabase/verify_portal.sql
 ```
 
-### Database đã có 001, 002 hoặc 003
+### Nâng cấp database hiện có
 
-1. Kiểm tra sao lưu và xác nhận đúng project đích. Chạy `db push --dry-run` để xem các migration chưa chạy (nếu đã có 001–003 thì chỉ còn `004`), sau đó chạy lại bỏ `--dry-run`. Không chạy lại `001` hay nạp `seed.sql` lên production.
+1. Kiểm tra bản sao lưu và project đích. Đối chiếu kết quả `db push --dry-run` với lịch sử thực tế. Chỉ áp dụng các migration còn thiếu đến 006 sau khi xử lý mọi chênh lệch. Không nạp `seed.sql` lên production.
 2. Migration `003` sẽ tự động backfill `member_code` cho dữ liệu sẵn có (Lead nhận `RB0001`, các thành viên khác nhận nối tiếp `RB0002`, `RB0003`...) và đặt `must_change_password = false` cho các tài khoản cũ để không gián đoạn phiên làm việc hiện tại.
 3. Chọn lúc ít người thao tác vì 004 khóa bảng `project_tasks` trong giao dịch. Việc đã xong vào `done`, các việc còn lại vào `todo`. Mỗi cột được đánh số cách nhau 1024 theo thứ tự cũ, hạn rồi ID. Chạy lại 004 giữ nguyên tiến độ và thứ tự đã chỉnh.
-4. Sau khi nâng cấp, kiểm tra `verify_portal.sql` (đủ 8 chỉ số `true`), sau đó đăng nhập `/portal/login` bằng `RB0001` (hoặc `quanganh`) để xác nhận trang Quản trị hiển thị đủ MSTV và chức năng cấp/đặt lại mật khẩu hoạt động bình thường.
+4. Kiểm tra liên kết hồ sơ như bước 4 bên dưới và chạy `verify_portal.sql`. Đăng nhập bằng Lead để kiểm tra MSTV và quyền quản trị.
 
 ### Database mới
 
-1. Chạy lần lượt 4 migration trong `supabase/migrations/`:
-   - `20261228045821_init_schema_and_rls.sql`
-   - `20261228163343_portal_workflows.sql`
-   - `20261229100000_member_codes_and_passwords.sql`
-   - `20261229150000_task_kanban_columns.sql`
+1. Chạy lần lượt 6 migration trong `supabase/migrations/` theo danh sách trên.
 
    *(Chỉ chạy `supabase/seed.sql` ở môi trường thử nghiệm nếu cần dữ liệu ví dụ).*
 2. Tạo `.env.local` từ `.env.example`. Đặt `LEAD_INIT_PASSWORD` (tối thiểu 8 ký tự) trong môi trường tiến trình hoặc file cục bộ bị Git bỏ qua, chạy `npm run seed:members` để khởi tạo duy nhất tài khoản Lead (`RB0001` / `quanganh`), rồi gỡ `LEAD_INIT_PASSWORD`.
 3. Đăng nhập `/portal/login` bằng `RB0001`. Trong mục **Quản trị (`/portal/admin`)**, tạo 3 Ban (`truyen-thong`, `am-nhac`, `hau-can`) nếu chưa có, rồi cấp tài khoản MSTV (`RB0002`–`RB0013`) kèm mật khẩu tạm ngẫu nhiên riêng cho từng thành viên (hệ thống sẽ tự yêu cầu họ đổi mật khẩu mới ở lần đăng nhập đầu tiên).
+4. Sau khi cấp tài khoản, đối chiếu **cả MSTV và họ tên** với danh sách trong 006. Chạy riêng câu `insert into public.member_showcases(owner_id,slug)` đến `on conflict do nothing;` của 006 để liên kết các tài khoản mới. Kiểm tra từng trường hợp chưa khớp trước khi sửa. Liên kết đã tạo dùng UUID của chủ hồ sơ.
 
 ### Kiểm thử
 
-- Chạy [verify_portal.sql](supabase/verify_portal.sql) sau khi nâng cấp. Truy vấn chỉ đọc, trả về **9 giá trị đúng/sai**: `protected_tables`, `workflow_columns` (8 cột của 002–005), `workflow_triggers` (7 trigger), `member_rpc_ready` (chữ ký 9 tham số), `member_codes_ready` (`private.next_member_code()` + toàn bộ MSTV hợp lệ), `teams_ready` (3 Ban), `active_lead` (Lead `RB0001` đang hoạt động), `kanban_rpc_ready` (RPC di chuyển thẻ) và `activity_ready` (chỉ mục `GIN` `idx_portal_activity_recipients` + RPC `public.mark_activity_read()`).
-- Sau khi deploy, mở `/api/health`: `auth` và `database` kiểm tra kết nối cơ bản; `workflows` kiểm tra API từ chối đọc ẩn danh bảng `portal_activity`. Kết quả này là tín hiệu kiểm tra nhanh; dùng thêm `verify_portal.sql` để xác nhận đủ migration 001–005.
+- Chạy [verify_portal.sql](supabase/verify_portal.sql) sau khi tạo Lead và 3 Ban. Cả **10 giá trị** cần là `true`. Kiểm tra `showcase_ready` bao gồm RLS, quyền đọc và cập nhật, trigger và hàm hỗ trợ của 006. Kiểm tra này độc lập với số hồ sơ đã liên kết.
+- Sau khi deploy, mở `/api/health`: `auth` và `database` kiểm tra kết nối cơ bản; `workflows` kiểm tra API từ chối đọc ẩn danh bảng `portal_activity`. Kết quả này là tín hiệu kiểm tra nhanh; dùng thêm `verify_portal.sql` để xác nhận đủ migration 001–006.
 - `npm test` chạy các bộ kiểm thử Portal, seed, health, điều hướng, tìm kiếm và đồng bộ. `npm run lint`, `npm run typecheck` và `npm run build` kiểm tra mã và bản production.
-- Dùng PowerShell với Docker, chạy `./tests/postgres.ps1` để tạo PostgreSQL 16 tạm biệt lập, kiểm thử lần lượt `001 → seed → 002 → 003 → 004 → 005`, RLS chặn ghi khi chưa đổi mật khẩu lần đầu, nhắc tên `@RB000x`, thông báo sửa tài liệu theo Ban, `mark_activity_read()`, các ca chuyển cột/cân lại thứ tự Kanban và xác nhận đủ 9 chỉ số `verify_portal.sql`. **Không chạy trực tiếp `tests/portal.sql` trên database dùng chung.**
+- Từ `web/`, chạy `./tests/postgres.ps1` bằng PowerShell với Docker. Script tạo PostgreSQL 16 tạm, chạy `tests/portal.sql` (001 → seed → 002–005) rồi `tests/showcase.sql` (006) trên cùng database, kiểm tra cả 10 giá trị và xóa container. Hai bộ SQL thay đổi dữ liệu thử. **Chỉ chạy trên database biệt lập dùng một lần.**
 - Thông báo trong Portal tách riêng truy vấn 100 thông báo gần nhất dành cho từng cá nhân (không bị log Ban khác đẩy trôi) và 100 thay đổi gần nhất toàn nhóm, kèm badge đếm số mục chưa đọc (chưa có email hay thông báo đẩy).
 
-Kiểm tra riêng 006 bằng `tests/showcase.sql` ngay sau `tests/portal.sql` trong cùng database thử nghiệm biệt lập. Script này sửa tài khoản thử, tuyệt đối không chạy trên production. Trên production chỉ kiểm tra số liên kết và số hồ sơ đã đăng với `select count(*) as linked, count(content) as published from public.member_showcases;` bằng tài khoản quản trị. Các thẻ gốc vẫn hiển thị khi chưa có bản cá nhân.
+Để đối chiếu số liên kết và số bản đã đăng, quản trị viên có thể chạy `select count(*) as linked, count(content) as published from public.member_showcases;`. Thẻ gốc vẫn hiển thị khi chưa có bản cá nhân.
 
 ## 3. Khi có Logo, Màu sắc & Hồ sơ chi tiết 13 Thành viên
 
-Chỉ cần cập nhật tập trung 2 file:
-- `src/config/band-data.ts` — Logo, hồ sơ/tiểu sử/ảnh tách nền 13 thành viên, link Fanpage/TikTok, Live Session, địa điểm Review Đồng Nai.
+Thành viên vào `/portal/settings/profile` để xem trước, công khai hoặc gỡ bản cá nhân. Lead quản lý thông tin chính thức trong mã nguồn.
+
+- `src/config/members.ts` — Tên, vai trò, ảnh tách nền, tiểu sử gốc và thành viên từng Ban.
+- `src/config/band-data.ts` — Logo, link Fanpage/TikTok, Live Session và địa điểm Review Đồng Nai.
 - `src/styles/theme-tokens.css` — Bảng màu thương hiệu (`--brand-*`) để tự động đồng bộ cả Trang Công khai (`/`) lẫn Cổng Nội bộ (`/portal`).
 
 ## 4. Deploy miễn phí lên Vercel
@@ -119,3 +118,10 @@ Chỉ cần cập nhật tập trung 2 file:
 - Import repository `DauDinhQuangAnh/RANBAND_MANAGER` trên Vercel.
 - Chọn **Root Directory:** `web`.
 - Thêm 4 biến môi trường từ `.env.example` vào *Project Settings → Environment Variables* của Vercel (tuyệt đối không đẩy `.env.local` lên GitHub Public).
+
+## Bản đồ mã nguồn
+
+- `src/components/public/` chia trang chủ thành Hero, đội ngũ và hoạt động. Các hình minh họa sân khấu nằm trong `stage/`.
+- `src/components/portal/dashboard/` hiển thị dữ liệu từ `src/lib/portal/dashboard.ts`. Kanban dùng chung `BoardToolbar` và `TaskColumn` trên desktop và điện thoại. CSS được nạp theo thứ tự trong `src/styles/portal.css`.
+- `src/app/actions/` chia theo xác thực, quản trị, dự án, công việc, hoạt động và hồ sơ. `shared.ts` chứa hàm dùng chung phía máy chủ.
+- `src/lib/member-showcase.ts` chuyển đổi giữa `bio` trong giao diện và `bioSerious` trong JSON của API và migration 006. Giữ tương thích với hồ sơ đã đăng.

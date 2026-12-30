@@ -5,6 +5,12 @@
 
 ---
 
+## [2026-12-30] — Dọn mã nguồn website và Portal
+
+- Tách trang chủ, minh họa từng Ban, Dashboard, Kanban, CSS và Server Actions theo chức năng. Bỏ cấu hình chế độ cũ và Supabase client không dùng.
+- Chuyển hồ sơ gốc sang `members.ts`. Giữ nguyên định dạng hồ sơ đã đăng và quyền quản lý của Lead.
+- Đồng bộ hướng dẫn 001–006, thêm kiểm thử SQL hồ sơ vào quy trình Docker và bổ sung `showcase_ready` vào truy vấn kiểm tra chỉ đọc.
+
 ## [2026-12-30] — Thành viên tự cập nhật hồ sơ công khai
 
 - Liên kết 13 tài khoản với 19 thẻ thành viên qua migration 006. Mỗi người quản lý một phần giới thiệu dùng chung giữa các Ban, giữ nguyên tên, vai trò và ảnh do Lead quản lý.

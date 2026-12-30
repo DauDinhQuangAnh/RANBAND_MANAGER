@@ -15,9 +15,9 @@ import {
   Users,
   X,
 } from "lucide-react";
-import type { LeadershipUnit, PublicMemberProfile } from "@/config/band-data";
+import type { LeadershipUnit, PublicMemberProfile } from "@/config/members";
 import { MemberStageBackdrop } from "./MemberStageBackdrop";
-import { personalize, profileKey, type Showcase } from "@/lib/member-showcase";
+import { decodeShowcase, personalize, profileKey, type Showcase } from "@/lib/member-showcase";
 
 interface TeamLeaderModalProps {
   unit: LeadershipUnit | null;
@@ -50,7 +50,7 @@ export function TeamLeaderModal({ unit, onClose, preview }: TeamLeaderModalProps
       .then(async (response) => {
         if (!response.ok) return;
         const data = await response.json();
-        if (!controller.signal.aborted) setPublished(data);
+        if (!controller.signal.aborted) setPublished(Object.fromEntries(Object.entries(data).map(([key, value]) => [key, decodeShowcase(value)])));
       })
       .catch(() => {
         // Keep the original cards available when offline.
@@ -83,7 +83,7 @@ export function TeamLeaderModal({ unit, onClose, preview }: TeamLeaderModalProps
   }, [unit]);
 
   const hasMultipleMembers = !preview && (unit?.members.length ?? 0) > 1;
-  const activePhoto = selectedMember?.photoSerious ?? null;
+  const activePhoto = selectedMember?.photo ?? null;
 
   return (
     <dialog
@@ -166,7 +166,7 @@ export function TeamLeaderModal({ unit, onClose, preview }: TeamLeaderModalProps
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {unit.members.map((original) => {
                     const member = personalize(original, published[profileKey(original.id)]);
-                    const memberPhoto = member.photoSerious ?? null;
+                    const memberPhoto = member.photo ?? null;
                     return (
                       <button
                         key={member.id}
@@ -197,7 +197,7 @@ export function TeamLeaderModal({ unit, onClose, preview }: TeamLeaderModalProps
                               />
                             ) : (
                               <span className="relative z-10 self-center" aria-hidden="true">
-                                {member.avatarEmojiSerious}
+                                {member.avatarEmoji}
                               </span>
                             )}
                           </div>
@@ -263,7 +263,7 @@ export function TeamLeaderModal({ unit, onClose, preview }: TeamLeaderModalProps
                       />
                     ) : (
                       <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-zinc-900 bg-[#fffdf7] text-5xl shadow-[5px_5px_0px_#18181b]">
-                        <span aria-hidden="true">{selectedMember.avatarEmojiSerious}</span>
+                        <span aria-hidden="true">{selectedMember.avatarEmoji}</span>
                       </div>
                     )}
                   </div>
@@ -326,7 +326,7 @@ export function TeamLeaderModal({ unit, onClose, preview }: TeamLeaderModalProps
                 <p className="text-xs font-extrabold uppercase tracking-wider text-zinc-500">
                   Giới thiệu
                 </p>
-                <p className="whitespace-pre-line text-sm leading-relaxed text-zinc-800">{selectedMember.bioSerious}</p>
+                <p className="whitespace-pre-line text-sm leading-relaxed text-zinc-800">{selectedMember.bio}</p>
 
                 {selectedMember.signatureLine ? (
                   <blockquote className="rounded-xl border-l-4 border-zinc-900 bg-[#fffdf7] px-4 py-2.5 text-sm font-semibold italic text-zinc-800">

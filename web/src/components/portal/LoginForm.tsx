@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Eye, EyeOff, Lock, LogIn, Music2 } from "lucide-react";
-import { signInAction } from "@/app/actions/portal";
+import { signInAction } from "@/app/actions/auth";
 
 export function LoginForm() {
   const searchParams = useSearchParams();
