@@ -30,9 +30,9 @@ export const BAND_META = {
   heroVideo: {
     title: "Intro chính thức Rắn Band Ver.04",
     subtitle: "13 thành viên • 3 Ban • Đồng Nai",
-    durationLabel: "01:38",
-    src: "https://blmpjgifnbecspphoccq.supabase.co/storage/v1/object/public/public-media/ranband-v4-16x9.mp4",
-    poster: "/images/ranband-v4-poster.webp",
+    durationLabel: "01:40",
+    src: "https://blmpjgifnbecspphoccq.supabase.co/storage/v1/object/public/public-media/ranband-v4-16x9-v2.mp4",
+    poster: "/images/ranband-v4-poster-v2.webp",
     width: 1920,
     height: 1080,
   },

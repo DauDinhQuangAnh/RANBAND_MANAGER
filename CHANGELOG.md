@@ -5,6 +5,11 @@
 
 ---
 
+## [2026-12-30] — Cập nhật Video Intro Ver.04 bản mới (có Logo chính thức) & dọn file video cũ
+
+- Nén tối ưu bản **Intro Ver.04 (16:9 Full HD)** mới (`1920×1080`, `01:40`, `yuv420p + faststart`, giảm 73% từ `99.1 MB` xuống `26.4 MB`) và cập nhật lên Supabase Storage `public-media/ranband-v4-16x9-v2.mp4` kèm ảnh poster mới có logo Rắn Band ([ranband-v4-poster-v2.webp](web/public/images/ranband-v4-poster-v2.webp), `37 KB`).
+- Cập nhật [band-data.ts](web/src/config/band-data.ts), xóa ảnh poster cũ (`ranband-v4-poster.webp`), xóa video cũ trên Supabase Storage (`ranband-v4-16x9.mp4`) và dọn file tạm cục bộ để không chiếm dung lượng thừa.
+
 ## [2026-12-30] — Gắn Logo chính thức Rắn Band lên Website, Cổng nội bộ & PWA
 
 - Tách nền phẳng màu sạch viền từ bản độ phân giải cao (`2048×2048`, đã xử lý bỏ watermark góc) và lưu trọn bộ **Logo chính thức Rắn Band** (ngọn lửa cam cháy `#DF441C` ôm cần đàn guitar + hình rắn + chữ *Rắn Band*) vào `assets/brand/` (`logo-main.png`, `logo-mark.png`, `logo-white.png`, `avatar.png`) cùng bản tối ưu WebP tại `web/public/images/brand/` (`ranband-icon.webp`, `ranband-mark.webp`, `ranband-logo.webp`).
