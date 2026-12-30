@@ -109,10 +109,10 @@ export const BAND_META = {
     height: 1080,
   },
   heroSerious: {
-    badge: "ĐỒNG NAI • ÂM NHẠC & TRẢI NGHIỆM",
-    headlineLines: ["Âm nhạc, truyền thông", "và lan tỏa."] as [string, string],
+    badge: "ĐỒNG NAI • MUSIC & CREATIVE",
+    headlineLines: ["Kết nối bằng âm nhạc.", "Lan tỏa bằng sáng tạo."] as [string, string],
     subtext:
-      "Hát mộc qua các số Live Session, khám phá góc vui Đồng Nai và lan tỏa năng lượng tích cực.",
+      "Rắn Band là tập thể những người trẻ tại Đồng Nai, cùng nhau làm nhạc, sáng tạo nội dung và mang những giá trị tích cực đến cộng đồng.",
   },
   channels: {
     facebook: {

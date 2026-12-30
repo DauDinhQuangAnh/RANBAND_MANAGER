@@ -8,7 +8,8 @@
 ## 1. Quy chuẩn Thiết kế & Bảo mật hiện hành
 
 - **Giao diện thống nhất Poster Indie / Zine cho cả `/` và `/portal`:**
-  - **Trang Công khai (`/`):** Nền giấy kem chấm bi (`#fffdf7`), cam cháy (`#ff5722`), vàng sticker (`#facc15`), mực đen (`#18181b`), viền `2px` & bóng cứng Neo-Brutalist. Gồm **Công tắc 2 nhân cách (`Chế độ Nghệ sĩ` ↔ `Chế độ Bất ổn`)**, đội hình 4 thẻ Kim Cương (Leader + 3 Trưởng Ban, sân khấu hoạt ảnh riêng từng Ban), popup Ban & hồ sơ chi tiết cho cả 13 thành viên, tab Live Session / Review Đồng Nai, hộp thư đề xuất và khu vực Thiện nguyện.
+  - **Thông điệp đầu trang** — Nhãn “ĐỒNG NAI • MUSIC & CREATIVE” đi cùng hai dòng tiêu đề “Kết nối bằng âm nhạc.” và “Lan tỏa bằng sáng tạo.”
+  - **Trang Công khai (`/`):** Nền giấy kem chấm bi (`#fffdf7`), cam cháy (`#ff5722`), vàng sticker (`#facc15`), mực đen (`#18181b`), viền `2px` & bóng cứng Neo-Brutalist. Gồm ảnh bìa Intro Ver.04 ở đầu trang (chỉ tải và phát video khi mở popup, dừng khi đóng), đội hình 4 thẻ Kim Cương (Leader + 3 Trưởng Ban, sân khấu hoạt ảnh riêng từng Ban), popup Ban & hồ sơ chi tiết cho cả 13 thành viên, tab Live Session / Review Đồng Nai, hộp thư đề xuất và khu vực Thiện nguyện.
   - **Cổng Nội bộ (`/portal`):** Đồng bộ cùng bảng màu Poster Indie (giấy kem chấm bi, logo cam `Rắn Band`, nút CTA cam cháy, tab chọn vàng sticker, viền `2px`, bóng cứng gọn `3px` và màu 3 Ban Hồng `#fb7185` – Xanh trời `#38bdf8` – Xanh bạc hà `#34d399`), nhưng giữ bên trong danh sách việc và tài liệu Markdown nền trắng sạch, đường phân cách dịu mắt để làm việc lâu và dùng trên điện thoại thật thoải mái.
 - **Tách riêng Cấu hình Thương hiệu để thay nhanh khi có dữ liệu chính thức:**
   - `web/src/config/band-data.ts`: Logo, hồ sơ 13 thành viên ver4, danh sách Live Session, địa điểm Review Đồng Nai và link Fanpage/TikTok.

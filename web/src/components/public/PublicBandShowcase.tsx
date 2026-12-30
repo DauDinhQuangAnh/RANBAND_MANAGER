@@ -218,7 +218,7 @@ export function PublicBandShowcase() {
           <div className="absolute inset-x-0 top-0 h-2.5 bg-[#ff5722]" />
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="space-y-5 lg:col-span-6">
+            <div className="@container space-y-5 lg:col-span-6">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-zinc-900 bg-[#facc15] px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-zinc-900">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
@@ -226,7 +226,7 @@ export function PublicBandShowcase() {
                 </span>
               </div>
 
-              <h1 className="font-display text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-5xl">
+              <h1 className="font-display text-[clamp(1.25rem,9.3cqi,3rem)] font-extrabold leading-[1.15] tracking-tight">
                 <span className="block">{heroCopy.headlineLines[0]}</span>
                 <span className="block">{heroCopy.headlineLines[1]}</span>
               </h1>
@@ -304,7 +304,7 @@ export function PublicBandShowcase() {
               Đội ngũ & Các Ban
             </span>
             <h2 className="mt-2.5 font-display text-3xl font-extrabold sm:text-4xl">
-              Leader & Các Trưởng Ban
+              Đội Ngũ Nhân Sự
             </h2>
           </div>
 
