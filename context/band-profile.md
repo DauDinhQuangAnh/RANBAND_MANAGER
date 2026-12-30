@@ -1,6 +1,6 @@
 # Hồ sơ Rắn Band (ver4)
 
-> **Cập nhật gần nhất:** 2026-12-29  
+> **Cập nhật gần nhất:** 2026-12-30  
 > **Trạng thái:** **Kế hoạch sơ bộ ban đầu** — band mới kiện toàn đội hình ver4, đã triển khai Website & Cổng nội bộ MSTV live tại `https://ranband-manager.vercel.app`, đang hoàn thiện tư liệu truyền thông đầu tiên.
 
 ---
@@ -51,8 +51,8 @@
 
 | Kênh | Trạng thái hiện tại | Định hướng & Ghi chú |
 | :--- | :--- | :--- |
-| **Facebook Fanpage** | **Mới tạo** *(Link & tên hiển thị: `[Chờ cập nhật]`)* | Đăng đồng bộ Reels, Live Session, hình ảnh hậu trường, giao lưu cộng đồng Đồng Nai |
-| **TikTok Rắn Band** | **Chưa tạo** | **Cần tạo kênh mới hoàn toàn**, đặt tên & nhận diện đồng bộ với Fanpage |
+| **Facebook Fanpage** | **Đang hoạt động** (`https://www.facebook.com/share/1GwGS7AtQo/`) | Đăng đồng bộ Reels, Live Session, hình ảnh hậu trường, giao lưu cộng đồng Đồng Nai |
+| **TikTok Rắn Band** | **Đang hoạt động** (`@ranbandver4` — `https://www.tiktok.com/@ranbandver4`) | Kênh chính thức tách biệt hoàn toàn với kênh cá nhân của Lead, đồng bộ nhận diện với Fanpage |
 | **YouTube / Instagram** | Chưa triển khai | Xem xét mở rộng sau khi Fanpage + TikTok vào guồng (đặc biệt YouTube phù hợp lưu trữ full Live Session) |
 | **TikTok cá nhân Quang Anh (~6k follow)** | Đang hoạt động (nội dung AI dịch video Mark Rober & HTX Studio) | **QUY TẮC BẮT BUỘC: TÁCH BIỆT HOÀN TOÀN.** Không chuyển đổi kênh này thành kênh Rắn Band để tránh sai tệp khán giả (tech/science vs. music/comedy) làm hỏng thuật toán cả hai bên. |
 
@@ -60,8 +60,8 @@
 
 ## 6. Những thông tin đang chờ Lead bổ sung
 
-- [ ] Link & tên chính xác của Facebook Fanpage mới tạo.
-- [ ] Link kênh TikTok Rắn Band (sau khi lập kênh mới).
+- [x] Link Facebook Fanpage chính thức (`https://www.facebook.com/share/1GwGS7AtQo/`).
+- [x] Link kênh TikTok Rắn Band (`@ranbandver4` — `https://www.tiktok.com/@ranbandver4`).
 - [x] Đã hoàn thiện đủ **13/13** ảnh chân dung tách nền thành viên (đủ cả Leader + 3 Ban: Truyền thông 4/4, Âm nhạc 8/8, Hậu cần 6/6).
 - [ ] Họ tên đầy đủ & tiểu sử chi tiết thành viên (`context/roster-and-teams.md`).
 - [ ] Logo, màu sắc chủ đạo, font chữ, slogan chính thức (`context/brand-assets.md` + `assets/brand/`).

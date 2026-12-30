@@ -5,6 +5,10 @@
 
 ---
 
+## [2026-12-30] — Gắn link Fanpage Facebook & TikTok Rắn Band chính thức
+
+- Gắn link **Fanpage Facebook** (`https://www.facebook.com/share/1GwGS7AtQo/`) và **TikTok Rắn Band** (`https://www.tiktok.com/@ranbandver4`) vào hai nút kênh trên Trang Công khai ([band-data.ts](web/src/config/band-data.ts)) và đồng bộ vào tài liệu ngữ cảnh ([page-management.md](channels/page-management.md), [band-profile.md](context/band-profile.md), [context/README.md](context/README.md)).
+
 ## [2026-12-30] — Dọn mã nguồn website và Portal
 
 - Tách trang chủ, minh họa từng Ban, Dashboard, Kanban, CSS và Server Actions theo chức năng. Bỏ cấu hình chế độ cũ và Supabase client không dùng.

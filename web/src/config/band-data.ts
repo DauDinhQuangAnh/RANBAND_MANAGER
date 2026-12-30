@@ -43,13 +43,13 @@ export const BAND_META = {
   channels: {
     facebook: {
       label: "Fanpage Facebook",
-      status: "Đang cập nhật link",
-      url: null as string | null,
+      status: "Đang hoạt động",
+      url: "https://www.facebook.com/share/1GwGS7AtQo/" as string | null,
     },
     tiktok: {
       label: "TikTok Rắn Band",
-      status: "Sắp ra mắt",
-      url: null as string | null,
+      status: "Đang hoạt động",
+      url: "https://www.tiktok.com/@ranbandver4" as string | null,
     },
   },
   contact: {
