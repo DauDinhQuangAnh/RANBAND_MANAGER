@@ -7,6 +7,8 @@
 
 ## 1. Quy chuẩn Thiết kế & Bảo mật hiện hành
 
+- Portal dùng hộp thoại xác nhận đồng bộ với giao diện Poster Indie khi xóa dữ liệu, tạm khóa tài khoản hoặc bỏ thay đổi chưa lưu. Mặc định chọn **Hủy** hoặc **Sửa tiếp**. Nhấn Escape hoặc bấm vùng tối để quay lại mà vẫn giữ nội dung đang sửa.
+
 - **Giao diện thống nhất Poster Indie / Zine cho cả `/` và `/portal`:**
   - **Thông điệp đầu trang** — Nhãn “ĐỒNG NAI • MUSIC & CREATIVE” đi cùng hai dòng tiêu đề “Kết nối bằng âm nhạc.” và “Lan tỏa bằng sáng tạo.”
   - **Trang Công khai (`/`):** Nền giấy kem chấm bi (`#fffdf7`), cam cháy (`#ff5722`), vàng sticker (`#facc15`), mực đen (`#18181b`), viền `2px` & bóng cứng Neo-Brutalist. Gồm ảnh bìa Intro Ver.04 ở đầu trang (chỉ tải và phát video khi mở popup, dừng khi đóng), đội hình 4 thẻ Kim Cương (Leader + 3 Trưởng Ban, sân khấu hoạt ảnh riêng từng Ban), popup Ban & hồ sơ chi tiết cho cả 13 thành viên, tab Live Session / Review Đồng Nai, hộp thư đề xuất và khu vực Thiện nguyện.

@@ -13,6 +13,7 @@ import {
 import type { ProjectDetailView } from "@/lib/portal/queries";
 import type { Person } from "@/lib/portal/work";
 import type { TaskStatus } from "@/types/database";
+import { useConfirmation } from "./Confirmation";
 
 type Task = ProjectDetailView["tasks"][number];
 
@@ -87,6 +88,7 @@ export function TaskDetailDialog({
   onMove,
 }: TaskDetailDialogProps) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const { ask, prompt } = useConfirmation();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [dirty, setDirty] = useState(false);
@@ -102,13 +104,32 @@ export function TaskDetailDialog({
     return () => element.close();
   }, [task?.id]);
 
-  function dismiss() {
-    if (!pending && (!dirty || window.confirm("Bỏ các thay đổi chưa lưu?"))) onClose();
+  async function dismiss() {
+    if (pending) return;
+    if (
+      dirty &&
+      !(await ask({
+        kind: "discard",
+        action: "Bỏ thay đổi",
+        message: "Nội dung bạn vừa chỉnh sửa sẽ mất nếu đóng thẻ mà chưa lưu.",
+      }))
+    )
+      return;
+    onClose();
   }
 
   async function submit(data: FormData, deleting = false) {
     if (pending) return;
-    if (deleting && !window.confirm("Xóa thẻ này? Không thể hoàn tác.")) return;
+    if (
+      deleting &&
+      !(await ask({
+        kind: "delete",
+        action: "Xóa thẻ",
+        subject: task?.title,
+        message: "Thẻ này sẽ bị xóa khỏi dự án. Không thể hoàn tác.",
+      }))
+    )
+      return;
     setPending(true);
     setError("");
     try {
@@ -239,6 +260,7 @@ export function TaskDetailDialog({
                 <button
                   type="button"
                   className="rb-danger"
+                  aria-haspopup="dialog"
                   disabled={pending}
                   onClick={(event) => void submit(new FormData(event.currentTarget.form!), true)}
                 >
@@ -252,6 +274,7 @@ export function TaskDetailDialog({
           </div>
         </form>
       )}
+      {prompt}
     </dialog>
   );
 }

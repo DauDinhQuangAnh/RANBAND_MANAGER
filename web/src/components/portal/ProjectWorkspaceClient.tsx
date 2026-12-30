@@ -212,7 +212,6 @@ export function ProjectWorkspaceClient({
                 item={p}
                 projectId={p.id}
                 table="projects"
-                label="dự án cùng toàn bộ việc, tài liệu và thảo luận"
               />
             </MoreActions>
           )}
@@ -288,7 +287,6 @@ export function ProjectWorkspaceClient({
                       item={doc}
                       table="project_docs"
                       projectId={p.id}
-                      label="tài liệu và lịch sử các phiên bản"
                     />
                   </MoreActions>
                 )}
@@ -397,7 +395,7 @@ export function ProjectWorkspaceClient({
                     </button>
                   )}
                   {(isLead || c.author_id === currentUserId) && (
-                    <Remove table="project_comments" item={c} projectId={p.id} label="bình luận" />
+                    <Remove table="project_comments" item={c} projectId={p.id} />
                   )}
                 </div>
               </article>

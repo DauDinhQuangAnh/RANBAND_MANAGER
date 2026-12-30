@@ -27,7 +27,7 @@ Trang `/portal/projects/[id]` mở **Bảng Kanban** theo mặc định. Bốn c
 ### Điều hướng và tìm nhanh
 
 - **Tổng quan**, **Việc của tôi**, **Dự án** và **Lịch hoạt động** dùng chung dữ liệu. Đổi góc nhìn, lọc và chuyển tab trong dự án diễn ra ngay trên trình duyệt. Nút Quay lại và Tiến vẫn hoạt động. Kho tài liệu, Thông báo và phiên bản cũ của tài liệu được tải khi mở. **Lịch hoạt động** mặc định ưu tiên lịch sắp tới & quá hạn (có công tắc xem riêng lịch đã hoàn thành), còn **Tổng quan / Dự án / Trang Ban** tự gom gọn dự án đã đóng vào mục lưu trữ.
-- Nhấn **Ctrl+K** (Mac dùng **Cmd+K**) hoặc chọn **Tìm nhanh** trong thanh bên hay menu **Thêm** trên điện thoại. Gõ không dấu để tìm Ban, dự án, mã đợt, người phụ trách hoặc toàn bộ việc đang mở (tối đa 1.000 thẻ cập nhật gần nhất). Dùng ↑ ↓ và Enter để mở kết quả, kể cả **Trang công khai**. Nhấn Escape hoặc chạm vùng tối để đóng. Nút làm mới lấy lại dữ liệu tìm kiếm ngay.
+- Nhấn **Ctrl+K** (Mac dùng **Cmd+K**) hoặc chọn **Tìm nhanh** trong menu **Thêm** trên điện thoại. Gõ không dấu để tìm Ban, dự án, mã đợt, người phụ trách hoặc toàn bộ việc đang mở (tối đa 1.000 thẻ cập nhật gần nhất). Dùng ↑ ↓ và Enter để mở kết quả, kể cả **Trang công khai**. Nhấn Escape hoặc chạm vùng tối để đóng. Nút làm mới lấy lại dữ liệu tìm kiếm ngay.
 - Trên bảng Kanban, nhấn **/** để tìm thẻ khi đang ở ngoài ô nhập và hộp thoại.
 
 ### Đồng bộ khi họp nhóm

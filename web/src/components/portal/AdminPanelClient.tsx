@@ -362,9 +362,12 @@ export function AdminPanelClient(data: Props) {
                       danger={p.is_active}
                       confirm={
                         p.is_active
-                          ? "Khóa tài khoản " +
-                            p.display_name +
-                            "? Các việc đang mở cần được phân công lại."
+                          ? {
+                              kind: "lock",
+                              action: "Tạm khóa tài khoản",
+                              subject: p.display_name + " · " + p.member_code,
+                              message: "Thành viên sẽ mất quyền truy cập Portal. Các việc đang mở cần được phân công lại.",
+                            }
                           : undefined
                       }
                       submit={p.is_active ? "Tạm khóa" : "Mở khóa"}

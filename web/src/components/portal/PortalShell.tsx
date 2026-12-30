@@ -77,18 +77,18 @@ export function PortalShell({
   const clearUnread = useCallback(() => setUnreadCount(0), []);
   const unreadLabel = unreadCount > 99 ? "99+" : String(unreadCount);
 
-  const searchButton = (close?: () => void) => (
+  const mobileSearchButton = (close: () => void) => (
     <button
       type="button"
       className="rb-light rb-open-search"
       aria-haspopup="dialog"
       aria-keyshortcuts="Control+k Meta+k"
       onClick={() => {
-        close?.();
+        close();
         palette.current?.open();
       }}
     >
-      <Search size={17} /> Tìm nhanh <kbd>Ctrl K</kbd>
+      <Search size={17} /> Tìm nhanh
     </button>
   );
   const utilities = extra.filter(([id]) => workflows || id !== "activity");
@@ -179,12 +179,8 @@ export function PortalShell({
                 <span className="block text-[10.5px] font-semibold text-zinc-500">Cổng nội bộ</span>
               </span>
             </PortalLink>
-            <PortalLink className="rb-light !px-2.5 !py-1.5" href="/">
-              Web <ArrowUpRight size={14} />
-            </PortalLink>
           </div>
           <nav aria-label="Không gian làm việc">
-            {searchButton()}
             {tabs.map(([id, label, Icon]) => (
               <PortalLink key={id} aria-current={current(id)} href={href(id)}>
                 <Icon size={17} />
@@ -252,7 +248,7 @@ export function PortalShell({
               >
                 {account}
                 <nav aria-label="Tiện ích">
-                  {searchButton(close)}
+                  {mobileSearchButton(close)}
                   {utilities.map(([id, label, Icon]) => (
                     <PortalLink key={id} aria-current={current(id)} href={href(id)}>
                       <Icon size={18} />

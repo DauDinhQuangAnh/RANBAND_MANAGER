@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Trash2, X, Ellipsis, SlidersHorizontal } from "lucide-react";
 import { removeItem, toggleTask, type ActionState } from "@/app/actions/portal";
 import type { ProjectTaskRow } from "@/types/database";
+import { useConfirmation, type Confirmation } from "./Confirmation";
 
 const CloseOptions = createContext<(() => void) | null>(null);
 export function Form({
@@ -19,7 +20,7 @@ export function Form({
   action: (data: FormData) => Promise<ActionState>;
   children: ReactNode;
   submit: ReactNode;
-  confirm?: string;
+  confirm?: Confirmation;
   done?: (result: ActionState) => void;
   compact?: boolean;
   reset?: boolean;
@@ -29,18 +30,21 @@ export function Form({
   const [result, setResult] = useState<ActionState>();
   const router = useRouter();
   const dismissOptions = useContext(CloseOptions);
+  const { ask, prompt } = useConfirmation();
   return (
     <form
       aria-busy={pending}
       className={compact ? "inline-block" : "rb-form"}
       onSubmit={async (e) => {
         e.preventDefault();
-        if (pending || (confirm && !window.confirm(confirm))) return;
+        if (pending) return;
         const form = e.currentTarget;
+        const data = new FormData(form);
+        if (confirm && !(await ask(confirm))) return;
         setPending(true);
         setResult(undefined);
         try {
-          const r = await action(new FormData(form));
+          const r = await action(data);
           setResult(r);
           if (r.ok) {
             if (reset) form.reset();
@@ -63,11 +67,13 @@ export function Form({
       </fieldset>
       <button
         type="submit"
+        aria-haspopup={confirm ? "dialog" : undefined}
         disabled={pending}
         className={danger ? "rb-danger" : compact ? "rb-light" : "rb-primary"}
       >
         {pending ? "Đang lưu…" : submit}
       </button>
+      {prompt}
       {result && (!result.ok || !compact) && (
         <p
           role={result.ok ? "status" : "alert"}
@@ -144,16 +150,29 @@ export function Dialog({
   );
 }
 
+const removal = {
+  projects: {
+    action: "Xóa dự án",
+    message: "Toàn bộ công việc, tài liệu và thảo luận trong dự án sẽ bị xóa. Không thể hoàn tác.",
+  },
+  project_docs: {
+    action: "Xóa tài liệu",
+    message: "Tài liệu và tất cả phiên bản trước sẽ bị xóa. Không thể hoàn tác.",
+  },
+  project_comments: {
+    action: "Xóa bình luận",
+    message: "Bình luận này sẽ bị xóa khỏi cuộc thảo luận. Không thể hoàn tác.",
+  },
+};
+
 export function Remove({
   table,
   item,
   projectId,
-  label,
 }: {
-  table: string;
-  item: { id: string; updated_at: string };
+  table: keyof typeof removal;
+  item: { id: string; updated_at: string; title?: string };
   projectId: string;
-  label: string;
 }) {
   return (
     <Form
@@ -165,7 +184,7 @@ export function Remove({
           <Trash2 size={13} /> Xóa
         </>
       }
-      confirm={"Xóa " + label + "? Không thể hoàn tác."}
+      confirm={{ kind: "delete", subject: item.title, ...removal[table] }}
     >
       <input type="hidden" name="id" value={item.id} />
       <input type="hidden" name="project_id" value={projectId} />

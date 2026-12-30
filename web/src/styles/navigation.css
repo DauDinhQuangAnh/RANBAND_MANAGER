@@ -30,14 +30,6 @@
   margin-bottom: 6px;
   background: var(--portal-bg);
 }
-.rb-open-search kbd {
-  margin-left: auto;
-  padding-inline: 6px;
-  border: 1px solid var(--divider);
-  background: white;
-  border-radius: 6px;
-  font-size: 12px;
-}
 .rb-shell:has(.rb-undo:not(.rb-sync-notice)) .rb-sync-notice {
   top: max(16px, env(safe-area-inset-top));
   bottom: auto;
