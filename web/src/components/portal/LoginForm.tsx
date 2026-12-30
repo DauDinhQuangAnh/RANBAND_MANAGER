@@ -3,8 +3,9 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, Eye, EyeOff, Lock, LogIn, Music2 } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Lock, LogIn } from "lucide-react";
 import { signInAction } from "@/app/actions/auth";
+import { BAND_META } from "@/config/band-data";
 
 export function LoginForm() {
   const searchParams = useSearchParams();
@@ -24,8 +25,15 @@ export function LoginForm() {
         {/* Thanh tiêu đề Poster Indie đồng bộ Landing Page */}
         <div className="flex items-center justify-between gap-2.5 border-b-2 border-zinc-900 bg-[#facc15] px-5 py-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-zinc-900 bg-[#ff5722] text-white shadow-[2px_2px_0px_#18181b]">
-              <Music2 className="h-5 w-5" aria-hidden="true" />
+            <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border-2 border-zinc-900 bg-[#fbebca] shadow-[2px_2px_0px_#18181b]">
+              <img
+                src={BAND_META.logoPath}
+                alt=""
+                width={40}
+                height={40}
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
             </div>
             <div className="min-w-0">
               <h1 className="font-display text-base font-extrabold leading-tight text-zinc-900 sm:text-lg">

@@ -24,7 +24,9 @@ export interface DongNaiReviewItem {
 export const BAND_META = {
   name: "Rắn Band",
   location: "Đồng Nai",
-  logoPath: null as string | null,
+  logoPath: "/images/brand/ranband-icon.webp",
+  logoFullPath: "/images/brand/ranband-logo.webp",
+  logoMarkPath: "/images/brand/ranband-mark.webp",
   heroVideo: {
     title: "Intro chính thức Rắn Band Ver.04",
     subtitle: "13 thành viên • 3 Ban • Đồng Nai",

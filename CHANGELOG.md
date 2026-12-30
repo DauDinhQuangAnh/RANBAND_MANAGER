@@ -5,6 +5,12 @@
 
 ---
 
+## [2026-12-30] — Gắn Logo chính thức Rắn Band lên Website, Cổng nội bộ & PWA
+
+- Tách nền phẳng màu sạch viền từ bản độ phân giải cao (`2048×2048`, đã xử lý bỏ watermark góc) và lưu trọn bộ **Logo chính thức Rắn Band** (ngọn lửa cam cháy `#DF441C` ôm cần đàn guitar + hình rắn + chữ *Rắn Band*) vào `assets/brand/` (`logo-main.png`, `logo-mark.png`, `logo-white.png`, `avatar.png`) cùng bản tối ưu WebP tại `web/public/images/brand/` (`ranband-icon.webp`, `ranband-mark.webp`, `ranband-logo.webp`).
+- Thay thế biểu tượng nốt nhạc tạm bằng logo chính thức trên Header & Footer Trang Công khai ([PublicBandShowcase.tsx](web/src/components/public/PublicBandShowcase.tsx)), Sidebar Cổng nội bộ ([PortalShell.tsx](web/src/components/portal/PortalShell.tsx)), thẻ Đăng nhập ([LoginForm.tsx](web/src/components/portal/LoginForm.tsx)) qua cấu hình tập trung [band-data.ts](web/src/config/band-data.ts).
+- Cập nhật đồng bộ Favicon (`favicon.ico`, `src/app/icon.png`) và bộ icon cài đặt PWA (`icon-192.png`, `icon-512.png`, `apple-icon.png`), đồng thời đồng bộ tài liệu nhận diện ([brand-assets.md](context/brand-assets.md), [band-profile.md](context/band-profile.md), [context/README.md](context/README.md)).
+
 ## [2026-12-30] — Gắn link Fanpage Facebook & TikTok Rắn Band chính thức
 
 - Gắn link **Fanpage Facebook** (`https://www.facebook.com/share/1GwGS7AtQo/`) và **TikTok Rắn Band** (`https://www.tiktok.com/@ranbandver4`) vào hai nút kênh trên Trang Công khai ([band-data.ts](web/src/config/band-data.ts)) và đồng bộ vào tài liệu ngữ cảnh ([page-management.md](channels/page-management.md), [band-profile.md](context/band-profile.md), [context/README.md](context/README.md)).

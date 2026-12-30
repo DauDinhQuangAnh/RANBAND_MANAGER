@@ -63,6 +63,7 @@
 - [x] Link Facebook Fanpage chính thức (`https://www.facebook.com/share/1GwGS7AtQo/`).
 - [x] Link kênh TikTok Rắn Band (`@ranbandver4` — `https://www.tiktok.com/@ranbandver4`).
 - [x] Đã hoàn thiện đủ **13/13** ảnh chân dung tách nền thành viên (đủ cả Leader + 3 Ban: Truyền thông 4/4, Âm nhạc 8/8, Hậu cần 6/6).
+- [x] Logo chính thức Rắn Band (lưu tại `assets/brand/`, đã tách nền và gắn lên Website, Portal, Favicon & PWA).
 - [ ] Họ tên đầy đủ & tiểu sử chi tiết thành viên (`context/roster-and-teams.md`).
-- [ ] Logo, màu sắc chủ đạo, font chữ, slogan chính thức (`context/brand-assets.md` + `assets/brand/`).
+- [ ] File vector SVG gốc (nếu có), ảnh bìa Fanpage, font chữ video và slogan chính thức (`context/brand-assets.md`).
 - [ ] Khu vực cụ thể nhóm hay tụ tập tại Đồng Nai (ví dụ: Biên Hòa, Long Khánh, Trảng Bom, Long Thành...) và lịch sinh hoạt/tập nhạc định kỳ.

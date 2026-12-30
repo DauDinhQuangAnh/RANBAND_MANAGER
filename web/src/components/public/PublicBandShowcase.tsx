@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { HeartHandshake, Lock, Mail, Music2, Phone, Sparkles } from "lucide-react";
+import { HeartHandshake, Lock, Mail, Phone, Sparkles } from "lucide-react";
 import { BAND_META } from "@/config/band-data";
 import { SuggestionModal } from "./SuggestionModal";
 import { HeroSection } from "./HeroSection";
@@ -25,8 +25,15 @@ export function PublicBandShowcase() {
       <header className="sticky top-0 z-30 border-b-2 border-zinc-900 bg-[#fffdf7]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <a href="#top" className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-zinc-900 bg-[#ff5722] text-white shadow-[2px_2px_0px_#18181b]">
-              <Music2 className="h-5 w-5" aria-hidden="true" />
+            <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border-2 border-zinc-900 bg-[#fbebca] shadow-[2px_2px_0px_#18181b]">
+              <img
+                src={BAND_META.logoPath}
+                alt=""
+                width={40}
+                height={40}
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
             </div>
             <div className="leading-tight">
               <span className="font-display text-lg font-extrabold tracking-tight">
@@ -102,13 +109,26 @@ export function PublicBandShowcase() {
       {/* Footer + Thông tin liên hệ */}
       <footer className="mt-10 border-t-2 border-zinc-900 bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 text-sm md:flex-row md:items-center md:justify-between sm:px-6">
-          <div className="space-y-1 text-center md:text-left">
-            <p className="font-display text-base font-extrabold">
-              {BAND_META.name} • {BAND_META.location}
-            </p>
-            <p className="text-xs text-zinc-600">
-              Âm nhạc mộc mạc • Khám phá Đồng Nai • Năng lượng tích cực
-            </p>
+          <div className="flex flex-col items-center gap-3 text-center md:flex-row md:text-left">
+            <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border-2 border-zinc-900 bg-[#fbebca] shadow-[2px_2px_0px_#18181b]">
+              <img
+                src={BAND_META.logoPath}
+                alt=""
+                width={44}
+                height={44}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="space-y-1">
+              <p className="font-display text-base font-extrabold">
+                {BAND_META.name} • {BAND_META.location}
+              </p>
+              <p className="text-xs text-zinc-600">
+                Âm nhạc mộc mạc • Khám phá Đồng Nai • Năng lượng tích cực
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-col items-center gap-2 md:items-start">

@@ -17,7 +17,7 @@ RANBAND_MANAGER/
 │   ├── README.md                    # File này: bản đồ cấu trúc file + trạng thái dữ liệu
 │   ├── band-profile.md              # Bản sắc, lịch sử ver4, vibe hài hước, địa bàn Đồng Nai, kênh truyền thông
 │   ├── roster-and-teams.md          # Danh sách 13 thành viên & cơ cấu 3 Ban
-│   ├── brand-assets.md              # Logo, bảng màu, font chữ, slogan, nhạc hiệu (chờ Lead cung cấp)
+│   ├── brand-assets.md              # Logo chính thức (`assets/brand/`), bảng màu, font chữ, slogan
 │   ├── roadmap-and-charity.md       # Lộ trình phát triển & tầm nhìn Thiện nguyện (phát đồ ăn cổng bệnh viện)
 │   ├── tech-and-workflow.md         # Thiết bị quay, nhạc cụ, mô hình 2 máy (Cty + ROG G16) & quy trình Edit AI
 │   ├── web-and-portal-vision.md     # Ý tưởng sơ bộ Website công khai (/) & Cổng quản lý theo Ban (/portal)
@@ -63,7 +63,7 @@ RANBAND_MANAGER/
 | :--- | :--- | :---: | :--- |
 | Bản sắc, lịch sử ver4, địa bàn, định hướng | `context/band-profile.md` | **Đã có đầy đủ nền tảng** | Đã gắn đủ link Fanpage Facebook & kênh TikTok `@ranbandver4` |
 | Danh sách 13 thành viên & 3 Ban | `context/roster-and-teams.md` | **Đã chốt 13 thành viên, 3 Ban & 13 MSTV (`RB0001`–`RB0013`)** | Đã hoàn thiện đủ **13/13 ảnh tách nền** (100% Leader & 3 Ban) • chờ tiểu sử chi tiết |
-| Bộ nhận diện (Logo, màu, font, slogan) | `context/brand-assets.md` | **Chờ chốt bộ chính thức** | Web/Portal đang dùng bảng màu Poster Indie tạm (`theme-tokens.css`); đặt file logo chính thức vào `assets/brand/` khi có |
+| Bộ nhận diện (Logo, màu, font, slogan) | `context/brand-assets.md` | **Đã có Logo chính thức** | Đã lưu bộ PNG độ phân giải cao (`assets/brand/`), gắn lên Web/Portal, Favicon & PWA (`#DF441C` / `#FBEBCA`); còn chờ SVG gốc, cover Fanpage, font video & slogan |
 | Lộ trình phát triển & Tầm nhìn Thiện nguyện | `context/roadmap-and-charity.md` | **Đã ghi chi tiết** | Sẽ tinh chỉnh thêm khi nhóm vào guồng |
 | Thiết bị, máy tính & Quy trình Edit AI | `context/tech-and-workflow.md` | **Đã ghi chi tiết** | Đã ghi rõ mô hình 2 máy (máy công ty + laptop ROG Strix G16) & pipeline Edit AI |
 | Website & Cổng nội bộ (`/portal`) | `context/web-design-plan.md` | **Supabase 001–006** | Live tại `https://ranband-manager.vercel.app`, đồng bộ giao diện Poster Indie, Video Intro Ver.04, MSTV `RB0001`–`RB0013` & Bảng Kanban 4 cột |

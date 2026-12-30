@@ -1,33 +1,39 @@
 # Nhận diện Thương hiệu & Tài nguyên Đồ họa — Rắn Band (ver4)
 
-> **Trạng thái:** **Bộ nhận diện chính thức `[Chờ chốt với Designer Phạm Yến Trinh & Lead Quang Anh]`** — trong thời gian chờ Logo chính thức, Website & Cổng nội bộ (`web/`) đang sử dụng tạm bảng màu & font **Poster Indie** cấu hình tập trung tại `web/src/styles/theme-tokens.css` (dễ thay 1 lần khi chốt bộ chính thức).  
-> **Thư mục lưu file gốc:** `assets/brand/`  
-> **Mục đích:** Khi có đầy đủ thông tin chính thức ở file này, AI Agent sẽ tự động đồng bộ **logo, mã màu, font chữ và phong cách hình ảnh** vào cả Website/Portal lẫn toàn bộ template Animation trong **Remotion** (intro, outro, phụ đề TikTok, thẻ điểm Review, lyrics Live Session) và thumbnail.
+> **Trạng thái:** **Đã có Logo chính thức Rắn Band** (biểu tượng ngọn lửa cam cháy ôm lấy cần đàn guitar 6 khóa + hình rắn cuộn tròn + chữ *Rắn Band*), đã tách nền, xuất đủ biến thể vào `assets/brand/` và gắn đồng bộ lên Website công khai, Cổng nội bộ (`/portal`), Favicon & PWA Icons (`web/`). Font chữ video, ảnh bìa Fanpage và slogan vẫn đang `[Chờ cập nhật]` cùng Designer Phạm Yến Trinh & Lead Quang Anh.  
+> **Thư mục lưu file gốc:** `assets/brand/` (và bản WebP tối ưu cho web tại `web/public/images/brand/`)  
+> **Mục đích:** Đồng bộ **logo, mã màu, font chữ và phong cách hình ảnh** vào cả Website/Portal lẫn toàn bộ template Animation trong **Remotion** (intro, outro, phụ đề TikTok, thẻ điểm Review, lyrics Live Session) và thumbnail.
 
 ---
 
 ## 1. Logo & Biểu tượng
 
-| Tài nguyên | Đường dẫn dự kiến | Trạng thái | Ghi chú sử dụng |
+| Tài nguyên | Đường dẫn | Trạng thái | Ghi chú sử dụng |
 | :--- | :--- | :---: | :--- |
-| Logo chính (nền trong suốt PNG) | `assets/brand/logo-main.png` | `[Chờ cung cấp]` | Dùng cho Intro/Outro Remotion, góc video |
-| Logo vector (SVG) | `assets/brand/logo-main.svg` | `[Chờ cung cấp]` | Ưu tiên tốt nhất để AI làm animation vẽ nét / chuyển động mượt trong Remotion |
-| Logo phiên bản trắng / tối giản | `assets/brand/logo-white.png` | `[Chờ cung cấp]` | Đặt watermark mờ trên video tối màu / Live Session |
-| Avatar chuẩn (Fanpage / TikTok) | `assets/brand/avatar.png` | `[Chờ cung cấp]` | Đồng bộ hình đại diện các kênh |
+| Logo chính đầy đủ — nền tối (PNG trong suốt HD) | `assets/brand/logo-main.png` | **Đã có (HD)** | Biểu tượng + chữ *Rắn Band* trắng kem tách từ bản gốc 2048px; dùng cho Intro/Outro Remotion, video & thumbnail nền tối |
+| Logo chính đầy đủ — nền sáng (PNG trong suốt HD) | `assets/brand/logo-light-bg.png` | **Đã có (HD)** | Biểu tượng + chữ *Rắn Band* đen mực gốc tách từ bản 2048px; dùng cho ấn phẩm, slide & nền sáng |
+| Biểu tượng tách riêng (PNG nền trong suốt HD) | `assets/brand/logo-mark.png` | **Đã có (HD)** | Chỉ giữ khối ngọn lửa + đầu cần guitar + rắn; dùng cho sticker, badge nhỏ, HUD & motion icon |
+| Bộ layer Animation tách lớp (Remotion/Resolve) | `assets/brand/logo-{flame-only,guitar-glow,wordmark-white,wordmark-dark}.png` | **Đã có (HD)** | Khớp 1:1 theo pixel để dựng hiệu ứng bùng lửa → sáng cần đàn/rắn → quét nét chữ *Rắn Band* |
+| Bản gốc chuẩn HD 2048×2048 (đã xóa watermark góc) | `assets/brand/logo-master-hd.png` | **Đã có (HD)** | Bản gốc độ nét cao lưu trữ làm nguồn xuất lại tài nguyên khi cần |
+| Logo phiên bản trắng (PNG nền trong suốt) | `assets/brand/logo-white.png` | **Đã có** | Đặt watermark mờ trên video tối màu / Live Session |
+| Avatar chuẩn (Fanpage / TikTok, 1024×1024) | `assets/brand/avatar.png` | **Đã có** | Bản độ phân giải cao trên nền kem `#FBEBCA` (đã xóa watermark góc) để đồng bộ hình đại diện các kênh |
+| Bản tối ưu Website & Portal (WebP) | `web/public/images/brand/ranband-{icon,mark,logo}.webp` | **Đang dùng live** | Gắn trực tiếp ở Header & Footer Trang Công khai, Sidebar Cổng nội bộ và thẻ Đăng nhập |
+| Favicon & Icon PWA (iOS / Android) | `web/src/app/{favicon.ico,icon.png}` & `web/public/{icon-192,icon-512,apple-icon}.png` | **Đang dùng live** | Biểu tượng trên nền kem `#FBEBCA` cho tab trình duyệt & nút cài App lên màn hình chính |
+| Logo vector (SVG) | `assets/brand/logo-main.svg` | `[Chờ cung cấp]` | File vector gốc từ Designer (nếu có) để làm animation vẽ nét trong Remotion |
 | Ảnh bìa (Cover Fanpage) | `assets/brand/cover.png` | `[Chờ cung cấp]` | Banner giới thiệu 13 thành viên ver4 |
 
 ---
 
 ## 2. Bảng màu thương hiệu (Color Palette)
 
-*(Bảng màu thương hiệu **chính thức** vẫn đang `[Chờ cập nhật]` khi chốt Logo. Dưới đây ghi nhận rõ bảng màu **tạm thời đang dùng trên Website & Cổng nội bộ** tại `web/src/styles/theme-tokens.css` để dễ tham chiếu và thay đồng loạt sau này).*
+*(Mã màu từ **Logo chính thức** đã được trích xuất chuẩn bên dưới và phối khớp tự nhiên với bảng màu **Poster Indie** đang chạy trên Website & Cổng nội bộ tại `web/src/styles/theme-tokens.css`).*
 
-| Vai trò màu | Mã HEX chính thức | Mã HEX tạm trên Web/Portal | Ứng dụng trong Web, Video & Animation |
+| Vai trò màu | Mã HEX từ Logo chính thức | Mã HEX Web/Portal (`theme-tokens.css`) | Ứng dụng trong Web, Video & Animation |
 | :--- | :---: | :---: | :--- |
-| **Màu chủ đạo (Primary)** | `[Chờ cập nhật]` | `#FF5722` *(Cam cháy)* | CTA chính, điểm nhấn phụ đề, thanh tiến trình, viền nhấn |
-| **Màu nhấn (Accent)** | `[Chờ cập nhật]` | `#FACC15` *(Vàng sticker)* | Tab đang chọn, badge nổi bật, highlight từ khóa gây cười |
-| **Màu nền giấy & mực chữ** | `[Chờ cập nhật]` | `#FFFDF7` / `#18181B` | Nền giấy kem Poster Indie, viền `2px` & chữ sắc nét |
-| **Màu phụ theo 3 Ban** | `[Chờ cập nhật]` | Hồng `#FB7185` (Truyền thông) • Xanh trời `#38BDF8` (Âm nhạc) • Xanh bạc hà `#34D399` (Hậu cần) | Đồng bộ thẻ Ban trên Trang Công khai, Vương miện Leader & chip Ban trong Portal |
+| **Màu chủ đạo (Primary)** | `#DF441C` *(Cam lửa)* | `#FF5722` *(Cam cháy)* | Biểu tượng ngọn lửa/rắn, CTA chính, điểm nhấn phụ đề, thanh tiến trình, viền nhấn |
+| **Màu nhấn (Accent)** | `[Chờ chốt mở rộng]` | `#FACC15` *(Vàng sticker)* | Tab đang chọn, badge nổi bật, highlight từ khóa gây cười |
+| **Màu nền giấy & mực chữ** | `#FBEBCA` *(Kem ấm)* / `#131312` *(Đen mực)* | `#FFFDF7` / `#18181B` | Nền badge logo, nền giấy kem Poster Indie, viền `2px` & chữ sắc nét |
+| **Màu phụ theo 3 Ban** | `[Đang dùng chuẩn hóa]` | Hồng `#FB7185` (Truyền thông) • Xanh trời `#38BDF8` (Âm nhạc) • Xanh bạc hà `#34D399` (Hậu cần) | Đồng bộ thẻ Ban trên Trang Công khai, Vương miện Leader & chip Ban trong Portal |
 
 ---
 

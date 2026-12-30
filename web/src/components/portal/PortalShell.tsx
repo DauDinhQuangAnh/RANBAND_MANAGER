@@ -15,10 +15,10 @@ import {
   FolderKanban,
   ChevronRight,
   KeyRound,
-  Music2,
   Search,
 } from "lucide-react";
 import { signOutAction } from "@/app/actions/auth";
+import { BAND_META } from "@/config/band-data";
 import type { ProfileRow, TeamRow } from "@/types/database";
 import { Dialog, TaskFeedback } from "./Controls";
 
@@ -169,8 +169,15 @@ export function PortalShell({
         <aside>
           <div className="flex items-center justify-between gap-2">
             <PortalLink href="/portal" className="flex items-center gap-2.5 leading-tight">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-zinc-900 bg-[#ff5722] text-white shadow-[2px_2px_0px_#18181b]">
-                <Music2 size={18} aria-hidden="true" />
+              <span className="flex h-9 w-9 shrink-0 overflow-hidden rounded-xl border-2 border-zinc-900 bg-[#fbebca] shadow-[2px_2px_0px_#18181b]">
+                <img
+                  src={BAND_META.logoPath}
+                  alt=""
+                  width={36}
+                  height={36}
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
               </span>
               <span>
                 <strong className="block font-display text-base font-extrabold tracking-tight text-zinc-900">
