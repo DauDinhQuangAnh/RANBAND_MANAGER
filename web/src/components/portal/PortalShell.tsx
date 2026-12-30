@@ -8,6 +8,7 @@ import {
   BookOpen,
   Bell,
   Settings2,
+  UserRoundPen,
   LogOut,
   ArrowUpRight,
   Ellipsis,
@@ -34,6 +35,7 @@ const mobileTabs = [
 const extra = [
   ["docs", "Tài liệu", BookOpen],
   ["activity", "Thông báo", Bell],
+  ["profile", "Hồ sơ công khai", UserRoundPen],
 ] as const;
 const WorkflowContext = createContext(false);
 export const useWorkflows = () => useContext(WorkflowContext);
@@ -48,7 +50,8 @@ const UnreadActivityContext = createContext<UnreadActivityState>({
 });
 export const useUnreadActivity = () => useContext(UnreadActivityContext);
 
-const href = (id: string) => (id ? "/portal?view=" + id : "/portal");
+const href = (id: string) =>
+  id === "profile" ? "/portal/settings/profile" : id ? "/portal?view=" + id : "/portal";
 
 export function PortalShell({
   workflows,
@@ -99,7 +102,8 @@ export function PortalShell({
       : selected === "overview"
         ? ""
         : selected || "";
-  const current = (id: string) => (id === view ? "page" : undefined);
+  const current = (id: string) =>
+    id === (pathname === "/portal/settings/profile" ? "profile" : view) ? "page" : undefined;
   const account = (
     <div className="rb-account">
       <div className="min-w-0">

@@ -40,6 +40,7 @@ function paletteItems(data: PaletteData | null, isLead: boolean, workflows: bool
     ["Kho tài liệu", "/portal?view=docs"],
     ["Việc quá hạn", "/portal?filter=late"],
     ["Việc cần phân công", "/portal?filter=unassigned"],
+    ["Hồ sơ công khai", "/portal/settings/profile"],
     ["Đổi mật khẩu", "/portal/change-password"],
     ["Trang công khai", "/"],
   ];

@@ -17,10 +17,12 @@ import {
 } from "lucide-react";
 import type { LeadershipUnit, PublicMemberProfile } from "@/config/band-data";
 import { MemberStageBackdrop } from "./MemberStageBackdrop";
+import { personalize, profileKey, type Showcase } from "@/lib/member-showcase";
 
 interface TeamLeaderModalProps {
   unit: LeadershipUnit | null;
   onClose: () => void;
+  preview?: { member: PublicMemberProfile; publish: () => void };
 }
 
 function isPointerOutsideDialog(e: React.PointerEvent<HTMLDialogElement>, dialog: HTMLDialogElement) {
@@ -33,10 +35,28 @@ function isPointerOutsideDialog(e: React.PointerEvent<HTMLDialogElement>, dialog
   );
 }
 
-export function TeamLeaderModal({ unit, onClose }: TeamLeaderModalProps) {
+export function TeamLeaderModal({ unit, onClose, preview }: TeamLeaderModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pressedOutsideRef = useRef(false);
-  const [selectedMember, setSelectedMember] = useState<PublicMemberProfile | null>(null);
+  const [selection, setSelectedMember] = useState<PublicMemberProfile | null>(null);
+  const [published, setPublished] = useState<Record<string, Showcase>>({});
+  const selectedMember =
+    preview?.member ?? (selection && personalize(selection, published[profileKey(selection.id)]));
+
+  useEffect(() => {
+    if (!unit || preview) return;
+    const controller = new AbortController();
+    fetch("/api/member-profiles", { signal: controller.signal, cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) return;
+        const data = await response.json();
+        if (!controller.signal.aborted) setPublished(data);
+      })
+      .catch(() => {
+        // Keep the original cards available when offline.
+      });
+    return () => controller.abort();
+  }, [unit, preview]);
 
   useEffect(() => {
     if (!unit) {
@@ -62,7 +82,7 @@ export function TeamLeaderModal({ unit, onClose }: TeamLeaderModalProps) {
     }
   }, [unit]);
 
-  const hasMultipleMembers = (unit?.members.length ?? 0) > 1;
+  const hasMultipleMembers = !preview && (unit?.members.length ?? 0) > 1;
   const activePhoto = selectedMember?.photoSerious ?? null;
 
   return (
@@ -84,7 +104,7 @@ export function TeamLeaderModal({ unit, onClose }: TeamLeaderModalProps) {
         pressedOutsideRef.current = false;
       }}
       aria-labelledby="unit-modal-title"
-      className="indie-dialog m-auto max-h-[90vh] w-[calc(100%-1.5rem)] max-w-5xl overflow-y-auto rounded-2xl border-2 border-zinc-900 bg-[#fffdf7] p-0 text-zinc-900 shadow-[6px_6px_0px_#18181b] sm:w-[calc(100%-3rem)]"
+      className="indie-dialog m-auto max-h-[90vh] w-[calc(100%-1.5rem)] max-w-5xl overflow-y-auto rounded-2xl border-2 border-zinc-900 bg-[#fffdf7] p-0 text-zinc-900 shadow-[6px_6px_0px_#18181b] [overflow-wrap:anywhere] sm:w-[calc(100%-3rem)]"
     >
       {unit ? (
         <div>
@@ -104,8 +124,8 @@ export function TeamLeaderModal({ unit, onClose }: TeamLeaderModalProps) {
                 </button>
               ) : (
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border-2 border-zinc-900 bg-zinc-900 px-2.5 py-1 text-xs font-extrabold uppercase text-[#facc15]">
-                  {!hasMultipleMembers ? <Crown className="h-3.5 w-3.5" aria-hidden="true" /> : null}
-                  {unit.badge}
+                  {!hasMultipleMembers && !preview ? <Crown className="h-3.5 w-3.5" aria-hidden="true" /> : null}
+                  {preview ? "Xem trước" : unit.badge}
                 </span>
               )}
               <h2 id="unit-modal-title" className="truncate font-display text-lg font-extrabold">
@@ -144,13 +164,14 @@ export function TeamLeaderModal({ unit, onClose }: TeamLeaderModalProps) {
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {unit.members.map((member) => {
+                  {unit.members.map((original) => {
+                    const member = personalize(original, published[profileKey(original.id)]);
                     const memberPhoto = member.photoSerious ?? null;
                     return (
                       <button
                         key={member.id}
                         type="button"
-                        onClick={() => setSelectedMember(member)}
+                        onClick={() => setSelectedMember(original)}
                         className="indie-btn group flex items-center justify-between gap-3 rounded-xl bg-white p-3.5 text-left"
                       >
                         <div className="flex min-w-0 items-center gap-3">
@@ -305,7 +326,7 @@ export function TeamLeaderModal({ unit, onClose }: TeamLeaderModalProps) {
                 <p className="text-xs font-extrabold uppercase tracking-wider text-zinc-500">
                   Giới thiệu
                 </p>
-                <p className="text-sm leading-relaxed text-zinc-800">{selectedMember.bioSerious}</p>
+                <p className="whitespace-pre-line text-sm leading-relaxed text-zinc-800">{selectedMember.bioSerious}</p>
 
                 {selectedMember.signatureLine ? (
                   <blockquote className="rounded-xl border-l-4 border-zinc-900 bg-[#fffdf7] px-4 py-2.5 text-sm font-semibold italic text-zinc-800">
@@ -334,9 +355,9 @@ export function TeamLeaderModal({ unit, onClose }: TeamLeaderModalProps) {
 
                 {selectedMember.experiences && selectedMember.experiences.length > 0 ? (
                   <ol className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-                    {selectedMember.experiences.map((exp) => (
+                    {selectedMember.experiences.map((exp, index) => (
                       <li
-                        key={`${exp.period}-${exp.role}`}
+                        key={index}
                         className="rounded-xl border-2 border-zinc-900 bg-[#fffdf7] p-4 shadow-[2px_2px_0px_#18181b]"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -394,7 +415,11 @@ export function TeamLeaderModal({ unit, onClose }: TeamLeaderModalProps) {
               ) : null}
 
               <div className="flex items-center justify-between pt-1">
-                {hasMultipleMembers ? (
+                {preview ? (
+                  <button type="button" className="rb-primary" onClick={preview.publish}>
+                    Công khai
+                  </button>
+                ) : hasMultipleMembers ? (
                   <button
                     type="button"
                     onClick={() => setSelectedMember(null)}
@@ -413,7 +438,7 @@ export function TeamLeaderModal({ unit, onClose }: TeamLeaderModalProps) {
                   onClick={onClose}
                   className="indie-btn rounded-xl bg-zinc-900 px-4 py-2 text-xs font-extrabold text-white"
                 >
-                  Đóng
+                  {preview ? "Sửa tiếp" : "Đóng"}
                 </button>
               </div>
             </div>

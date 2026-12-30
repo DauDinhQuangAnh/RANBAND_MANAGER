@@ -8,6 +8,14 @@
   - Bắt buộc tự đổi mật khẩu riêng (**tối thiểu 8 ký tự**) tại `/portal/change-password` ngay khi đăng nhập lần đầu hoặc sau khi Lead đặt lại mật khẩu; mọi thành viên có thể tự đổi mật khẩu bất kỳ lúc nào.
   - Mọi thành viên xem được Deadline, Tài liệu và Comment góp ý chéo (hỗ trợ nhắc tên `@RB0001` hoặc `@username`); **chỉ thành viên đúng Ban phụ trách và Lead** mới có quyền chỉnh sửa (bảo vệ 2 lớp UI + PostgreSQL RLS).
 
+### Hồ sơ công khai của tôi
+
+Trong Portal, chọn **Hồ sơ công khai** (điện thoại vào **Thêm**) hoặc mở `/portal/settings/profile`. Bạn có thể sửa biệt danh, giới thiệu, nghề nghiệp, học vấn, câu nói yêu thích, tối đa 6 hashtag và 10 dấu mốc. Tên chính thức, vai trò trong từng Ban, ảnh và thông tin liên hệ vẫn lấy từ cấu hình do Lead quản lý.
+
+1. Chọn Ban cần xem trước nếu bạn tham gia nhiều Ban. Một lần đăng cập nhật phần cá nhân trên mọi thẻ của bạn.
+2. Nhấn **Xem trước** để kiểm tra trong popup. Bản nháp chỉ nằm trên trang đang mở. Chọn **Sửa tiếp** hoặc kéo xuống cuối popup và chọn **Công khai**. Nội dung sẽ hiển thị cho mọi khách xem trang mà không cần Lead duyệt.
+3. Chọn **Gỡ bản cá nhân** để khôi phục từng thẻ gốc. Nếu trang báo có bản mới từ thiết bị khác, sao chép phần đang sửa trước khi tải lại.
+
 ### Bảng công việc của dự án
 
 Trang `/portal/projects/[id]` mở **Bảng Kanban** theo mặc định. Bốn cột **Cần làm → Đang làm → Chờ duyệt → Hoàn thành** dùng chung dữ liệu với **Danh sách** (`?layout=list`). Bấm vào thẻ để xem chi tiết, đổi cột, sửa mô tả (tối đa 2.000 ký tự), giao việc hoặc đặt lịch theo giờ Việt Nam. Hai tab **Tài liệu** (`?tab=docs`) và **Thảo luận** (`?tab=discussion`) có đường dẫn riêng.
@@ -48,7 +56,7 @@ Mở `http://localhost:3000`:
 
 Dùng Node.js 22.14+ và chạy lệnh trong `web/`. Tắt đăng ký công khai ở phần Auth của Supabase và cấu hình môi trường theo `.env.example`. Chỉ đặt `SUPABASE_SERVICE_ROLE_KEY` ở máy chủ (Vercel Environment Variables hoặc `.env.local` cục bộ, tuyệt đối không commit lên Git). Khi thử cục bộ, dùng project Supabase thử nghiệm riêng.
 
-### Migration và lịch sử triển khai (BẮT BUỘC đủ 001 → 005)
+### Migration và lịch sử triển khai (001 → 006)
 
 > **Chạy đủ 001–005 cho đầy đủ tính năng quy mô 6+ tháng & badge thông báo chưa đọc.** Mã ứng dụng tương thích ngược với DB ở mức 001–004 (tạm ẩn badge chưa đọc cho tới khi chạy 005).
 
@@ -58,7 +66,9 @@ Dùng Node.js 22.14+ và chạy lệnh trong `web/`. Tắt đăng ký công khai
 4. **Migration 004:** [20261229150000_task_kanban_columns.sql](supabase/migrations/20261229150000_task_kanban_columns.sql) — Bổ sung `status`, `description`, chuyển `sort_order` sang `integer`, đồng bộ hai chiều với `is_done` và thêm RPC `move_project_task` chạy theo quyền người gọi.
 5. **Migration 005:** [20261230000000_portal_scale_and_notifications.sql](supabase/migrations/20261230000000_portal_scale_and_notifications.sql) — Bổ sung chỉ mục `GIN` `idx_portal_activity_recipients` chống rơi thông báo cá nhân, cột `profiles.activity_read_at`, RPC `public.mark_activity_read()` và mở rộng `private.record_activity()` gửi thông báo tài liệu tới thành viên cùng Ban.
 
-Giữ nguyên mã phiên bản trên Git để Supabase CLI nhận diện chính xác lịch sử.
+6. **Migration 006** — [Hồ sơ công khai](supabase/migrations/20261230014021_member_showcases.sql) liên kết tài khoản đã có bằng cả MSTV và họ tên, sau đó dùng UUID cố định. Bảng `member_showcases` chỉ chứa liên kết và phần cá nhân đã đăng. Với môi trường mới, sau khi tạo tài khoản cần chạy lại bước liên kết của 006 và kiểm tra từng trường hợp chưa khớp. Không tự nối theo tên gần giống.
+
+Đối chiếu lịch sử trên Supabase trước khi nâng cấp. Phiên bản 003 và 004 trên production đang khác dấu thời gian của file trong Git. Không chạy lại hai migration này chỉ vì chênh lệch tên file.
 
 Từ thư mục `web/`, dùng Supabase CLI 3.8.0 để kiểm tra project trước khi nâng cấp. Đặt `SUPABASE_PROJECT_REF` trong môi trường PowerShell với mã project đích:
 
@@ -95,6 +105,8 @@ npx.cmd --yes supabase@3.8.0 db query --remote=$env:SUPABASE_PROJECT_REF --read-
 - `npm test` chạy các bộ kiểm thử Portal, seed, health, điều hướng, tìm kiếm và đồng bộ. `npm run lint`, `npm run typecheck` và `npm run build` kiểm tra mã và bản production.
 - Dùng PowerShell với Docker, chạy `./tests/postgres.ps1` để tạo PostgreSQL 16 tạm biệt lập, kiểm thử lần lượt `001 → seed → 002 → 003 → 004 → 005`, RLS chặn ghi khi chưa đổi mật khẩu lần đầu, nhắc tên `@RB000x`, thông báo sửa tài liệu theo Ban, `mark_activity_read()`, các ca chuyển cột/cân lại thứ tự Kanban và xác nhận đủ 9 chỉ số `verify_portal.sql`. **Không chạy trực tiếp `tests/portal.sql` trên database dùng chung.**
 - Thông báo trong Portal tách riêng truy vấn 100 thông báo gần nhất dành cho từng cá nhân (không bị log Ban khác đẩy trôi) và 100 thay đổi gần nhất toàn nhóm, kèm badge đếm số mục chưa đọc (chưa có email hay thông báo đẩy).
+
+Kiểm tra riêng 006 bằng `tests/showcase.sql` ngay sau `tests/portal.sql` trong cùng database thử nghiệm biệt lập. Script này sửa tài khoản thử, tuyệt đối không chạy trên production. Trên production chỉ kiểm tra số liên kết và số hồ sơ đã đăng với `select count(*) as linked, count(content) as published from public.member_showcases;` bằng tài khoản quản trị. Các thẻ gốc vẫn hiển thị khi chưa có bản cá nhân.
 
 ## 3. Khi có Logo, Màu sắc & Hồ sơ chi tiết 13 Thành viên
 

@@ -5,6 +5,11 @@
 
 ---
 
+## [2026-12-30] — Thành viên tự cập nhật hồ sơ công khai
+
+- Liên kết 13 tài khoản với 19 thẻ thành viên qua migration 006. Mỗi người quản lý một phần giới thiệu dùng chung giữa các Ban, giữ nguyên tên, vai trò và ảnh do Lead quản lý.
+- Mở `/portal/settings/profile` để chỉnh sửa, xem trước trong popup và tự công khai. Thành viên có thể gỡ bản cá nhân để dùng lại hồ sơ gốc.
+
 ## [2026-12-30] — Gắn Video Intro Ver.04 (16:9 Full HD) lên đầu Trang Công khai
 
 - Nén tối ưu video `RanBand-V4-16x9.mp4` (`1920×1080`, 1 phút 38 giây, `yuv420p`, `+faststart`, giảm 74% từ `100.3 MB` xuống `26.2 MB`) và đưa lên Supabase Storage bucket công khai `public-media` (không commit file `.mp4` nặng lên Git), kèm poster WebP `34 KB` ([ranband-v4-poster.webp](web/public/images/ranband-v4-poster.webp)).

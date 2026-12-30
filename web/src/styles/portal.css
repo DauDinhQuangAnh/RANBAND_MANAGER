@@ -358,6 +358,38 @@
 body:has(.rb-dialog[open]) {
   overflow: hidden;
 }
+.rb-dialog.rb-confirm {
+  width: min(420px, 92vw);
+  max-height: 88dvh;
+  margin: auto;
+  padding: clamp(18px, 5vw, 26px);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 var(--ink);
+  text-align: left;
+  white-space: normal;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.rb-confirm header h2 {
+  font-size: 21px;
+  line-height: 1.2;
+}
+.rb-confirm footer button {
+  min-height: 44px;
+  min-width: 84px;
+  white-space: normal;
+}
+.rb-confirm footer .rb-danger {
+  background: #be123c;
+  color: white;
+  border-color: var(--ink);
+  box-shadow: var(--portal-shadow-sm);
+}
+.rb-confirm footer .rb-danger:hover:not(:disabled) {
+  background: #9f1239;
+}
 .rb-form label {
   display: block;
   font-size: 13px;

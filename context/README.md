@@ -66,7 +66,8 @@ RANBAND_MANAGER/
 | Bộ nhận diện (Logo, màu, font, slogan) | `context/brand-assets.md` | **Chờ chốt bộ chính thức** | Web/Portal đang dùng bảng màu Poster Indie tạm (`theme-tokens.css`); đặt file logo chính thức vào `assets/brand/` khi có |
 | Lộ trình phát triển & Tầm nhìn Thiện nguyện | `context/roadmap-and-charity.md` | **Đã ghi chi tiết** | Sẽ tinh chỉnh thêm khi nhóm vào guồng |
 | Thiết bị, máy tính & Quy trình Edit AI | `context/tech-and-workflow.md` | **Đã ghi chi tiết** | Đã ghi rõ mô hình 2 máy (máy công ty + laptop ROG Strix G16) & pipeline Edit AI |
-| Website & Cổng nội bộ (`/portal`) | `context/web-design-plan.md` | **Đã triển khai live (001–004)** | Live tại `https://ranband-manager.vercel.app`, đồng bộ giao diện Poster Indie, MSTV `RB0001`–`RB0013` & Bảng Kanban 4 cột |
+| Website & Cổng nội bộ (`/portal`) | `context/web-design-plan.md` | **Supabase 001–006** | Live tại `https://ranband-manager.vercel.app`, đồng bộ giao diện Poster Indie, MSTV `RB0001`–`RB0013` & Bảng Kanban 4 cột |
+| Hồ sơ công khai | [Hướng dẫn thành viên](../web/README.md#hồ-sơ-công-khai-của-tôi) | 13 tài khoản, 19 thẻ | Thành viên tự xem trước và công khai phần cá nhân dùng chung giữa các Ban. Lead quản lý tên chính thức, chức danh và ảnh tách nền. |
 | Quản lý Fanpage & Kênh TikTok | `channels/page-management.md` | **Đã dựng SOP & chốt Ban phụ trách** | Trưởng Ban Truyền thông: **Đậu Thị Thanh Mai**; chờ cập nhật link Fanpage & lập kênh TikTok mới |
 
 ---
